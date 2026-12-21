@@ -10,8 +10,9 @@
   :root {
     --bg: #182024;
     --bg-soft: #222c31;
-    --card: #fbf7ef;
-    --card-warm: #f2ebde;
+    --card: #F1EFE8;
+    --surface: #F1EFE8;
+    --card-warm: #F1EFE8;
     --ink: #241f1a;
     --ink-muted: #665b50;
     --brass: #b58c3e;
@@ -49,13 +50,13 @@
 
   /* Header / Overview Card */
   .hero {
-    background: linear-gradient(150deg, var(--card) 0%, var(--card-warm) 100%);
+    background: #F1EFE8;
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
     border: 1px solid rgba(181, 140, 62, 0.35);
     display: grid;
-    grid-template-columns: 1fr 145px;
+    grid-template-columns: 1fr 220px;
     gap: 18px;
     align-items: center;
     position: relative;
@@ -141,8 +142,9 @@
   }
 
   .hero-art {
-    width: 145px;
-    height: 155px;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -361,10 +363,12 @@
   }
 
   .stage {
-    background: radial-gradient(circle at 50% 34%, #fffcf6 0%, #efe6d6 68%, #e2d3ba 100%);
+    background: #F1EFE8;
     border-radius: 18px;
-    border: 1px solid rgba(181, 140, 62, 0.28);
-    height: 250px;
+    border: 1px solid var(--border);
+    width: 100%;
+    min-height: 240px;
+    padding: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -374,8 +378,8 @@
   }
 
   .stage.stage-dark {
-    background: radial-gradient(circle at 50% 35%, #30393e 0%, #1c2428 70%, #13191c 100%);
-    border-color: rgba(181, 140, 62, 0.35);
+    background: #F1EFE8;
+    border-color: var(--border);
   }
 
   .stage svg {
@@ -667,15 +671,18 @@
       text-align: left;
     }
     .hero-art {
-      width: 128px;
-      height: 140px;
+      width: 100%;
+      max-width: 260px;
+      height: auto;
       order: -1;
+      margin: 0 auto;
     }
     .card {
       padding: 18px 16px;
     }
     .stage {
-      height: 220px;
+      height: auto;
+      min-height: 200px;
     }
     .nav-btn {
       padding: 0 12px;
@@ -716,45 +723,7 @@
 
       <!-- Rocks Glass Served Neat (NO ice cubes) Hero SVG -->
       <div class="hero-art" aria-label="Arnaud's Milk Punch served neat with no ice in a rocks glass">
-        <svg viewBox="0 0 160 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mpHero" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#dfd5c3"/>
-              <stop offset="35%" stop-color="#f8f2e6"/>
-              <stop offset="72%" stop-color="#eee4d2"/>
-              <stop offset="100%" stop-color="#d4c7b0"/>
-            </linearGradient>
-            <linearGradient id="mpBase" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9e958a" stop-opacity="0.48"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.92"/>
-              <stop offset="76%" stop-color="#cfc7ba" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#80776c" stop-opacity="0.5"/>
-            </linearGradient>
-          </defs>
-          <!-- Shadow -->
-          <ellipse cx="80" cy="146" rx="54" ry="9" fill="#3a2f24" opacity="0.2"/>
-          <!-- Heavy-bottomed rocks glass -->
-          <path d="M30 36 L130 36 L124 134 C123.5 141, 118 144, 110 144 L50 144 C42 144, 36.5 141, 36 134 Z" fill="rgba(255,255,255,0.45)" stroke="#9a8f82" stroke-width="2"/>
-          <!-- Creamy milk punch fill (neat, NO ice) -->
-          <path d="M35 60 L125 60 L121 120 L39 120 Z" fill="url(#mpHero)"/>
-          <!-- Frothy foam collar -->
-          <path d="M35 58 L125 58 L125 68 L35 68 Z" fill="#fffdf8" opacity="0.92"/>
-          <ellipse cx="80" cy="58" rx="45" ry="8.5" fill="#ffffff" stroke="#ded4c3" stroke-width="1"/>
-          <!-- Freshly grated nutmeg dusting -->
-          <g fill="#7d4a26">
-            <circle cx="64" cy="57" r="1.2"/><circle cx="71" cy="59.2" r="1"/><circle cx="77" cy="56" r="1.3"/>
-            <circle cx="82" cy="58.5" r="1.1"/><circle cx="88" cy="56.5" r="1"/><circle cx="94" cy="58.8" r="1.2"/>
-            <circle cx="74" cy="60.8" r="0.9"/><circle cx="85" cy="60.5" r="1"/>
-          </g>
-          <!-- Heavy glass bottom sham -->
-          <path d="M38 120 L122 120 L121 134 C120.5 139, 116 142, 110 142 L50 142 C44 142, 39.5 139, 39 134 Z" fill="url(#mpBase)"/>
-          <line x1="42" y1="126" x2="118" y2="126" stroke="#ffffff" stroke-opacity="0.78" stroke-width="2"/>
-          <!-- Glass highlights -->
-          <path d="M40 44 L45 128" stroke="#ffffff" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
-          <path d="M119 44 L114 128" stroke="#ffffff" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
-          <!-- Rim ellipse -->
-          <ellipse cx="80" cy="36" rx="50" ry="7.2" fill="none" stroke="#9e9487" stroke-width="2"/>
-        </svg>
+        <img src="arnauds-milk-punch-walkthrough.jpg" alt="Arnaud's Milk Punch served in a rocks glass" style="display: block; margin: 0 auto; width: 100%; max-width: 220px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       </div>
     </header>
 
@@ -807,17 +776,7 @@
 
     <!-- Done Mixing Card -->
     <section class="card done-card" id="doneCard" aria-live="polite">
-      <svg width="96" height="100" viewBox="0 0 160 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="80" cy="146" rx="52" ry="8" fill="#3a2f24" opacity="0.18"/>
-        <path d="M30 36 L130 36 L124 134 C123.5 141, 118 144, 110 144 L50 144 C42 144, 36.5 141, 36 134 Z" fill="rgba(255,255,255,0.45)" stroke="#9a8f82" stroke-width="2"/>
-        <path d="M35 60 L125 60 L121 120 L39 120 Z" fill="#efe6d6"/>
-        <ellipse cx="80" cy="58" rx="45" ry="8.5" fill="#ffffff" stroke="#ded4c3" stroke-width="1"/>
-        <g fill="#7d4a26">
-          <circle cx="68" cy="57" r="1.2"/><circle cx="76" cy="59" r="1.1"/><circle cx="83" cy="57" r="1.2"/><circle cx="91" cy="58.5" r="1"/>
-        </g>
-        <path d="M38 120 L122 120 L121 134 C120.5 139, 116 142, 110 142 L50 142 C44 142, 39.5 139, 39 134 Z" fill="#d9d0c1" opacity="0.72"/>
-        <ellipse cx="80" cy="36" rx="50" ry="7.2" fill="none" stroke="#9e9487" stroke-width="2"/>
-      </svg>
+      <img src="arnauds-milk-punch-walkthrough.jpg" alt="Arnaud's Milk Punch" style="display: block; margin: 0 auto 12px; width: 100%; max-width: 260px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       <h3>Done mixing</h3>
       <p>Your Arnaud's Milk Punch is strained neat into a rocks glass (no ice) and dusted with freshly grated nutmeg.</p>
       <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
@@ -894,44 +853,7 @@
       tip: "Combine 1 cup water and 1 cup sugar.",
       dark: false,
       svg: `
-        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="panBody" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#4e5960"/>
-              <stop offset="40%" stop-color="#7c878f"/>
-              <stop offset="100%" stop-color="#3c454a"/>
-            </linearGradient>
-          </defs>
-          <!-- Stove grate line -->
-          <rect x="78" y="190" width="164" height="7" rx="3.5" fill="#2c3336"/>
-          <!-- Gentle low burner flames -->
-          <g>
-            <path class="flame" d="M126 190 C122 178, 130 172, 132 172 C134 172, 140 178, 136 190 Z" fill="#4f9de3"/>
-            <path class="flame f2" d="M154 190 C149 175, 158 168, 160 168 C162 168, 171 175, 166 190 Z" fill="#f0a83a"/>
-            <path class="flame f3" d="M182 190 C178 178, 186 172, 188 172 C190 172, 196 178, 192 190 Z" fill="#4f9de3"/>
-          </g>
-          <!-- Saucepan handle -->
-          <rect x="230" y="114" width="84" height="12" rx="6" fill="#2c3336"/>
-          <!-- Saucepan body -->
-          <path d="M90 106 L230 106 L224 172 C223 180, 216 184, 208 184 L112 184 C104 184, 97 180, 96 172 Z" fill="url(#panBody)" stroke="#2f363a" stroke-width="2"/>
-          <!-- Liquid clear syrup top -->
-          <ellipse cx="160" cy="108" rx="69" ry="12" fill="#e9eff2" stroke="#859299" stroke-width="1.5"/>
-          <ellipse cx="160" cy="108" rx="58" ry="8" fill="#ffffff" opacity="0.68"/>
-          <!-- Dissolving sugar crystals -->
-          <g fill="#ffffff" stroke="#c8d4da" stroke-width="0.8">
-            <circle class="sugar-spec" cx="136" cy="108" r="3"/>
-            <circle class="sugar-spec d2" cx="162" cy="106" r="2.8"/>
-            <circle class="sugar-spec d3" cx="186" cy="110" r="2.6"/>
-            <circle class="sugar-spec d2" cx="148" cy="111" r="2.2"/>
-          </g>
-          <!-- Gentle rising steam -->
-          <g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.72" fill="none">
-            <path class="steam" d="M134 88 C128 74, 140 66, 134 52"/>
-            <path class="steam s2" d="M162 84 C156 70, 168 62, 162 46"/>
-            <path class="steam s3" d="M190 88 C184 74, 196 66, 190 52"/>
-          </g>
-          <text x="160" y="218" font-size="11" font-weight="700" text-anchor="middle" fill="#665b50">Low heat until dissolved · 1:1 water &amp; sugar</text>
-        </svg>
+        <img src="arnauds-milk-punch-step-1.jpg" alt="Brandy, bourbon, dark rum, milk, vanilla, sugar, and jigger" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       `
     },
     {
@@ -940,46 +862,7 @@
       tip: "Brandy (or bourbon), dark rum, milk or half-and-half, vanilla extract, and cooled simple syrup.",
       dark: false,
       svg: `
-        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="shakerMetal" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#8c969c"/>
-              <stop offset="35%" stop-color="#eef3f5"/>
-              <stop offset="72%" stop-color="#b9c3c8"/>
-              <stop offset="100%" stop-color="#707a80"/>
-            </linearGradient>
-          </defs>
-          <!-- Labels -->
-          <g font-size="9.5" font-weight="700" text-anchor="middle" fill="#4f4236">
-            <text x="122" y="34">Brandy</text>
-            <text x="158" y="22">Rum</text>
-            <text x="196" y="22">Milk</text>
-            <text x="236" y="34">Syrup + Vanilla</text>
-          </g>
-          <!-- Flowing streams -->
-          <path class="stream-dash" d="M122 40 C122 72, 146 88, 152 114" stroke="#c77d2e" stroke-width="5" stroke-linecap="round"/>
-          <path class="stream-dash" d="M158 28 C158 64, 166 86, 168 112" stroke="#6e351a" stroke-width="4.5" stroke-linecap="round"/>
-          <path class="stream-dash" d="M196 28 C196 64, 188 86, 186 112" stroke="#fffdf8" stroke-width="6.5" stroke-linecap="round"/>
-          <path class="stream-dash" d="M236 40 C236 72, 212 88, 206 114" stroke="#d8cdb8" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Shadow -->
-          <ellipse cx="180" cy="212" rx="52" ry="8" fill="#40362b" opacity="0.18"/>
-          <!-- Shaker tin (cutaway showing 3/4 ice) -->
-          <path d="M132 98 L228 98 L216 206 L144 206 Z" fill="url(#shakerMetal)" stroke="#626d73" stroke-width="2"/>
-          <!-- Inner opening -->
-          <ellipse cx="180" cy="98" rx="48" ry="8" fill="#d9e2e6" stroke="#626d73" stroke-width="1.6"/>
-          <!-- Ice cubes inside (3/4 full visual) -->
-          <g fill="#e6f4fa" stroke="#7da3b8" stroke-width="1.3">
-            <rect x="148" y="114" width="20" height="20" rx="4" transform="rotate(-12 158 124)"/>
-            <rect x="176" y="116" width="22" height="22" rx="4" transform="rotate(14 187 127)"/>
-            <rect x="158" y="138" width="22" height="22" rx="4" transform="rotate(8 169 149)"/>
-            <rect x="184" y="146" width="19" height="19" rx="3.5" transform="rotate(-10 193 155)"/>
-            <rect x="149" y="162" width="21" height="21" rx="4" transform="rotate(18 159 172)"/>
-            <rect x="176" y="168" width="20" height="20" rx="3.5" transform="rotate(-8 186 178)"/>
-          </g>
-          <!-- Creamy liquid rising line -->
-          <rect x="140" y="134" width="80" height="68" fill="#f3ead9" opacity="0.45"/>
-          <path d="M132 98 L228 98 L216 206 L144 206 Z" fill="none" stroke="#626d73" stroke-width="2"/>
-        </svg>
+        <img src="arnauds-milk-punch-step-2.jpg" alt="Building Arnaud's Milk Punch in a frosted Boston shaker with ice and strainer" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       `
     },
     {
@@ -988,38 +871,7 @@
       tip: "Creates a rich, frosty foam collar when strained neat.",
       dark: false,
       svg: `
-        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="shakerClosed" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#879299"/>
-              <stop offset="38%" stop-color="#f5f8fa"/>
-              <stop offset="72%" stop-color="#b8c3c9"/>
-              <stop offset="100%" stop-color="#6a747a"/>
-            </linearGradient>
-          </defs>
-          <!-- Motion arcs -->
-          <path d="M84 96 C72 118, 72 146, 86 168" stroke="#b58c3e" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-          <path d="M276 82 C288 104, 288 132, 274 154" stroke="#b58c3e" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-          <!-- Vigorous shaking cobbler shaker -->
-          <g class="anim-shaker">
-            <!-- Base tin -->
-            <path d="M142 120 L218 120 L206 198 L154 198 Z" fill="url(#shakerClosed)" stroke="#5b656b" stroke-width="2"/>
-            <!-- Top shoulder dome -->
-            <path d="M142 120 C144 92, 158 76, 166 74 L194 74 C202 76, 216 92, 218 120 Z" fill="url(#shakerClosed)" stroke="#5b656b" stroke-width="2"/>
-            <!-- Cap -->
-            <path d="M164 74 L167 52 L193 52 L196 74 Z" fill="url(#shakerClosed)" stroke="#5b656b" stroke-width="2"/>
-            <line x1="142" y1="120" x2="218" y2="120" stroke="#5b656b" stroke-width="2"/>
-          </g>
-          <!-- Chill frost sparkles -->
-          <g fill="#5b9cc2">
-            <path class="frost-star" d="M104 72 L107 64 L110 72 L118 75 L110 78 L107 86 L104 78 L96 75 Z"/>
-            <path class="frost-star s2" d="M254 166 L256.5 159 L259 166 L266 168.5 L259 171 L256.5 178 L254 171 L247 168.5 Z"/>
-            <path class="frost-star s3" d="M248 64 L250 58 L252 64 L258 66 L252 68 L250 74 L248 68 L242 66 Z"/>
-          </g>
-          <!-- Timer pill -->
-          <rect x="138" y="206" width="84" height="24" rx="12" fill="#241f1a"/>
-          <text x="180" y="222" font-size="11.5" font-weight="800" text-anchor="middle" fill="#fbf3e4">~30 sec</text>
-        </svg>
+        <img src="arnauds-milk-punch-step-2.jpg" alt="Shaking Arnaud's Milk Punch vigorously in a frosted Boston shaker" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       `
     },
     {
@@ -1028,50 +880,7 @@
       tip: "Leave the glass completely empty of ice — just silky chilled milk punch.",
       dark: false,
       svg: `
-        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mpPour" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#dfd5c3"/>
-              <stop offset="35%" stop-color="#f8f2e6"/>
-              <stop offset="72%" stop-color="#eee4d2"/>
-              <stop offset="100%" stop-color="#d4c7b0"/>
-            </linearGradient>
-            <linearGradient id="mpSham" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9e958a" stop-opacity="0.48"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.92"/>
-              <stop offset="76%" stop-color="#cfc7ba" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#80776c" stop-opacity="0.5"/>
-            </linearGradient>
-            <clipPath id="neatInner">
-              <path d="M134 106 L226 106 L221 178 L139 178 Z"/>
-            </clipPath>
-          </defs>
-          <!-- Tabletop shadow -->
-          <ellipse cx="180" cy="212" rx="64" ry="10" fill="#3a2f24" opacity="0.18"/>
-          <!-- Small Hawthorne strainer tip at top -->
-          <ellipse cx="180" cy="28" rx="34" ry="7" fill="#c7d0d6" stroke="#6a747a" stroke-width="1.8"/>
-          <path d="M150 28 C156 40, 204 40, 210 28" stroke="#859096" stroke-width="1.5" fill="none"/>
-          <!-- Silky cream pour stream -->
-          <path class="anim-pour" d="M180 34 L180 132" stroke="#f5eedf" stroke-width="9" stroke-linecap="round"/>
-          <path class="anim-pour" d="M180 34 L180 132" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-          <!-- Empty heavy-bottomed rocks glass (neat, NO ice) -->
-          <path d="M128 96 L232 96 L225 196 C224.5 204, 219 208, 210 208 L150 208 C141 208, 135.5 204, 135 196 Z" fill="rgba(255,255,255,0.46)" stroke="#9a8f82" stroke-width="2.2"/>
-          <!-- Animated neat liquid fill -->
-          <g clip-path="url(#neatInner)">
-            <g class="anim-neat-fill">
-              <rect x="128" y="114" width="104" height="72" fill="url(#mpPour)"/>
-              <rect x="128" y="110" width="104" height="10" fill="#ffffff" opacity="0.9"/>
-              <ellipse cx="180" cy="110" rx="50" ry="7.5" fill="#fffdf8" stroke="#ded4c3" stroke-width="1"/>
-            </g>
-          </g>
-          <!-- Heavy glass sham -->
-          <path d="M137 178 L223 178 L222 196 C221.5 202, 217 205, 210 205 L150 205 C143 205, 138.5 202, 138 196 Z" fill="url(#mpSham)"/>
-          <line x1="142" y1="184" x2="218" y2="184" stroke="#ffffff" stroke-opacity="0.78" stroke-width="2"/>
-          <path d="M140 106 L145 186" stroke="#ffffff" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="180" cy="96" rx="52" ry="7.5" fill="none" stroke="#9e9487" stroke-width="2"/>
-          <text x="272" y="148" font-size="10.5" font-weight="700" fill="#8d6822">Neat</text>
-          <text x="272" y="162" font-size="10" font-weight="600" fill="#665b50">(no ice)</text>
-        </svg>
+        <img src="arnauds-milk-punch-step-3.jpg" alt="Straining frothy milk punch into a rocks glass with nutmeg and microplane" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       `
     },
     {
@@ -1080,50 +889,7 @@
       tip: "Serve immediately neat in your rocks glass.",
       dark: true,
       svg: `
-        <svg viewBox="0 0 360 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mpDone" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#dfd5c3"/>
-              <stop offset="35%" stop-color="#f8f2e6"/>
-              <stop offset="72%" stop-color="#eee4d2"/>
-              <stop offset="100%" stop-color="#d4c7b0"/>
-            </linearGradient>
-            <linearGradient id="mpShamD" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#a8a095" stop-opacity="0.5"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.9"/>
-              <stop offset="76%" stop-color="#cfc7ba" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#80776c" stop-opacity="0.5"/>
-            </linearGradient>
-          </defs>
-          <!-- Subtle brass glow -->
-          <circle cx="180" cy="138" r="88" fill="#b58c3e" opacity="0.14"/>
-          <ellipse cx="180" cy="212" rx="70" ry="11" fill="#0d1113" opacity="0.5"/>
-          <!-- Rocks glass served neat (NO ice) -->
-          <path d="M128 84 L232 84 L225 196 C224.5 204, 219 208, 210 208 L150 208 C141 208, 135.5 204, 135 196 Z" fill="rgba(255,255,255,0.22)" stroke="#c7bfb2" stroke-width="2"/>
-          <path d="M134 112 L226 112 L221 178 L139 178 Z" fill="url(#mpDone)"/>
-          <rect x="134" y="106" width="92" height="10" fill="#fffdf8" opacity="0.94"/>
-          <ellipse cx="180" cy="106" rx="46" ry="8" fill="#ffffff" stroke="#ded4c3" stroke-width="1"/>
-          <!-- Settled nutmeg specks -->
-          <g fill="#7d4a26">
-            <circle cx="164" cy="105" r="1.3"/><circle cx="171" cy="107.2" r="1.1"/><circle cx="178" cy="104" r="1.3"/>
-            <circle cx="184" cy="106.5" r="1.2"/><circle cx="190" cy="104.8" r="1"/><circle cx="196" cy="107" r="1.2"/>
-            <circle cx="175" cy="108.5" r="0.9"/><circle cx="186" cy="108.4" r="1"/>
-          </g>
-          <!-- Heavy sham -->
-          <path d="M137 178 L223 178 L222 196 C221.5 202, 217 205, 210 205 L150 205 C143 205, 138.5 202, 138 196 Z" fill="url(#mpShamD)"/>
-          <line x1="142" y1="184" x2="218" y2="184" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2"/>
-          <path d="M140 94 L145 186" stroke="#ffffff" stroke-opacity="0.52" stroke-width="4.5" stroke-linecap="round"/>
-          <ellipse cx="180" cy="84" rx="52" ry="7.5" fill="none" stroke="#c7bfb2" stroke-width="2"/>
-          <!-- Falling grated nutmeg specks -->
-          <g fill="#c97d42">
-            <circle class="nutmeg-dot" cx="176" cy="40" r="1.8"/>
-            <circle class="nutmeg-dot n2" cx="184" cy="36" r="1.6"/>
-            <circle class="nutmeg-dot n3" cx="169" cy="42" r="1.5"/>
-            <circle class="nutmeg-dot n4" cx="191" cy="39" r="1.7"/>
-            <circle class="nutmeg-dot n5" cx="180" cy="34" r="1.4"/>
-            <circle class="nutmeg-dot n6" cx="165" cy="38" r="1.5"/>
-          </g>
-        </svg>
+        <img src="arnauds-milk-punch-walkthrough.jpg" alt="Finished Arnaud's Milk Punch dusted with freshly grated nutmeg" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
       `
     }
   ];
