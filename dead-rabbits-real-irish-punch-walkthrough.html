@@ -18,7 +18,6 @@
     --amber-soft: rgba(196, 106, 34, 0.13);
     --green: #3d6447;
     --green-soft: rgba(61, 100, 71, 0.11);
-    --gold: #b88a2e;
     --border: rgba(36, 27, 22, 0.11);
     --shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
     --radius: 22px;
@@ -55,8 +54,8 @@
     box-shadow: var(--shadow);
     border: 1px solid rgba(196, 106, 34, 0.35);
     display: grid;
-    grid-template-columns: 1fr 170px;
-    gap: 18px;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
     align-items: center;
     position: relative;
     overflow: hidden;
@@ -146,51 +145,20 @@
     line-height: 1.15;
   }
 
+  .editorial-img {
+    background: #faf9f6;
+    border-radius: 10px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    border: 1px solid rgba(36, 27, 22, 0.09);
+  }
+
   .hero-art {
-    width: 170px;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    justify-self: center;
+    width: 100%;
   }
-
-  /* Animated SVG keyframes */
-  @keyframes iceBob {
-    0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-    50% { transform: translateY(3px) rotate(0.8deg); }
-  }
-  @keyframes ladleSway {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-3.5deg); }
-  }
-  @keyframes nutmegFall {
-    0% { opacity: 0; transform: translateY(-10px); }
-    35% { opacity: 0.95; }
-    100% { opacity: 0; transform: translateY(22px); }
-  }
-  @keyframes liquidShimmer {
-    0%, 100% { opacity: 0.55; }
-    50% { opacity: 0.9; }
-  }
-  @keyframes stirSwirl {
-    0% { stroke-dashoffset: 0; }
-    100% { stroke-dashoffset: -48; }
-  }
-
-  .svg-ice {
-    transform-origin: 90px 76px;
-    animation: iceBob 4.2s ease-in-out infinite;
-  }
-  .svg-ladle {
-    transform-origin: 112px 72px;
-    animation: ladleSway 5s ease-in-out infinite;
-  }
-  .svg-nutmeg-1 { animation: nutmegFall 2.4s ease-in infinite; }
-  .svg-nutmeg-2 { animation: nutmegFall 2.4s ease-in 0.8s infinite; }
-  .svg-nutmeg-3 { animation: nutmegFall 2.4s ease-in 1.5s infinite; }
-  .svg-shimmer { animation: liquidShimmer 3.2s ease-in-out infinite; }
-  .svg-swirl { stroke-dasharray: 10 6; animation: stirSwirl 3.6s linear infinite; }
 
   .card {
     background: var(--card);
@@ -316,7 +284,7 @@
     display: grid;
     grid-template-columns: 36px 1fr;
     gap: 14px;
-    padding: 14px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -347,9 +315,14 @@
   }
 
   .step-body {
-    margin: 0;
+    margin: 0 0 12px;
     font-size: 14.5px;
     color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    margin-top: 8px;
   }
 
   .tools-note {
@@ -412,6 +385,11 @@
     color: var(--ink-muted);
   }
 
+  .subrecipe-media {
+    max-width: 440px;
+    margin: 4px 0 14px;
+  }
+
   .footer-note {
     text-align: center;
     font-size: 12px;
@@ -419,13 +397,14 @@
     margin-top: 22px;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .hero {
       grid-template-columns: 1fr;
       text-align: left;
     }
     .hero-art {
       order: -1;
+      max-width: 300px;
       margin: 0 auto;
     }
   }
@@ -454,78 +433,8 @@
       </div>
     </div>
 
-    <div class="hero-art" aria-label="Animated illustration of a classic punch bowl with a block of ice, ladle, and freshly grated nutmeg">
-      <svg viewBox="0 0 180 170" width="170" height="160" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="punchGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e39d42"/>
-            <stop offset="65%" stop-color="#c46a22"/>
-            <stop offset="100%" stop-color="#8f430f"/>
-          </linearGradient>
-          <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
-          </linearGradient>
-          <linearGradient id="iceGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#c7dce8" stop-opacity="0.72"/>
-          </linearGradient>
-          <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#b8bcc0"/>
-            <stop offset="50%" stop-color="#f5f7f9"/>
-            <stop offset="100%" stop-color="#7c8288"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Pedestal shadow -->
-        <ellipse cx="90" cy="153" rx="44" ry="7" fill="rgba(36,27,22,0.16)"/>
-
-        <!-- Pedestal base -->
-        <path d="M58 148 Q90 158 122 148 L114 134 Q90 140 66 134 Z" fill="url(#glassShine)" stroke="#7b6d62" stroke-width="1.6"/>
-        <path d="M74 134 L77 122 L103 122 L106 134 Z" fill="url(#glassShine)" stroke="#7b6d62" stroke-width="1.4"/>
-
-        <!-- Bowl back rim -->
-        <ellipse cx="90" cy="64" rx="64" ry="15" fill="#f7efe4" stroke="#7b6d62" stroke-width="1.8"/>
-
-        <!-- Punch liquid -->
-        <path d="M29 70 Q29 124 90 124 Q151 124 151 70 Z" fill="url(#punchGrad)" opacity="0.92"/>
-        <ellipse cx="90" cy="70" rx="61" ry="13" fill="#eab05a"/>
-
-        <!-- Stir swirl lines -->
-        <ellipse class="svg-swirl" cx="90" cy="71" rx="44" ry="7.5" fill="none" stroke="#fff3d6" stroke-width="1.5" opacity="0.55"/>
-
-        <!-- Large ice block -->
-        <g class="svg-ice">
-          <polygon points="62,61 92,51 112,61 82,71" fill="url(#iceGrad)" stroke="#7c98aa" stroke-width="1.2"/>
-          <polygon points="62,61 82,71 82,91 62,80" fill="#d8e7f0" stroke="#7c98aa" stroke-width="1.2" opacity="0.88"/>
-          <polygon points="82,71 112,61 112,80 82,91" fill="#b4cedd" stroke="#7c98aa" stroke-width="1.2" opacity="0.85"/>
-          <line x1="70" y1="64" x2="88" y2="57" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-        </g>
-
-        <!-- Ladle -->
-        <g class="svg-ladle">
-          <path d="M112 72 Q126 42 150 20 Q154 16 158 20 Q161 23 157 27 Q136 48 121 75 Z" fill="url(#silverGrad)" stroke="#5b6166" stroke-width="1.3"/>
-          <ellipse cx="109" cy="83" rx="16" ry="7" fill="url(#silverGrad)" stroke="#5b6166" stroke-width="1.3" opacity="0.72"/>
-        </g>
-
-        <!-- Nutmeg garnish falling -->
-        <g fill="#7a4116">
-          <circle class="svg-nutmeg-1" cx="76" cy="46" r="1.7"/>
-          <circle class="svg-nutmeg-1" cx="92" cy="41" r="1.3"/>
-          <circle class="svg-nutmeg-2" cx="84" cy="48" r="1.5"/>
-          <circle class="svg-nutmeg-2" cx="100" cy="45" r="1.2"/>
-          <circle class="svg-nutmeg-3" cx="69" cy="50" r="1.4"/>
-          <circle class="svg-nutmeg-3" cx="88" cy="43" r="1.6"/>
-        </g>
-
-        <!-- Bowl front glass shell -->
-        <path d="M26 64 Q26 127 90 127 Q154 127 154 64" fill="none" stroke="#6f6257" stroke-width="2.1"/>
-        <ellipse cx="90" cy="64" rx="64" ry="15" fill="none" stroke="#6f6257" stroke-width="2.1"/>
-
-        <!-- Cut-glass highlights -->
-        <path class="svg-shimmer" d="M40 78 Q46 106 66 116" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M138 82 Q132 104 114 115" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-      </svg>
+    <div class="hero-art">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Dead Rabbit’s Real Irish Punch in a cut-glass punch bowl with a large ice block, ladle, and freshly grated nutmeg" />
     </div>
   </section>
 
@@ -547,30 +456,50 @@
 
   <section class="card">
     <div class="card-header">
-      <h2>Preparation</h2>
+      <h2>Step-by-Step Walkthrough</h2>
     </div>
 
     <div class="step-card">
       <div class="step-num">1</div>
       <div>
-        <p class="step-title">Set the Punch Bowl &amp; Ice Block</p>
-        <p class="step-body">Fill a large punch bowl with a solid block of ice so the punch chills slowly without over-diluting.</p>
+        <p class="step-title">Prep the House Syrups</p>
+        <p class="step-body">Make the Cinnamon Syrup (12-hour room-temp steep) and Genmaicha Tea Syrup (30-minute steep) ahead of time, strain through a fine mesh strainer, and chill before building the punch.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-1.jpg" alt="Preparing Cinnamon and Genmaicha tea syrups with a saucepan, fine mesh strainer, tea leaves, and cinnamon bark" />
+        </div>
       </div>
     </div>
 
     <div class="step-card">
       <div class="step-num">2</div>
       <div>
-        <p class="step-title">Combine &amp; Stir</p>
-        <p class="step-body" id="step-2-body">Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—directly into the punch bowl. Stir gently until chilled and well combined.</p>
+        <p class="step-title">Build &amp; Stir Over the Ice Block</p>
+        <p class="step-body" id="step-2-body">Fill a large punch bowl with a solid block of ice. Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—and stir gently until chilled and well combined.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-2.jpg" alt="Pouring punch ingredients over a large block of ice in a cut-glass punch bowl" />
+        </div>
       </div>
     </div>
 
     <div class="step-card">
       <div class="step-num">3</div>
       <div>
-        <p class="step-title">Ladle &amp; Garnish</p>
-        <p class="step-body">Use a ladle to pour single servings into individual glasses (rocks glass, mug, or punch cup). Finish each glass with freshly grated nutmeg.</p>
+        <p class="step-title">Ladle &amp; Serve</p>
+        <p class="step-body">Use a ladle to pour single servings into individual glasses (rocks glass, mug, or punch cup), ready for freshly grated nutmeg.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-3.jpg" alt="Ladling punch from the bowl into a punch cup beside whole nutmeg and a microplane grater" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div>
+        <p class="step-title">Final Garnish</p>
+        <p class="step-body">Finish each glass with a dusting of freshly grated nutmeg right before serving.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Finished Dead Rabbit’s Real Irish Punch garnished with freshly grated nutmeg" />
+        </div>
       </div>
     </div>
 
@@ -582,6 +511,10 @@
   <section class="card">
     <div class="card-header">
       <h2>House Syrup Sub-Recipes</h2>
+    </div>
+
+    <div class="subrecipe-media">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-1.jpg" alt="Bottled Cinnamon and Genmaicha tea syrups with saucepan and strainer" />
     </div>
 
     <details class="subrecipe" open>
@@ -672,7 +605,7 @@
 
     if (mode === "batch") {
       note.innerHTML = "<strong>Full Punch Bowl Batch (10 servings):</strong> ~33 oz total liquid before dilution over a large block of ice. Tap ingredients to check them off as you pour.";
-      step2.textContent = "Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—directly into the punch bowl. Stir gently until chilled and well combined.";
+      step2.textContent = "Fill a large punch bowl with a solid block of ice. Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—and stir gently until chilled and well combined.";
     } else {
       note.innerHTML = "<strong>Single-Serve Scaling (1 serving):</strong> ~3.3 oz total liquid before dilution (1/10 of the full batch). Tap ingredients to check them off as you build.";
       step2.textContent = "Combine all 7 single-serve ingredients in a shaker with ice and shake briefly to chill (or stir in a mixing glass with ice), then strain into a rocks glass, mug, or punch cup.";
