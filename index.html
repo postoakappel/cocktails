@@ -8,6 +8,7 @@
     :root {
       --bg: #faf9f6; --surface: #ffffff; --text: #1f2328; --muted: #5c636a;
       --border: #e5e1d8; --accent: #2c5234; --accent-soft: #e6efe8; --chip-bg: #f1efe9;
+      --cat-bg: #eef2f6; --cat-text: #334155;
     }
     * { box-sizing: border-box; }
     body {
@@ -36,13 +37,6 @@
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
     main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-    .group h2 {
-      font-size: 1.15rem; margin: 1.5rem 0 0.65rem;
-      border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;
-      display: flex; align-items: baseline; gap: 0.45rem;
-    }
-    .group:first-child h2 { margin-top: 0.25rem; }
-    .group-count { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 0.65rem;
@@ -60,6 +54,7 @@
       border-radius: 999px; padding: 0.12rem 0.5rem;
     }
     .chip-accent { color: var(--accent); background: var(--accent-soft); }
+    .chip-cat { color: var(--cat-text); background: var(--cat-bg); }
     .hidden { display: none !important; }
     #empty { display: none; color: var(--muted); padding: 2rem 0; text-align: center; }
   </style>
@@ -73,53 +68,27 @@
     <div class="controls-inner">
       <input id="search" type="search" placeholder="Search by cocktail, bar, spirit, or style" aria-label="Search">
       <div class="pills" role="group" aria-label="Filter by category">
-      <button type="button" class="pill active" data-filter="All">All <span class="count">6</span></button>
-      <button type="button" class="pill" data-filter="Batched / Nog">Batched / Nog <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="Frozen / Blended">Frozen / Blended <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="Shaken">Shaken <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="Shaken / Sparkling">Shaken / Sparkling <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="Shaken / Tiki">Shaken / Tiki <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="Shaken / Sour">Shaken / Sour <span class="count">1</span></button>
+      <button type="button" class="pill active" data-filter="all">All <span class="count">6</span></button>
+      <button type="button" class="pill" data-filter="shaken">Shaken <span class="count">4</span></button>
+      <button type="button" class="pill" data-filter="sparkling">Sparkling <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="tiki">Tiki <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="sour">Sour <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="batched">Batched <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="nog">Nog <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="frozen">Frozen <span class="count">1</span></button>
+      <button type="button" class="pill" data-filter="blended">Blended <span class="count">1</span></button>
       </div>
     </div>
   </div>
   <main>
-    <section class="group" data-group="Batched / Nog">
-      <h2>Batched / Nog <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="clyde-commons-eggnog-walkthrough.html" data-category="Batched / Nog" data-search="clyde common&#39;s eggnog batched / nog clyde common clyde common, jeff morgenthaler, batch, nog, holiday, añejo tequila, amontillado sherry"><span class="card-title">Clyde Common&#39;s Eggnog</span><div class="meta-row"><span class="chip chip-accent">Clyde Common</span><span class="chip">Clyde Common</span><span class="chip">Jeff Morgenthaler</span><span class="chip">batch</span></div></a>
-      </div>
-    </section>
-    <section class="group" data-group="Frozen / Blended">
-      <h2>Frozen / Blended <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="eems-jesus-and-tequila-walkthrough.html" data-category="Frozen / Blended" data-search="eem&#39;s jesus &amp; tequila frozen / blended eem eem, batch, frozen, blended, blanco tequila, mezcal, orange curaçao, greek yogurt"><span class="card-title">EEM&#39;s Jesus &amp; Tequila</span><div class="meta-row"><span class="chip chip-accent">EEM</span><span class="chip">EEM</span><span class="chip">batch</span><span class="chip">frozen</span></div></a>
-      </div>
-    </section>
-    <section class="group" data-group="Shaken">
-      <h2>Shaken <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="arnauds-milk-punch-walkthrough.html" data-category="Shaken" data-search="arnaud&#39;s milk punch shaken arnaud arnaud"><span class="card-title">Arnaud&#39;s Milk Punch</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip">Arnaud</span></div></a>
-      </div>
-    </section>
-    <section class="group" data-group="Shaken / Sparkling">
-      <h2>Shaken / Sparkling <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="arnauds-french-75-walkthrough.html" data-category="Shaken / Sparkling" data-search="arnaud&#39;s french 75 shaken / sparkling arnaud arnaud"><span class="card-title">Arnaud&#39;s French 75</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip">Arnaud</span></div></a>
-      </div>
-    </section>
-    <section class="group" data-group="Shaken / Tiki">
-      <h2>Shaken / Tiki <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="blts-zombie-walkthrough.html" data-category="Shaken / Tiki" data-search="blt&#39;s zombie shaken / tiki blt blt, htx, shaken, tiki, dark rum, light rum, 151 rum, passion fruit"><span class="card-title">BLT&#39;s Zombie</span><div class="meta-row"><span class="chip chip-accent">BLT</span><span class="chip">BLT</span><span class="chip">HTX</span><span class="chip">shaken</span></div></a>
-      </div>
-    </section>
-    <section class="group" data-group="Shaken / Sour">
-      <h2>Shaken / Sour <span class="group-count">1</span></h2>
-      <div class="grid">
-      <a class="card" href="double-dragons-burnt-reynolds-walkthrough.html" data-category="Shaken / Sour" data-search="double dragon’s burnt reynolds shaken / sour double dragon double dragon, shaken, sour, bonded bourbon, lemon juice, smoked tea honey syrup, lapsang souchong, rocks glass"><span class="card-title">Double Dragon’s Burnt Reynolds</span><div class="meta-row"><span class="chip chip-accent">Double Dragon</span><span class="chip">Double Dragon</span><span class="chip">shaken</span><span class="chip">sour</span></div></a>
-      </div>
-    </section>
+    <div class="grid">
+      <a class="card" href="arnauds-french-75-walkthrough.html" data-categories="shaken|sparkling" data-search="arnaud&#39;s french 75 shaken sparkling arnaud arnaud"><span class="card-title">Arnaud&#39;s French 75</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sparkling</span></div></a>
+      <a class="card" href="arnauds-milk-punch-walkthrough.html" data-categories="shaken" data-search="arnaud&#39;s milk punch shaken arnaud brandy, bourbon, dark rum, milk punch, new orleans"><span class="card-title">Arnaud&#39;s Milk Punch</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip">brandy</span><span class="chip">bourbon</span><span class="chip">dark rum</span></div></a>
+      <a class="card" href="blts-zombie-walkthrough.html" data-categories="shaken|tiki" data-search="blt&#39;s zombie shaken tiki blt htx, dark rum, light rum, 151 rum, passion fruit"><span class="card-title">BLT&#39;s Zombie</span><div class="meta-row"><span class="chip chip-accent">BLT</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Tiki</span><span class="chip">HTX</span><span class="chip">dark rum</span><span class="chip">light rum</span></div></a>
+      <a class="card" href="clyde-commons-eggnog-walkthrough.html" data-categories="batched|nog" data-search="clyde common&#39;s eggnog batched nog clyde common jeff morgenthaler, batch, holiday, añejo tequila, amontillado sherry"><span class="card-title">Clyde Common&#39;s Eggnog</span><div class="meta-row"><span class="chip chip-accent">Clyde Common</span><span class="chip chip-cat">Batched</span><span class="chip chip-cat">Nog</span><span class="chip">Jeff Morgenthaler</span><span class="chip">batch</span><span class="chip">holiday</span></div></a>
+      <a class="card" href="double-dragons-burnt-reynolds-walkthrough.html" data-categories="shaken|sour" data-search="double dragon’s burnt reynolds shaken sour double dragon bonded bourbon, lemon juice, smoked tea honey syrup, lapsang souchong, rocks glass"><span class="card-title">Double Dragon’s Burnt Reynolds</span><div class="meta-row"><span class="chip chip-accent">Double Dragon</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sour</span><span class="chip">bonded bourbon</span><span class="chip">lemon juice</span><span class="chip">smoked tea honey syrup</span></div></a>
+      <a class="card" href="eems-jesus-and-tequila-walkthrough.html" data-categories="frozen|blended" data-search="eem&#39;s jesus &amp; tequila frozen blended eem batch, blanco tequila, mezcal, orange curaçao, greek yogurt"><span class="card-title">EEM&#39;s Jesus &amp; Tequila</span><div class="meta-row"><span class="chip chip-accent">EEM</span><span class="chip chip-cat">Frozen</span><span class="chip chip-cat">Blended</span><span class="chip">batch</span><span class="chip">blanco tequila</span><span class="chip">mezcal</span></div></a>
+    </div>
     <p id="empty">No matching entries found.</p>
   </main>
   <script>
@@ -127,25 +96,20 @@
       const searchEl = document.getElementById('search');
       const pills = Array.from(document.querySelectorAll('.pill'));
       const cards = Array.from(document.querySelectorAll('.card'));
-      const groups = Array.from(document.querySelectorAll('.group'));
       const emptyEl = document.getElementById('empty');
-      let activeFilter = 'All';
+      let activeFilter = 'all';
 
       function applyFilters() {
         const q = searchEl.value.trim().toLowerCase();
         let visibleTotal = 0;
 
         cards.forEach(function(card) {
-          const matchesCat = activeFilter === 'All' || card.dataset.category === activeFilter;
+          const cats = (card.dataset.categories || '').split('|');
+          const matchesCat = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
           const matchesQuery = !q || card.dataset.search.indexOf(q) !== -1;
           const show = matchesCat && matchesQuery;
           card.classList.toggle('hidden', !show);
           if (show) visibleTotal++;
-        });
-
-        groups.forEach(function(group) {
-          const hasVisible = group.querySelector('.card:not(.hidden)') !== null;
-          group.classList.toggle('hidden', !hasVisible);
         });
 
         emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
