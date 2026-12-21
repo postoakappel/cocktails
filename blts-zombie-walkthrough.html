@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLT's Zombie — Interactive Walkthrough</title>
+<style>
+  :root {
+    --bg: #14221d;
+    --bg-soft: #1d312a;
+    --card: #fcf7ee;
+    --card-warm: #f2ead8;
+    --ink: #231e18;
+    --ink-muted: #61574c;
+    --tiki: #c4572c;
+    --tiki-deep: #963b17;
+    --tiki-soft: rgba(196, 87, 44, 0.12);
+    --palm: #2c6b53;
+    --gold: #cf9c38;
+    --border: rgba(35, 30, 24, 0.11);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 16% 12%, rgba(207, 156, 56, 0.18), transparent 40%),
+      radial-gradient(circle at 86% 86%, rgba(196, 87, 44, 0.22), transparent 44%),
+      linear-gradient(155deg, #11201b 0%, #1a3028 52%, #101c17 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* Header / Overview Card */
+  .hero {
+    background: linear-gradient(150deg, var(--card) 0%, var(--card-warm) 100%);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(207, 156, 56, 0.38);
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    gap: 18px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tiki-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tiki);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5.2vw, 42px);
+    line-height: 1.06;
+    margin: 0 0 8px;
+    color: #1c1610;
+    letter-spacing: -0.015em;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(35, 30, 24, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(35, 30, 24, 0.08);
+  }
+
+  .glassware-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: rgba(44, 107, 83, 0.12);
+    border: 1px solid rgba(44, 107, 83, 0.34);
+    font-size: 13px;
+    color: #1b382d;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: var(--palm);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+  }
+
+  .hero-art {
+    width: 150px;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(207, 156, 56, 0.22);
+    margin-top: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0;
+    color: #1c1610;
+  }
+
+  .check-progress {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .subhead {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tiki-deep);
+    margin: 16px 0 8px;
+  }
+
+  /* Unit Toggle */
+  .unit-toggle {
+    display: inline-flex;
+    background: #eae0ce;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 30, 24, 0.08);
+  }
+
+  .unit-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .unit-btn.active {
+    background: #1b3329;
+    color: #fcf4e3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Ingredients Checklist */
+  .ing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .ing-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: #fffdf9;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    user-select: none;
+  }
+
+  .ing-item:hover {
+    border-color: rgba(196, 87, 44, 0.48);
+  }
+
+  .ing-item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .custom-check {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 6px;
+    border: 2px solid #ad9d8a;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    transition: all 0.18s ease;
+  }
+
+  .ing-item.checked {
+    background: #f5ede0;
+    border-color: rgba(35, 30, 24, 0.08);
+    opacity: 0.72;
+  }
+
+  .ing-item.checked .custom-check {
+    background: var(--tiki-deep);
+    border-color: var(--tiki-deep);
+  }
+
+  .ing-item.checked .custom-check::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+
+  .ing-text {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .ing-item.checked .ing-text {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .ing-amount {
+    font-weight: 700;
+    color: #1c1610;
+  }
+
+  .ing-note {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+
+  .subrecipe-box {
+    background: #f4ece0;
+    border: 1px solid rgba(196, 87, 44, 0.25);
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    display: grid;
+    gap: 6px;
+  }
+
+  .subrecipe-box strong {
+    color: var(--tiki-deep);
+  }
+
+  .unit-footnote {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Walkthrough Card */
+  .walkthrough-card {
+    position: relative;
+    padding: 20px 22px 22px;
+    touch-action: pan-y;
+    overflow: hidden;
+  }
+
+  .wt-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .wt-step-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tiki-deep);
+    background: var(--tiki-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(35, 30, 24, 0.15);
+    background: #fffdf9;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .close-btn:hover {
+    background: #ece2d0;
+    transform: scale(1.05);
+  }
+
+  .stage {
+    background: radial-gradient(circle at 50% 34%, #fffaf0 0%, #f2e4cc 68%, #e4d0af 100%);
+    border-radius: 18px;
+    border: 1px solid rgba(207, 156, 56, 0.3);
+    height: 258px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .stage.stage-dark {
+    background: radial-gradient(circle at 50% 36%, #264236 0%, #15261f 70%, #0d1813 100%);
+    border-color: rgba(207, 156, 56, 0.38);
+  }
+
+  .stage svg {
+    width: 100%;
+    height: 100%;
+    max-width: 360px;
+    max-height: 252px;
+    display: block;
+  }
+
+  .step-content {
+    text-align: center;
+    padding: 0 8px;
+    min-height: 84px;
+  }
+
+  .step-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0 0 6px;
+    color: #1c1610;
+  }
+
+  .step-instruction {
+    font-size: 14.8px;
+    color: #362d24;
+    margin: 0 auto;
+    max-width: 540px;
+  }
+
+  .step-tip {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 6px auto 0;
+    max-width: 500px;
+    font-style: italic;
+  }
+
+  /* Controls */
+  .wt-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 30, 24, 0.14);
+    background: #fffdf9;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: #1b3329;
+    color: #fcf4e3;
+    border-color: #1b3329;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .nav-btn.primary {
+    background: #1b3329;
+    color: #fcf4e3;
+    border-color: #1b3329;
+  }
+
+  .nav-btn.primary:hover:not(:disabled) {
+    background: var(--tiki-deep);
+    border-color: var(--tiki-deep);
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dot-btn {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: none;
+    background: rgba(35, 30, 24, 0.22);
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .dot-btn.active {
+    width: 26px;
+    background: var(--tiki-deep);
+  }
+
+  .hint-row {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  /* Done Mixing Card */
+  .done-card {
+    display: none;
+    text-align: center;
+    padding: 28px 22px;
+  }
+
+  .done-card.visible {
+    display: block;
+  }
+
+  .done-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    margin: 6px 0 8px;
+    color: #1c1610;
+  }
+
+  .done-card p {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    max-width: 440px;
+    margin: 0 auto 18px;
+  }
+
+  .reopen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 999px;
+    background: #1b3329;
+    color: #fcf4e3;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+
+  .reopen-btn:hover {
+    background: var(--tiki-deep);
+    transform: translateY(-1px);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .footer {
+    text-align: center;
+    color: rgba(252, 244, 227, 0.65);
+    font-size: 12px;
+    margin-top: 22px;
+  }
+
+  /* SVG Animations */
+  @keyframes streamFlow {
+    0% { stroke-dashoffset: 32; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .stream-dash {
+    stroke-dasharray: 10 6;
+    animation: streamFlow 0.85s linear infinite;
+  }
+
+  @keyframes shakeMotion {
+    0% { transform: translate(-7px, 5px) rotate(-15deg); }
+    25% { transform: translate(7px, -6px) rotate(-8deg); }
+    50% { transform: translate(-6px, -5px) rotate(-17deg); }
+    75% { transform: translate(8px, 6px) rotate(-10deg); }
+    100% { transform: translate(-7px, 5px) rotate(-15deg); }
+  }
+  .anim-shaker {
+    transform-origin: 180px 124px;
+    animation: shakeMotion 0.34s ease-in-out infinite;
+  }
+
+  @keyframes frostPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.92); }
+    50% { opacity: 0.95; transform: scale(1.1); }
+  }
+  .frost-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: frostPulse 1.8s ease-in-out infinite;
+  }
+  .frost-star.s2 { animation-delay: 0.6s; }
+  .frost-star.s3 { animation-delay: 1.2s; }
+
+  @keyframes fillCollins {
+    0% { transform: translateY(84px); }
+    58% { transform: translateY(0px); }
+    88% { transform: translateY(0px); }
+    100% { transform: translateY(84px); }
+  }
+  .anim-fill-collins {
+    animation: fillCollins 3.6s ease-in-out infinite;
+  }
+
+  @keyframes pourToggle {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    56% { opacity: 1; }
+    66% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .anim-pour {
+    animation: pourToggle 3.6s ease-in-out infinite;
+  }
+
+  @keyframes swirlCinn {
+    0%, 100% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+  }
+  .swirl-cinn {
+    animation: swirlCinn 2s ease-in-out infinite;
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 22px 18px 18px;
+    }
+    .meta-pills {
+      justify-content: center;
+    }
+    .glassware-banner {
+      justify-content: center;
+      text-align: left;
+    }
+    .hero-art {
+      width: 132px;
+      height: 158px;
+      order: -1;
+    }
+    .card {
+      padding: 18px 16px;
+    }
+    .stage {
+      height: 230px;
+    }
+    .nav-btn {
+      padding: 0 12px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- Hero / Overview Card -->
+    <header class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Shaken / Tiki</div>
+        <h1>BLT's Zombie</h1>
+        <p class="attribution">Source: <strong>BLT, HTX (with John's edits)</strong></p>
+
+        <div class="meta-pills">
+          <span class="pill">Dark Rum, Light Rum &amp; 151 Rum</span>
+          <span class="pill">Donn's mix? + bitters</span>
+          <span class="pill">Double strained</span>
+        </div>
+
+        <div class="glassware-banner">
+          <svg width="24" height="30" viewBox="0 0 24 32" fill="none" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="25" rx="2" stroke="#2c6b53" stroke-width="1.6" fill="rgba(218,125,58,0.32)"/>
+            <line x1="6" y1="24" x2="18" y2="24" stroke="#2c6b53" stroke-width="1.2"/>
+            <path d="M9 12 H15 M9 16 H15" stroke="#2c6b53" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <div>
+            <span class="g-label">Glassware</span>
+            Tiki mug or Collins glass — shake with ice &amp; double strain
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiki Mug & Tall Collins Glass Hero SVG -->
+      <div class="hero-art" aria-label="BLT's Zombie served in a carved tiki mug or tall Collins glass">
+        <svg viewBox="0 0 170 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zombieLiquid" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c45c26"/>
+              <stop offset="40%" stop-color="#e89438"/>
+              <stop offset="78%" stop-color="#d46b28"/>
+              <stop offset="100%" stop-color="#9e3e16"/>
+            </linearGradient>
+            <linearGradient id="tikiClay" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6b4226"/>
+              <stop offset="38%" stop-color="#a86d3e"/>
+              <stop offset="78%" stop-color="#87532b"/>
+              <stop offset="100%" stop-color="#52311a"/>
+            </linearGradient>
+          </defs>
+          <!-- Shadow -->
+          <ellipse cx="86" cy="172" rx="62" ry="9" fill="#3a2f22" opacity="0.22"/>
+          <!-- Back tall Collins glass -->
+          <path d="M84 32 L132 32 L128 164 C127.5 168, 124 170, 120 170 L92 170 C88 170, 84.5 168, 84 164 Z" fill="rgba(255,255,255,0.45)" stroke="#7a8c82" stroke-width="1.8"/>
+          <path d="M88 48 L128 48 L125 156 L91 156 Z" fill="url(#zombieLiquid)"/>
+          <ellipse cx="108" cy="48" rx="20" ry="4" fill="#f5b858"/>
+          <path d="M93 52 L96 154" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Heavy Collins bottom -->
+          <path d="M90 156 L126 156 L125 164 C124.5 167, 122 168, 119 168 L93 168 C90 168, 89.5 167, 89 164 Z" fill="rgba(220,235,230,0.75)"/>
+          <ellipse cx="108" cy="32" rx="24" ry="4.5" fill="none" stroke="#859a8f" stroke-width="1.6"/>
+          <!-- Front carved tiki mug -->
+          <path d="M36 52 L88 52 L85 162 C84.5 167, 80 170, 74 170 L50 170 C44 170, 39.5 167, 39 162 Z" fill="url(#tikiClay)" stroke="#472814" stroke-width="1.8"/>
+          <ellipse cx="62" cy="52" rx="26" ry="5.5" fill="#d97b32" stroke="#472814" stroke-width="1.6"/>
+          <!-- Carved tiki bands & eyes -->
+          <path d="M38 78 Q62 84 86 78" stroke="#472814" stroke-width="2" fill="none"/>
+          <path d="M39 144 Q62 150 85 144" stroke="#472814" stroke-width="2" fill="none"/>
+          <path d="M46 98 L58 104 L46 110 Z" fill="#472814"/>
+          <path d="M78 98 L66 104 L78 110 Z" fill="#472814"/>
+          <circle cx="51" cy="104" r="2" fill="#f5c65c"/>
+          <circle cx="73" cy="104" r="2" fill="#f5c65c"/>
+          <path d="M46 124 L78 124 L76 135 L48 135 Z" fill="#3a2010"/>
+          <line x1="54" y1="124" x2="54" y2="135" stroke="#d8c0a0" stroke-width="2"/>
+          <line x1="62" y1="124" x2="62" y2="135" stroke="#d8c0a0" stroke-width="2"/>
+          <line x1="70" y1="124" x2="70" y2="135" stroke="#d8c0a0" stroke-width="2"/>
+          <!-- Mint/palm sprig accent -->
+          <path d="M62 48 C58 32, 46 24, 34 26" stroke="#2c6b53" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M52 32 C44 26, 38 30, 42 36" fill="#3e8c6d"/>
+          <path d="M58 38 C56 26, 64 20, 72 24" stroke="#2c6b53" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M64 29 C70 24, 76 28, 70 34" fill="#3e8c6d"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Ingredients Checklist -->
+    <section class="card" aria-labelledby="ingredients-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="ingredients-heading">Ingredients</h2>
+          <div class="check-progress" id="checkProgress">0 of 9 checked</div>
+        </div>
+        <div class="unit-toggle" role="group" aria-label="Measurement units">
+          <button type="button" class="unit-btn active" data-unit="oz">Ounces</button>
+          <button type="button" class="unit-btn" data-unit="vol">Volume</button>
+          <button type="button" class="unit-btn" data-unit="g">Grams</button>
+        </div>
+      </div>
+
+      <ul class="ing-list" id="ingList"></ul>
+
+      <div class="subhead">Inline Reference Sub-Recipes</div>
+      <div class="subrecipe-box">
+        <div><strong>Donn's Mix (also called Donn's spice #4):</strong> 2:1 mix of grapefruit juice with rich cinnamon syrup.</div>
+        <div><strong>Rich Cinnamon Syrup:</strong> 3 large cinnamon sticks, 1 cup sugar, 1/2 cup water.</div>
+      </div>
+
+      <p class="unit-footnote" id="unitFootnote">Showing original recipe measurements in ounces and dashes.</p>
+    </section>
+
+    <!-- Interactive Step-by-Step Walkthrough -->
+    <section class="card walkthrough-card" id="walkthroughCard" aria-labelledby="stepTag">
+      <div class="wt-topbar">
+        <span class="wt-step-tag" id="stepTag">Step 1 of 4</span>
+        <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">&times;</button>
+      </div>
+
+      <div class="stage" id="stage" aria-live="polite"></div>
+
+      <div class="step-content">
+        <h3 class="step-title" id="stepTitle"></h3>
+        <p class="step-instruction" id="stepInstruction"></p>
+        <p class="step-tip" id="stepTip"></p>
+      </div>
+
+      <div class="wt-controls">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">&#8592; Prev</button>
+        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
+        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">Next &#8594;</button>
+      </div>
+
+      <div class="hint-row">Use arrow keys or swipe left / right to step through</div>
+    </section>
+
+    <!-- Done Mixing Card -->
+    <section class="card done-card" id="doneCard" aria-live="polite">
+      <svg width="92" height="106" viewBox="0 0 170 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="86" cy="172" rx="58" ry="8" fill="#3a2f22" opacity="0.2"/>
+        <path d="M84 32 L132 32 L128 164 C127.5 168, 124 170, 120 170 L92 170 C88 170, 84.5 168, 84 164 Z" fill="rgba(255,255,255,0.45)" stroke="#7a8c82" stroke-width="1.8"/>
+        <path d="M88 48 L128 48 L125 156 L91 156 Z" fill="#d8752e"/>
+        <path d="M36 52 L88 52 L85 162 C84.5 167, 80 170, 74 170 L50 170 C44 170, 39.5 167, 39 162 Z" fill="#87532b" stroke="#472814" stroke-width="1.8"/>
+        <ellipse cx="62" cy="52" rx="26" ry="5.5" fill="#d97b32" stroke="#472814" stroke-width="1.6"/>
+        <path d="M46 98 L58 104 L46 110 Z" fill="#472814"/>
+        <path d="M78 98 L66 104 L78 110 Z" fill="#472814"/>
+        <path d="M46 124 L78 124 L76 135 L48 135 Z" fill="#3a2010"/>
+      </svg>
+      <h3>Done mixing</h3>
+      <p>Your BLT's Zombie is shaken until chilled and double strained into a tiki mug or tall Collins glass.</p>
+      <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
+    </section>
+
+    <footer class="footer">
+      BLT's Zombie · Tiki mug or Collins glass · Source: BLT, HTX (with John's edits)
+    </footer>
+  </div>
+
+<script>
+(function () {
+  const ingredients = [
+    { oz: "1/2 oz lime juice", vol: "15 ml (1 tbsp) lime juice", g: "~15 g lime juice", note: "" },
+    { oz: "1/2 oz lemon juice", vol: "15 ml (1 tbsp) lemon juice", g: "~15 g lemon juice", note: "" },
+    { oz: "1/2 oz pineapple juice", vol: "15 ml (1 tbsp) pineapple juice", g: "~15 g pineapple juice", note: "" },
+    { oz: "1 oz passion fruit puree", vol: "30 ml (2 tbsp) passion fruit puree", g: "~31 g passion fruit puree", note: "" },
+    {
+      oz: "1/2 oz Donn's mix? (2:1 mix of grapefruit juice w rich cinnamon syrup(also called Donn's spice #4)) (rich cinnamon syrup made by 3 large cinnamon sticks, 1 cup sugar, 1/2 cup water)",
+      vol: "15 ml (1 tbsp) Donn's mix? (2:1 grapefruit juice + rich cinnamon syrup)",
+      g: "~16 g Donn's mix? (2:1 grapefruit juice + rich cinnamon syrup)",
+      note: "See inline reference sub-recipes below"
+    },
+    { oz: "2 dashes Angostura bitters", vol: "2 dashes (~1.5 ml) Angostura bitters", g: "2 dashes Angostura bitters", note: "" },
+    { oz: "1 oz dark rum", vol: "30 ml (2 tbsp) dark rum", g: "~28 g dark rum", note: "" },
+    { oz: "1 oz light rum", vol: "30 ml (2 tbsp) light rum", g: "~28 g light rum", note: "" },
+    { oz: "1 oz 151 rum", vol: "30 ml (2 tbsp) 151 rum", g: "~25 g 151 rum", note: "" }
+  ];
+
+  const steps = [
+    {
+      title: "Prep Donn's Mix (Spice #4)",
+      instruction: "Donn's Mix (also called Donn's spice #4): 2:1 mix of grapefruit juice with rich cinnamon syrup.",
+      tip: "Rich cinnamon syrup: 3 large cinnamon sticks, 1 cup sugar, 1/2 cup water.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 252" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dmMix" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f2994a"/>
+              <stop offset="100%" stop-color="#b85d22"/>
+            </linearGradient>
+          </defs>
+          <!-- Labels -->
+          <g font-size="10" font-weight="700" text-anchor="middle" fill="#4f3728">
+            <text x="128" y="34">2 parts Grapefruit</text>
+            <text x="234" y="34">1 part Cinnamon Syrup</text>
+          </g>
+          <!-- Two streams -->
+          <path class="stream-dash" d="M128 42 C128 74, 154 96, 162 126" stroke="#f0725d" stroke-width="7.5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M234 42 C234 74, 206 96, 198 126" stroke="#9e531c" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Measuring glass -->
+          <ellipse cx="180" cy="212" rx="60" ry="9" fill="#4e3824" opacity="0.16"/>
+          <path d="M124 106 L236 106 L228 206 C227.5 210, 223 212, 218 212 L142 212 C137 212, 132.5 210, 132 206 Z" fill="#ffffff" fill-opacity="0.48" stroke="#967f66" stroke-width="2"/>
+          <path d="M129 128 L231 128 L226 204 C225.5 208, 222 209, 218 209 L142 209 C138 209, 134.5 208, 134 204 Z" fill="url(#dmMix)"/>
+          <ellipse cx="180" cy="128" rx="51" ry="7" fill="#f7b26b"/>
+          <path class="swirl-cinn" d="M144 162 C164 154, 192 172, 216 160" stroke="#75330b" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+          <!-- Cinnamon sticks leaning beside glass -->
+          <g transform="translate(248, 134) rotate(14)">
+            <rect x="0" y="0" width="11" height="72" rx="4" fill="#7d3f1d" stroke="#4f240e" stroke-width="1.5"/>
+            <rect x="14" y="6" width="11" height="66" rx="4" fill="#944d26" stroke="#4f240e" stroke-width="1.5"/>
+          </g>
+          <ellipse cx="180" cy="106" rx="56" ry="7.5" fill="none" stroke="#967f66" stroke-width="2"/>
+        </svg>
+      `
+    },
+    {
+      title: "Build in Shaker With Ice",
+      instruction: "Combine lime juice, lemon juice, pineapple juice, passion fruit puree, Donn's mix, Angostura bitters, dark rum, light rum, and 151 rum in a shaker with ice.",
+      tip: "Add all three rums (dark, light, and 151) plus citrus, juices, Donn's mix, and 2 dashes bitters.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 252" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zShaker" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#879299"/>
+              <stop offset="35%" stop-color="#f0f4f7"/>
+              <stop offset="72%" stop-color="#b8c3c9"/>
+              <stop offset="100%" stop-color="#6b767d"/>
+            </linearGradient>
+          </defs>
+          <g font-size="9.5" font-weight="700" text-anchor="middle" fill="#4f3728">
+            <text x="116" y="34">Juices</text>
+            <text x="158" y="22">Passion/Donn's</text>
+            <text x="206" y="22">3 Rums</text>
+            <text x="246" y="34">Bitters</text>
+          </g>
+          <path class="stream-dash" d="M116 40 C116 74, 146 88, 152 114" stroke="#e8c83c" stroke-width="5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M158 28 C158 64, 166 86, 168 112" stroke="#eb7f2c" stroke-width="5.5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M206 28 C206 64, 194 86, 190 112" stroke="#994218" stroke-width="5.5" stroke-linecap="round"/>
+          <path class="stream-dash" d="M246 40 C246 74, 214 88, 208 114" stroke="#611d0f" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="180" cy="216" rx="54" ry="8" fill="#403224" opacity="0.18"/>
+          <path d="M132 100 L228 100 L216 210 L144 210 Z" fill="url(#zShaker)" stroke="#5c676e" stroke-width="2"/>
+          <ellipse cx="180" cy="100" rx="48" ry="8" fill="#d9e2e6" stroke="#5c676e" stroke-width="1.6"/>
+          <g fill="#e4f3fa" stroke="#7ea2b8" stroke-width="1.2">
+            <rect x="148" y="118" width="20" height="20" rx="4" transform="rotate(-10 158 128)"/>
+            <rect x="176" y="120" width="22" height="22" rx="4" transform="rotate(14 187 131)"/>
+            <rect x="158" y="144" width="22" height="22" rx="4" transform="rotate(8 169 155)"/>
+            <rect x="184" y="152" width="19" height="19" rx="3.5" transform="rotate(-12 193 161)"/>
+          </g>
+          <rect x="140" y="142" width="80" height="62" fill="#e68932" opacity="0.34"/>
+          <path d="M132 100 L228 100 L216 210 L144 210 Z" fill="none" stroke="#5c676e" stroke-width="2"/>
+        </svg>
+      `
+    },
+    {
+      title: "Shake Well Until Chilled",
+      instruction: "Shake well until chilled.",
+      tip: "Shake thoroughly with ice to marry the rums, tart citrus, passion fruit, and spiced Donn's mix.",
+      dark: false,
+      svg: `
+        <svg viewBox="0 0 360 252" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zShakerC" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#879299"/>
+              <stop offset="38%" stop-color="#f5f8fa"/>
+              <stop offset="72%" stop-color="#b8c3c9"/>
+              <stop offset="100%" stop-color="#6a747a"/>
+            </linearGradient>
+          </defs>
+          <path d="M88 96 C76 118, 76 146, 90 168" stroke="#c4572c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <path d="M272 82 C284 104, 284 132, 270 154" stroke="#c4572c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <g class="anim-shaker">
+            <path d="M142 120 L218 120 L206 198 L154 198 Z" fill="url(#zShakerC)" stroke="#5b656b" stroke-width="2"/>
+            <path d="M142 120 C144 92, 158 76, 166 74 L194 74 C202 76, 216 92, 218 120 Z" fill="url(#zShakerC)" stroke="#5b656b" stroke-width="2"/>
+            <path d="M164 74 L167 52 L193 52 L196 74 Z" fill="url(#zShakerC)" stroke="#5b656b" stroke-width="2"/>
+            <line x1="142" y1="120" x2="218" y2="120" stroke="#5b656b" stroke-width="2"/>
+          </g>
+          <g fill="#5b9cc2">
+            <path class="frost-star" d="M104 72 L107 64 L110 72 L118 75 L110 78 L107 86 L104 78 L96 75 Z"/>
+            <path class="frost-star s2" d="M254 166 L256.5 159 L259 166 L266 168.5 L259 171 L256.5 178 L254 171 L247 168.5 Z"/>
+            <path class="frost-star s3" d="M248 64 L250 58 L252 64 L258 66 L252 68 L250 74 L248 68 L242 66 Z"/>
+          </g>
+        </svg>
+      `
+    },
+    {
+      title: "Double Strain & Serve",
+      instruction: "Double strain into a tiki mug or Collins glass.",
+      tip: "Strain through a Hawthorne + fine mesh strainer for a silky tropical finish.",
+      dark: true,
+      svg: `
+        <svg viewBox="0 0 360 252" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zPour" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c45c26"/>
+              <stop offset="40%" stop-color="#e89438"/>
+              <stop offset="78%" stop-color="#d46b28"/>
+              <stop offset="100%" stop-color="#9e3e16"/>
+            </linearGradient>
+            <clipPath id="collinsInner">
+              <path d="M150 96 L210 96 L206 202 L154 202 Z"/>
+            </clipPath>
+          </defs>
+          <!-- Subtle tropical glow -->
+          <circle cx="180" cy="140" r="88" fill="#cf9c38" opacity="0.14"/>
+          <ellipse cx="180" cy="222" rx="52" ry="8" fill="#060c09" opacity="0.5"/>
+          <!-- Hawthorne + Fine Mesh Strainer silhouette above glass -->
+          <ellipse cx="180" cy="30" rx="34" ry="7" fill="#c5ced4" stroke="#626c73" stroke-width="1.6"/>
+          <path d="M154 36 C162 56, 198 56, 206 36" fill="none" stroke="#d9e0e6" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="214" y1="30" x2="262" y2="26" stroke="#c5ced4" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Pour stream -->
+          <path class="anim-pour" d="M180 48 L180 132" stroke="#e89438" stroke-width="8" stroke-linecap="round"/>
+          <!-- Tall Collins glass -->
+          <path d="M146 86 L214 86 L209 212 C208.5 217, 205 220, 200 220 L160 220 C155 220, 151.5 217, 151 212 Z" fill="rgba(255,255,255,0.22)" stroke="#b8c9c0" stroke-width="2"/>
+          <!-- Animated fill -->
+          <g clip-path="url(#collinsInner)">
+            <g class="anim-fill-collins">
+              <rect x="146" y="102" width="68" height="106" fill="url(#zPour)"/>
+              <ellipse cx="180" cy="102" rx="32" ry="5.5" fill="#f7bd63"/>
+            </g>
+          </g>
+          <!-- Heavy bottom -->
+          <path d="M153 202 L207 202 L206 212 C205.5 216, 202 218, 199 218 L161 218 C158 218, 154.5 216, 154 212 Z" fill="rgba(220,235,230,0.52)"/>
+          <path d="M154 96 L157 204" stroke="#ffffff" stroke-opacity="0.48" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="180" cy="86" rx="34" ry="5.8" fill="none" stroke="#b8c9c0" stroke-width="1.8"/>
+          <!-- Small carved tiki mug badge silhouette beside -->
+          <g transform="translate(232, 134) scale(0.75)">
+            <path d="M10 12 L52 12 L49 92 C48.5 96, 45 98, 41 98 L21 98 C17 98, 13.5 96, 13 92 Z" fill="#87532b" stroke="#472814" stroke-width="2"/>
+            <ellipse cx="31" cy="12" rx="21" ry="4.5" fill="#d97b32" stroke="#472814" stroke-width="1.8"/>
+            <path d="M18 44 L28 49 L18 54 Z" fill="#472814"/>
+            <path d="M44 44 L34 49 L44 54 Z" fill="#472814"/>
+            <path d="M18 68 L44 68 L42 78 L20 78 Z" fill="#3a2010"/>
+          </g>
+        </svg>
+      `
+    }
+  ];
+
+  let currentUnit = "oz";
+  let currentStep = 0;
+  const checkedState = ingredients.map(() => false);
+
+  const ingListEl = document.getElementById("ingList");
+  const checkProgressEl = document.getElementById("checkProgress");
+  const unitFootnoteEl = document.getElementById("unitFootnote");
+  const unitBtns = document.querySelectorAll(".unit-btn");
+
+  const walkthroughCard = document.getElementById("walkthroughCard");
+  const doneCard = document.getElementById("doneCard");
+  const stepTagEl = document.getElementById("stepTag");
+  const stageEl = document.getElementById("stage");
+  const stepTitleEl = document.getElementById("stepTitle");
+  const stepInstructionEl = document.getElementById("stepInstruction");
+  const stepTipEl = document.getElementById("stepTip");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const dotsEl = document.getElementById("dots");
+  const closeBtn = document.getElementById("closeBtn");
+  const reopenBtn = document.getElementById("reopenBtn");
+
+  function renderIngredients() {
+    ingListEl.innerHTML = "";
+    ingredients.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "ing-item" + (checkedState[idx] ? " checked" : "");
+      li.setAttribute("role", "checkbox");
+      li.setAttribute("aria-checked", String(checkedState[idx]));
+      li.tabIndex = 0;
+
+      li.innerHTML = `
+        <input type="checkbox" ${checkedState[idx] ? "checked" : ""} aria-hidden="true" />
+        <span class="custom-check" aria-hidden="true"></span>
+        <span class="ing-text">
+          <span class="ing-amount">${item[currentUnit]}</span>
+          ${item.note ? `<span class="ing-note">${item.note}</span>` : ""}
+        </span>
+      `;
+
+      const toggle = () => {
+        checkedState[idx] = !checkedState[idx];
+        renderIngredients();
+      };
+      li.addEventListener("click", toggle);
+      li.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      ingListEl.appendChild(li);
+    });
+
+    const count = checkedState.filter(Boolean).length;
+    checkProgressEl.textContent = `${count} of ${ingredients.length} checked`;
+
+    if (currentUnit === "oz") {
+      unitFootnoteEl.textContent = "Showing original recipe measurements in ounces and dashes.";
+    } else if (currentUnit === "vol") {
+      unitFootnoteEl.textContent = "Showing metric/kitchen volume equivalents (ml, tbsp, dashes).";
+    } else {
+      unitFootnoteEl.textContent = "Showing approximate gram equivalents using typical liquid densities.";
+    }
+  }
+
+  unitBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentUnit = btn.dataset.unit;
+      unitBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderIngredients();
+    });
+  });
+
+  function renderDots() {
+    dotsEl.innerHTML = "";
+    steps.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dot-btn" + (idx === currentStep ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === currentStep));
+      btn.setAttribute("aria-label", `Go to step ${idx + 1}`);
+      btn.addEventListener("click", () => {
+        currentStep = idx;
+        renderStep();
+      });
+      dotsEl.appendChild(btn);
+    });
+  }
+
+  function renderStep() {
+    const s = steps[currentStep];
+    stepTagEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+    stageEl.classList.toggle("stage-dark", s.dark);
+    stageEl.innerHTML = s.svg;
+    stepTitleEl.textContent = s.title;
+    stepInstructionEl.textContent = s.instruction;
+    stepTipEl.textContent = s.tip;
+    prevBtn.disabled = currentStep === 0;
+    nextBtn.textContent = currentStep === steps.length - 1 ? "Finish ✓" : "Next \u2192";
+    renderDots();
+  }
+
+  function goPrev() {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      renderStep();
+    }
+  }
+
+  function goNext() {
+    if (currentStep < steps.length - 1) {
+      currentStep += 1;
+      renderStep();
+    } else {
+      closeWalkthrough();
+    }
+  }
+
+  function closeWalkthrough() {
+    walkthroughCard.classList.add("hidden");
+    doneCard.classList.add("visible");
+  }
+
+  function reopenWalkthrough() {
+    doneCard.classList.remove("visible");
+    walkthroughCard.classList.remove("hidden");
+    renderStep();
+  }
+
+  prevBtn.addEventListener("click", goPrev);
+  nextBtn.addEventListener("click", goNext);
+  closeBtn.addEventListener("click", closeWalkthrough);
+  reopenBtn.addEventListener("click", reopenWalkthrough);
+
+  document.addEventListener("keydown", (e) => {
+    if (walkthroughCard.classList.contains("hidden")) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === "Escape") {
+      closeWalkthrough();
+    }
+  });
+
+  let touchStartX = 0;
+  let touchEndX = 0;
+  walkthroughCard.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  walkthroughCard.addEventListener("touchend", (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const dx = touchEndX - touchStartX;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  renderIngredients();
+  renderStep();
+})();
+</script>
+</body>
+</html>
