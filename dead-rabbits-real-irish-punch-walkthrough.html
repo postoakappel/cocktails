@@ -9,7 +9,7 @@
 <style>
   :root {
     --bg: #17120e;
-    --card: #fcf7ef;
+    --card: #f8f7f3;
     --card-warm: #f2e8da;
     --ink: #241b16;
     --ink-muted: #665447;
@@ -48,7 +48,7 @@
   }
 
   .hero {
-    background: linear-gradient(150deg, var(--card) 0%, var(--card-warm) 100%);
+    background: var(--card);
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
@@ -146,14 +146,15 @@
   }
 
   .editorial-img {
-    background: #faf9f6;
+    background: transparent;
     border-radius: 10px;
     width: 100%;
     height: auto;
     aspect-ratio: 4/3;
     object-fit: cover;
     display: block;
-    border: 1px solid rgba(36, 27, 22, 0.09);
+    border: none;
+    mix-blend-mode: multiply;
   }
 
   .hero-art {
