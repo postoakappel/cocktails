@@ -9,7 +9,7 @@
 <style>
   :root {
     --bg: #1c1512;
-    --card: #fcf7ef;
+    --card: #F1EFE8;
     --card-warm: #f2e8da;
     --ink: #241b16;
     --ink-muted: #665447;
@@ -47,7 +47,7 @@
   }
 
   .hero {
-    background: linear-gradient(150deg, var(--card) 0%, var(--card-warm) 100%);
+    background: var(--card);
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
@@ -139,8 +139,8 @@
   }
 
   .hero-art {
-    width: 150px;
-    height: 158px;
+    width: 210px;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,21 +368,23 @@
   }
 
   .stage {
-    background: radial-gradient(circle at 50% 34%, #fffaf2 0%, #f1e3cf 68%, #e4d0b2 100%);
-    border-radius: 18px;
-    border: 1px solid rgba(196, 106, 34, 0.28);
-    height: 256px;
+    background: var(--card);
+    border-radius: 14px;
+    border: none;
+    height: auto;
+    padding: 6px 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     position: relative;
     overflow: hidden;
-    margin-bottom: 16px;
+    margin: 0 auto 16px;
   }
 
   .stage.stage-dark {
-    background: radial-gradient(circle at 50% 36%, #3c2b21 0%, #231914 70%, #150f0c 100%);
-    border-color: rgba(212, 130, 56, 0.36);
+    background: var(--card);
+    border: none;
   }
 
   .stage svg {
@@ -554,74 +556,37 @@
   }
 
   /* SVG Animations */
-  @keyframes smokeRise {
-    0% { transform: translateY(0) scale(0.95); opacity: 0; }
-    30% { opacity: 0.55; }
-    100% { transform: translateY(-30px) scale(1.08); opacity: 0; }
-  }
+  
   .smoke-wisp {
-    animation: smokeRise 2.8s ease-in-out infinite;
   }
   .smoke-wisp.w2 { animation-delay: 0.9s; }
   .smoke-wisp.w3 { animation-delay: 1.7s; }
 
-  @keyframes streamFlow {
-    0% { stroke-dashoffset: 32; }
-    100% { stroke-dashoffset: 0; }
-  }
+  
   .stream-dash {
     stroke-dasharray: 10 6;
-    animation: streamFlow 0.85s linear infinite;
   }
 
-  @keyframes shakeMotion {
-    0% { transform: translate(-7px, 5px) rotate(-14deg); }
-    25% { transform: translate(7px, -6px) rotate(-8deg); }
-    50% { transform: translate(-6px, -5px) rotate(-16deg); }
-    75% { transform: translate(7px, 5px) rotate(-9deg); }
-    100% { transform: translate(-7px, 5px) rotate(-14deg); }
-  }
+  
   .anim-shaker {
     transform-origin: 180px 128px;
-    animation: shakeMotion 0.36s ease-in-out infinite;
   }
 
-  @keyframes fillRock {
-    0% { transform: translateY(68px); }
-    58% { transform: translateY(0px); }
-    88% { transform: translateY(0px); }
-    100% { transform: translateY(68px); }
-  }
+  
   .anim-fill-rock {
-    animation: fillRock 3.6s ease-in-out infinite;
   }
 
-  @keyframes pourToggle {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    56% { opacity: 1; }
-    66% { opacity: 0; }
-    100% { opacity: 0; }
-  }
+  
   .anim-pour {
-    animation: pourToggle 3.6s ease-in-out infinite;
   }
 
-  @keyframes twistFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(5px) rotate(4deg); }
-  }
+  
   .anim-twist {
     transform-origin: 180px 92px;
-    animation: twistFloat 2.8s ease-in-out infinite;
   }
 
-  @keyframes swirlHoney {
-    0%, 100% { transform: translateX(-6px); }
-    50% { transform: translateX(6px); }
-  }
+  
   .swirl-honey {
-    animation: swirlHoney 2.2s ease-in-out infinite;
   }
 
   @media (max-width: 560px) {
@@ -653,6 +618,42 @@
       font-size: 13px;
     }
   }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+  .done-card .editorial-img {
+    max-width: 240px;
+    margin: 0 auto 12px;
+  }
+  @media (max-width: 600px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -686,46 +687,7 @@
 
       <!-- Rocks Glass Over Large Rock With Orange Twist Hero SVG -->
       <div class="hero-art" aria-label="Double Dragon's Burnt Reynolds in a rocks glass over a large rock with orange twist">
-        <svg viewBox="0 0 160 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="brLiquid" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9e4d12"/>
-              <stop offset="35%" stop-color="#e39234"/>
-              <stop offset="72%" stop-color="#c97220"/>
-              <stop offset="100%" stop-color="#873e0c"/>
-            </linearGradient>
-            <linearGradient id="brBase" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#8f8479" stop-opacity="0.5"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.92"/>
-              <stop offset="76%" stop-color="#ccc2b6" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#786e64" stop-opacity="0.52"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="80" cy="146" rx="54" ry="9" fill="#3a281c" opacity="0.22"/>
-          <!-- Subtle smoke wisps above glass -->
-          <g stroke="#8c7d72" stroke-width="2.4" stroke-linecap="round" opacity="0.4" fill="none">
-            <path class="smoke-wisp" d="M64 38 C58 28, 70 20, 64 10"/>
-            <path class="smoke-wisp w2" d="M96 42 C102 30, 90 22, 96 12"/>
-          </g>
-          <!-- Heavy-bottomed rocks glass -->
-          <path d="M30 38 L130 38 L124 134 C123.5 141, 118 144, 110 144 L50 144 C42 144, 36.5 141, 36 134 Z" fill="rgba(255,255,255,0.42)" stroke="#918376" stroke-width="2"/>
-          <!-- Amber sour liquid -->
-          <path d="M35 64 L125 64 L121 120 L39 120 Z" fill="url(#brLiquid)"/>
-          <!-- Large clear ice rock / cube -->
-          <rect x="52" y="58" width="56" height="52" rx="7" fill="rgba(255,252,246,0.42)" stroke="rgba(255,255,255,0.78)" stroke-width="1.6"/>
-          <path d="M58 66 L76 66 L58 84 Z" fill="#ffffff" opacity="0.48"/>
-          <!-- Surface ellipse -->
-          <ellipse cx="80" cy="64" rx="45" ry="8" fill="#eba446" opacity="0.72"/>
-          <!-- Orange twist garnish -->
-          <path d="M62 56 C72 44, 92 46, 102 58 C108 65, 98 73, 86 68" stroke="#eb6e18" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M62 56 C72 44, 92 46, 102 58 C108 65, 98 73, 86 68" stroke="#ffb86b" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-          <!-- Heavy bottom sham -->
-          <path d="M38 120 L122 120 L121 134 C120.5 139, 116 142, 110 142 L50 142 C44 142, 39.5 139, 39 134 Z" fill="url(#brBase)"/>
-          <line x1="42" y1="126" x2="118" y2="126" stroke="#ffffff" stroke-opacity="0.78" stroke-width="2"/>
-          <!-- Side highlights & rim -->
-          <path d="M40 46 L45 128" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="80" cy="38" rx="50" ry="7.2" fill="none" stroke="#998b7e" stroke-width="2"/>
-        </svg>
+        <img class="editorial-img" src="double-dragons-burnt-reynolds-walkthrough.jpg" alt="Double Dragon\'s Burnt Reynolds in a rocks glass over a large rock with an orange twist" />
       </div>
     </header>
 
@@ -779,15 +741,7 @@
 
     <!-- Done Mixing Card -->
     <section class="card done-card" id="doneCard" aria-live="polite">
-      <svg width="96" height="100" viewBox="0 0 160 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="80" cy="146" rx="52" ry="8" fill="#3a281c" opacity="0.2"/>
-        <path d="M30 38 L130 38 L124 134 C123.5 141, 118 144, 110 144 L50 144 C42 144, 36.5 141, 36 134 Z" fill="rgba(255,255,255,0.42)" stroke="#918376" stroke-width="2"/>
-        <path d="M35 64 L125 64 L121 120 L39 120 Z" fill="#c97220"/>
-        <rect x="52" y="58" width="56" height="52" rx="7" fill="rgba(255,252,246,0.45)" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
-        <path d="M62 56 C72 44, 92 46, 102 58 C108 65, 98 73, 86 68" stroke="#eb6e18" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M38 120 L122 120 L121 134 C120.5 139, 116 142, 110 142 L50 142 C44 142, 39.5 139, 39 134 Z" fill="#d9cfc3" opacity="0.72"/>
-        <ellipse cx="80" cy="38" rx="50" ry="7.2" fill="none" stroke="#998b7e" stroke-width="2"/>
-      </svg>
+      <img class="editorial-img" src="double-dragons-burnt-reynolds-walkthrough.jpg" alt="Double Dragon\'s Burnt Reynolds" />
       <h3>Done mixing</h3>
       <p>Your Double Dragon’s Burnt Reynolds is double strained over a large rock and garnished with an orange twist.</p>
       <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
@@ -827,157 +781,28 @@
       instruction: "Combine equal parts brewed lapsang souchong tea (we use Townshend's) and honey by weight. Stir to combine.",
       tip: "Brew strong lapsang souchong for a rich smoky backbone.",
       dark: false,
-      svg: `
-        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="teaSyrup" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c97d22"/>
-              <stop offset="100%" stop-color="#6b3410"/>
-            </linearGradient>
-          </defs>
-          <g font-size="10" font-weight="700" text-anchor="middle" fill="#4f3728">
-            <text x="128" y="34">Lapsang Souchong Tea</text>
-            <text x="234" y="34">Honey (equal weight)</text>
-          </g>
-          <path class="stream-dash" d="M128 42 C128 74, 154 96, 162 128" stroke="#5e321a" stroke-width="6.5" stroke-linecap="round"/>
-          <path class="stream-dash" d="M234 42 C234 74, 206 96, 198 128" stroke="#e09a24" stroke-width="7" stroke-linecap="round"/>
-          <!-- Smoke wisps -->
-          <g stroke="#7c6e64" stroke-width="2.4" stroke-linecap="round" opacity="0.45" fill="none">
-            <path class="smoke-wisp" d="M148 92 C142 80, 154 70, 148 58"/>
-            <path class="smoke-wisp w2" d="M180 86 C186 74, 174 64, 180 50"/>
-          </g>
-          <ellipse cx="180" cy="214" rx="58" ry="9" fill="#4e3824" opacity="0.16"/>
-          <path d="M126 108 L234 108 L226 206 C225.5 210, 221 212, 216 212 L144 212 C139 212, 134.5 210, 134 206 Z" fill="#ffffff" fill-opacity="0.5" stroke="#967f66" stroke-width="2"/>
-          <path d="M131 130 L229 130 L224 204 C223.5 208, 220 209, 216 209 L144 209 C140 209, 136.5 208, 136 204 Z" fill="url(#teaSyrup)"/>
-          <ellipse cx="180" cy="130" rx="49" ry="7" fill="#d98e32"/>
-          <path class="swirl-honey" d="M144 166 C164 156, 194 176, 216 162" stroke="#f7c85c" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-          <ellipse cx="180" cy="108" rx="54" ry="7.5" fill="none" stroke="#967f66" stroke-width="2"/>
-        </svg>
-      `
+      svg: `<img class="editorial-img" src="double-dragons-burnt-reynolds-step-1.jpg" alt="Brewing lapsang souchong tea and combining with honey by weight for smoked tea honey syrup" />`
     },
     {
       title: "Add Ingredients to Tin, Ice & Shake",
       instruction: "Add ingredients to tin, add ice, and shake.",
       tip: "Combine 2 oz bonded bourbon, ¾ oz fresh lemon juice, and 1 oz smoked tea honey syrup.",
       dark: false,
-      svg: `
-        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="brShaker" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#879299"/>
-              <stop offset="38%" stop-color="#f5f8fa"/>
-              <stop offset="72%" stop-color="#b8c3c9"/>
-              <stop offset="100%" stop-color="#6a747a"/>
-            </linearGradient>
-          </defs>
-          <path d="M90 96 C78 118, 78 146, 92 168" stroke="#c46a22" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-          <path d="M270 82 C282 104, 282 132, 268 154" stroke="#c46a22" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
-          <g class="anim-shaker">
-            <path d="M142 122 L218 122 L206 202 L154 202 Z" fill="url(#brShaker)" stroke="#5b656b" stroke-width="2"/>
-            <path d="M142 122 C144 94, 158 78, 166 76 L194 76 C202 78, 216 94, 218 122 Z" fill="url(#brShaker)" stroke="#5b656b" stroke-width="2"/>
-            <path d="M164 76 L167 54 L193 54 L196 76 Z" fill="url(#brShaker)" stroke="#5b656b" stroke-width="2"/>
-            <line x1="142" y1="122" x2="218" y2="122" stroke="#5b656b" stroke-width="2"/>
-          </g>
-          <text x="180" y="226" font-size="11" font-weight="700" text-anchor="middle" fill="#665447">Bourbon · Lemon · Smoked Tea Honey Syrup + Ice</text>
-        </svg>
-      `
+      svg: `<img class="editorial-img" src="double-dragons-burnt-reynolds-step-2.jpg" alt="Bonded bourbon, fresh lemon juice, and smoked tea honey syrup ready to shake with ice" />`
     },
     {
       title: "Double Strain Over a Large Rock",
       instruction: "Double strain over a large rock in a rocks glass.",
       tip: "Strain through a Hawthorne + fine mesh strainer for a clean, velvety pour.",
       dark: false,
-      svg: `
-        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="brPour" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9e4d12"/>
-              <stop offset="38%" stop-color="#e39234"/>
-              <stop offset="72%" stop-color="#c97220"/>
-              <stop offset="100%" stop-color="#873e0c"/>
-            </linearGradient>
-            <linearGradient id="brSham" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#8f8479" stop-opacity="0.5"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.92"/>
-              <stop offset="76%" stop-color="#ccc2b6" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#786e64" stop-opacity="0.52"/>
-            </linearGradient>
-            <clipPath id="rockClip">
-              <path d="M134 102 L226 102 L221 182 L139 182 Z"/>
-            </clipPath>
-          </defs>
-          <!-- Hawthorne + fine mesh strainer above glass -->
-          <ellipse cx="180" cy="30" rx="34" ry="7" fill="#c5ced4" stroke="#626c73" stroke-width="1.6"/>
-          <path d="M154 36 C162 56, 198 56, 206 36" fill="none" stroke="#9aa5ad" stroke-width="2" stroke-dasharray="3 2"/>
-          <line x1="214" y1="30" x2="262" y2="26" stroke="#c5ced4" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Pour stream -->
-          <path class="anim-pour" d="M180 48 L180 132" stroke="#d98229" stroke-width="7.5" stroke-linecap="round"/>
-          <ellipse cx="180" cy="214" rx="64" ry="10" fill="#3a281c" opacity="0.2"/>
-          <!-- Rocks glass -->
-          <path d="M128 92 L232 92 L225 200 C224.5 207, 219 210, 210 210 L150 210 C141 210, 135.5 207, 135 200 Z" fill="rgba(255,255,255,0.44)" stroke="#918376" stroke-width="2.2"/>
-          <!-- Animated amber pour -->
-          <g clip-path="url(#rockClip)">
-            <g class="anim-fill-rock">
-              <rect x="128" y="118" width="104" height="68" fill="url(#brPour)"/>
-              <ellipse cx="180" cy="118" rx="48" ry="7" fill="#eba446"/>
-            </g>
-            <!-- Large clear ice rock/cube -->
-            <rect x="150" y="116" width="60" height="58" rx="7" fill="rgba(255,252,246,0.46)" stroke="rgba(255,255,255,0.86)" stroke-width="1.8"/>
-            <path d="M156 124 L176 124 L156 144 Z" fill="#ffffff" opacity="0.52"/>
-          </g>
-          <!-- Heavy bottom sham -->
-          <path d="M137 182 L223 182 L222 200 C221.5 205, 217 208, 210 208 L150 208 C143 208, 138.5 205, 138 200 Z" fill="url(#brSham)"/>
-          <line x1="142" y1="188" x2="218" y2="188" stroke="#ffffff" stroke-opacity="0.78" stroke-width="2"/>
-          <path d="M140 102 L145 190" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="180" cy="92" rx="52" ry="7.5" fill="none" stroke="#998b7e" stroke-width="2"/>
-        </svg>
-      `
+      svg: `<img class="editorial-img" src="double-dragons-burnt-reynolds-step-3.jpg" alt="Double straining Burnt Reynolds through a Hawthorne and fine mesh strainer over a large rock" />`
     },
     {
       title: "Garnish With an Orange Twist",
       instruction: "Garnish with an orange twist.",
       tip: "Express the orange oil over the glass and drape the twist over the large rock.",
-      dark: true,
-      svg: `
-        <svg viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="brDone" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9e4d12"/>
-              <stop offset="38%" stop-color="#e39234"/>
-              <stop offset="72%" stop-color="#c97220"/>
-              <stop offset="100%" stop-color="#873e0c"/>
-            </linearGradient>
-            <linearGradient id="brShamD" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#a89c90" stop-opacity="0.5"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.9"/>
-              <stop offset="76%" stop-color="#ccc2b6" stop-opacity="0.62"/>
-              <stop offset="100%" stop-color="#786e64" stop-opacity="0.5"/>
-            </linearGradient>
-          </defs>
-          <circle cx="180" cy="140" r="88" fill="#d47a28" opacity="0.16"/>
-          <ellipse cx="180" cy="214" rx="70" ry="11" fill="#0d0907" opacity="0.5"/>
-          <!-- Smoke wisps -->
-          <g stroke="#e0d0c2" stroke-width="2.4" stroke-linecap="round" opacity="0.4" fill="none">
-            <path class="smoke-wisp" d="M158 76 C152 62, 164 52, 158 38"/>
-            <path class="smoke-wisp w2" d="M204 82 C210 68, 198 58, 204 44"/>
-          </g>
-          <!-- Rocks glass -->
-          <path d="M128 88 L232 88 L225 200 C224.5 207, 219 210, 210 210 L150 210 C141 210, 135.5 207, 135 200 Z" fill="rgba(255,255,255,0.22)" stroke="#c7b8a8" stroke-width="2"/>
-          <path d="M134 118 L226 118 L221 182 L139 182 Z" fill="url(#brDone)"/>
-          <ellipse cx="180" cy="118" rx="46" ry="8" fill="#eba446"/>
-          <!-- Large clear ice rock -->
-          <rect x="150" y="114" width="60" height="58" rx="7" fill="rgba(255,252,246,0.4)" stroke="rgba(255,255,255,0.82)" stroke-width="1.6"/>
-          <path d="M156 122 L176 122 L156 142 Z" fill="#ffffff" opacity="0.48"/>
-          <!-- Animated orange twist -->
-          <g class="anim-twist">
-            <path d="M158 106 C170 92, 194 94, 204 108 C210 116, 198 124, 184 118" stroke="#f07118" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-            <path d="M158 106 C170 92, 194 94, 204 108 C210 116, 198 124, 184 118" stroke="#ffc073" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          </g>
-          <path d="M137 182 L223 182 L222 200 C221.5 205, 217 208, 210 208 L150 208 C143 208, 138.5 205, 138 200 Z" fill="url(#brShamD)"/>
-          <line x1="142" y1="188" x2="218" y2="188" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2"/>
-          <ellipse cx="180" cy="88" rx="52" ry="7.5" fill="none" stroke="#c7b8a8" stroke-width="2"/>
-        </svg>
-      `
+      dark: false,
+      svg: `<img class="editorial-img" src="double-dragons-burnt-reynolds-step-4.jpg" alt="Expressing an orange twist over the finished Burnt Reynolds" />`
     }
   ];
 
