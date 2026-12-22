@@ -5,24 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Clyde Common's Eggnog</title>
 <meta name="category" content="Batched, Nog" />
-<meta name="tags" content="Jeff Morgenthaler, batch, holiday, añejo tequila, Amontillado sherry" />
+<meta name="tags" content="Añejo Tequila, Amontillado Sherry, Holiday, Batch" />
 <style>
   :root {
-    --bg: #1c1512;
-    --bg-soft: #261d18;
+    --bg: #181316;
     --card: #F1EFE8;
-    --card-warm: #f3eadd;
-    --ink: #2b211a;
-    --ink-muted: #6e5a4b;
-    --gold: #c69a47;
-    --gold-light: #e7c97f;
-    --gold-deep: #9d7327;
-    --nog: #e3c9a0;
-    --nog-light: #f1e0c1;
-    --nog-shadow: #c7a675;
-    --accent: #8c5228;
-    --border: rgba(43, 33, 26, 0.12);
-    --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --accent: #a6782a;
+    --accent-deep: #785316;
+    --accent-soft: rgba(166, 120, 42, 0.14);
+    --leaf: #5d4037;
+    --leaf-soft: rgba(93, 64, 55, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
     --radius: 22px;
   }
 
@@ -35,9 +32,9 @@
     margin: 0;
     padding: 0;
     background:
-      radial-gradient(circle at 15% 10%, rgba(198, 154, 71, 0.18), transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(140, 82, 40, 0.22), transparent 45%),
-      linear-gradient(160deg, #1a1310 0%, #241a15 50%, #19120f 100%);
+      radial-gradient(circle at 15% 14%, rgba(166, 120, 42, 0.25), transparent 44%),
+      radial-gradient(circle at 86% 82%, rgba(93, 64, 55, 0.2), transparent 44%),
+      linear-gradient(155deg, #16110e 0%, #241c17 52%, #11100e 100%);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
@@ -45,37 +42,102 @@
   }
 
   .page {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 20px 16px 48px;
+    padding: 18px 16px 40px;
   }
 
-  /* Header / Overview Card */
-  .hero {
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: rgba(241, 239, 232, 0.88);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(241, 239, 232, 0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 239, 232, 0.28);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .close-btn:hover {
+    background: rgba(241, 239, 232, 0.22);
+  }
+
+  .slide {
+    display: none;
     background: var(--card);
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(198, 154, 71, 0.35);
-    display: grid;
-    grid-template-columns: 1fr 145px;
-    gap: 18px;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
+    border: 1px solid var(--accent-soft);
   }
 
-  .hero::before { display: none; }
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
 
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold-deep);
+    color: var(--accent-deep);
     margin-bottom: 8px;
   }
 
@@ -83,16 +145,30 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--gold);
+    background: var(--accent);
   }
 
   h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(26px, 4.8vw, 36px);
-    line-height: 1.12;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
     margin: 0 0 8px;
-    color: #211812;
-    letter-spacing: -0.01em;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    margin: 14px 0 6px;
+    color: #1c1511;
   }
 
   .attribution {
@@ -103,7 +179,7 @@
 
   .attribution strong {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .meta-pills {
@@ -118,530 +194,35 @@
     font-weight: 600;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(43, 33, 26, 0.06);
+    background: rgba(36, 27, 22, 0.06);
     color: var(--ink);
-    border: 1px solid rgba(43, 33, 26, 0.08);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent-deep);
   }
 
   .glassware-banner {
-    display: flex;
-    align-items: center;
-    gap: 9px;
     padding: 10px 13px;
     border-radius: 13px;
-    background: rgba(198, 154, 71, 0.14);
-    border: 1px solid rgba(198, 154, 71, 0.35);
+    background: var(--leaf-soft);
+    border: 1px solid var(--leaf-soft);
     font-size: 13px;
-    color: #3a2a18;
+    color: #24211a;
   }
 
   .glassware-banner .g-label {
-    font-weight: 700;
-    color: var(--gold-deep);
+    font-weight: 800;
+    color: var(--leaf);
     text-transform: uppercase;
     font-size: 10.5px;
     letter-spacing: 0.08em;
     display: block;
     line-height: 1.15;
-  }
-
-  .hero-art {
-    width: 210px;
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    justify-self: center;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Section Cards */
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(198, 154, 71, 0.22);
-    margin-top: 18px;
-  }
-
-  .card-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .card h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    margin: 0;
-    color: #211812;
-  }
-
-  .check-progress {
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-weight: 600;
-    margin-top: 2px;
-  }
-
-  /* Unit Toggle */
-  .unit-toggle {
-    display: inline-flex;
-    background: #eadfce;
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid rgba(43, 33, 26, 0.08);
-  }
-
-  .unit-btn {
-    border: none;
-    background: transparent;
-    color: var(--ink-muted);
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 6px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .unit-btn.active {
-    background: #2b211a;
-    color: #f9eed8;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  }
-
-  /* Ingredients Checklist */
-  .ing-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 8px;
-  }
-
-  .ing-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 11px 13px;
-    border-radius: 13px;
-    background: #fffdf9;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-    user-select: none;
-  }
-
-  .ing-item:hover {
-    border-color: rgba(198, 154, 71, 0.5);
-  }
-
-  .ing-item input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .custom-check {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    border-radius: 6px;
-    border: 2px solid #b59d82;
-    margin-top: 2px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    transition: all 0.18s ease;
-  }
-
-  .ing-item.checked {
-    background: #f5efe4;
-    border-color: rgba(43, 33, 26, 0.08);
-    opacity: 0.72;
-  }
-
-  .ing-item.checked .custom-check {
-    background: var(--gold-deep);
-    border-color: var(--gold-deep);
-  }
-
-  .ing-item.checked .custom-check::after {
-    content: "";
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2.2px 2.2px 0;
-    transform: rotate(45deg) translate(-1px, -1px);
-  }
-
-  .ing-text {
-    font-size: 14.5px;
-    color: var(--ink);
-  }
-
-  .ing-item.checked .ing-text {
-    text-decoration: line-through;
-    color: var(--ink-muted);
-  }
-
-  .ing-amount {
-    font-weight: 700;
-    color: #211812;
-  }
-
-  .ing-note {
-    display: block;
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 1px;
-  }
-
-  .unit-footnote {
-    margin: 12px 0 0;
-    font-size: 11.5px;
-    color: var(--ink-muted);
-  }
-
-  /* Walkthrough Card */
-  .walkthrough-card {
-    position: relative;
-    padding: 20px 22px 22px;
-    touch-action: pan-y;
-    overflow: hidden;
-  }
-
-  .wt-topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .wt-step-tag {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-    background: rgba(198, 154, 71, 0.14);
-    padding: 5px 11px;
-    border-radius: 999px;
-  }
-
-  .close-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(43, 33, 26, 0.15);
-    background: #fffdf9;
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.15s ease;
-  }
-
-  .close-btn:hover {
-    background: #efe5d5;
-    transform: scale(1.05);
-  }
-
-  .stage {
-    background: var(--card);
-    border-radius: 14px;
-    border: none;
-    height: auto;
-    padding: 6px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    margin: 0 auto 16px;
-  }
-
-  .stage.stage-dark {
-    background: var(--card);
-    border: none;
-  }
-
-  .stage svg {
-    width: 100%;
-    height: 100%;
-    max-width: 360px;
-    max-height: 245px;
-    display: block;
-  }
-
-  .step-content {
-    text-align: center;
-    padding: 0 8px;
-    min-height: 82px;
-  }
-
-  .step-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    margin: 0 0 6px;
-    color: #211812;
-  }
-
-  .step-instruction {
-    font-size: 15.5px;
-    color: #3d2e24;
-    margin: 0 auto;
-    max-width: 520px;
-  }
-
-  .step-tip {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    margin: 6px auto 0;
-    max-width: 500px;
-    font-style: italic;
-  }
-
-  /* Controls */
-  .wt-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 18px;
-  }
-
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 42px;
-    padding: 0 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(43, 33, 26, 0.14);
-    background: #fffdf9;
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-
-  .nav-btn:hover:not(:disabled) {
-    background: #2b211a;
-    color: #f9eed8;
-    border-color: #2b211a;
-  }
-
-  .nav-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  .nav-btn.primary {
-    background: #2b211a;
-    color: #f9eed8;
-    border-color: #2b211a;
-  }
-
-  .nav-btn.primary:hover:not(:disabled) {
-    background: var(--gold-deep);
-    border-color: var(--gold-deep);
-  }
-
-  .dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .dot-btn {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border-radius: 999px;
-    border: none;
-    background: rgba(43, 33, 26, 0.22);
-    cursor: pointer;
-    transition: all 0.22s ease;
-  }
-
-  .dot-btn.active {
-    width: 26px;
-    background: var(--gold-deep);
-  }
-
-  .hint-row {
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--ink-muted);
-    margin-top: 10px;
-  }
-
-  /* Done Mixing Card */
-  .done-card {
-    display: none;
-    text-align: center;
-    padding: 28px 22px;
-  }
-
-  .done-card.visible {
-    display: block;
-  }
-
-  .done-card h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
-    margin: 6px 0 8px;
-    color: #211812;
-  }
-
-  .done-card p {
-    font-size: 14.5px;
-    color: var(--ink-muted);
-    max-width: 440px;
-    margin: 0 auto 18px;
-  }
-
-  .reopen-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    border-radius: 999px;
-    background: #2b211a;
-    color: #f9eed8;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 12px 22px;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.15s ease;
-  }
-
-  .reopen-btn:hover {
-    background: var(--gold-deep);
-    transform: translateY(-1px);
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  /* Footer */
-  .footer {
-    text-align: center;
-    color: rgba(249, 238, 216, 0.65);
-    font-size: 12px;
-    margin-top: 22px;
-  }
-
-  /* SVG Animations */
-  
-  .anim-whisk {
-    transform-origin: 180px 70px;
-  }
-
-  
-  .anim-egg-surface {
-    transform-origin: 180px 145px;
-  }
-
-  
-  .sugar-dot {
-  }
-  .sugar-dot.d2 { animation-delay: 0.25s; }
-  .sugar-dot.d3 { animation-delay: 0.5s; }
-  .sugar-dot.d4 { animation-delay: 0.75s; }
-  .sugar-dot.d5 { animation-delay: 1.0s; }
-
-  
-  .stream-dash {
-    stroke-dasharray: 10 8;
-  }
-
-  
-  .blend-ribbon {
-  }
-
-  
-  .chill-flake {
-    transform-origin: center;
-  }
-  .chill-flake.f2 { animation-delay: 0.6s; }
-  .chill-flake.f3 { animation-delay: 1.2s; }
-  .chill-flake.f4 { animation-delay: 1.8s; }
-
-  
-  .moon-pulse {
-    transform-origin: 272px 58px;
-  }
-
-  
-  .anim-fill {
-  }
-
-  
-  .anim-pour {
-  }
-
-  
-  .nutmeg-speck {
-  }
-  .nutmeg-speck.n2 { animation-delay: 0.3s; --dx: -4px; }
-  .nutmeg-speck.n3 { animation-delay: 0.6s; --dx: 5px; }
-  .nutmeg-speck.n4 { animation-delay: 0.9s; --dx: -2px; }
-  .nutmeg-speck.n5 { animation-delay: 1.2s; --dx: 4px; }
-  .nutmeg-speck.n6 { animation-delay: 1.5s; --dx: -5px; }
-  .nutmeg-speck.n7 { animation-delay: 1.8s; --dx: 1px; }
-
-  
-  .bokeh {
-  }
-  .bokeh.b2 { animation-delay: 1s; }
-  .bokeh.b3 { animation-delay: 1.9s; }
-
-  @media (max-width: 560px) {
-    .hero {
-      grid-template-columns: 1fr;
-      text-align: center;
-      padding: 22px 18px 18px;
-    }
-    .meta-pills {
-      justify-content: center;
-    }
-    .glassware-banner {
-      justify-content: center;
-      text-align: left;
-    }
-    .hero-art {
-      width: 130px;
-      height: 158px;
-      order: -1;
-    }
-    .card {
-      padding: 18px 16px;
-    }
-    .stage {
-      height: 220px;
-    }
-    .nav-btn {
-      padding: 0 12px;
-      font-size: 13px;
-    }
+    margin-bottom: 2px;
   }
 
   .editorial-img {
@@ -653,24 +234,257 @@
     max-width: 440px;
     height: auto;
     aspect-ratio: 4/3;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     margin: 0 auto;
   }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
   .hero-art .editorial-img {
     max-width: 220px;
   }
-  .done-card .editorial-img {
-    max-width: 240px;
-    margin: 0 auto 12px;
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
   }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--accent-deep);
+  }
+
+  .ing-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    margin: 8px 0 12px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-tip {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border-left: 3px solid var(--leaf);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 10px auto 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sub-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .sub-box ul {
+    margin: 6px 0 8px;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .sub-box p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .done-body {
+    text-align: center;
+  }
+
+  .done-body .editorial-img {
+    max-width: 280px;
+    margin: 0 auto 14px;
+  }
+
+  .done-body p {
+    margin: 8px auto 0;
+    max-width: 500px;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .nav-btn {
+    border: 1px solid rgba(241, 239, 232, 0.24);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .swipe-hint {
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.62);
+    text-align: center;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.55);
+    margin-top: 18px;
+  }
+
   @media (max-width: 600px) {
-    .hero {
+    .hero-grid {
       grid-template-columns: 1fr;
     }
     .hero-art {
       order: -1;
-      width: 100%;
       max-width: 280px;
       margin: 0 auto;
     }
@@ -678,402 +492,287 @@
       max-width: 280px;
     }
   }
-
 </style>
 </head>
 <body>
-  <div class="page">
-    <!-- Hero / Overview Card -->
-    <header class="hero">
+<div class="page" id="deck">
+
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
+
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Batched / Nog · Half Batch</div>
+        <div class="eyebrow"><span class="dot"></span> Batched &middot; Nog</div>
         <h1>Clyde Common's Eggnog</h1>
-        <p class="attribution">Recipe by <strong>@jeffmorgen</strong> (posted by <strong>pour_genius_mobile_bartending</strong>)</p>
+        <p class="attribution">Recipe by <strong>@jeffmorgen</strong> (posted by pour_genius_mobile_bartending)</p>
 
         <div class="meta-pills">
-          <span class="pill">Añejo Tequila &amp; Amontillado Sherry</span>
-          <span class="pill">~10–12 small pours</span>
-          <span class="pill">Refrigerate overnight</span>
+          <span class="pill">Añejo Tequila &amp; Sherry</span>
+          <span class="pill accent">Half Batch (~10–12 pours)</span>
+          <span class="pill">Refrigerate Overnight</span>
         </div>
 
         <div class="glassware-banner">
-          <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
-            <path d="M5 3.5C6.2 9.5 7.5 13 12 13C16.5 13 17.8 9.5 19 3.5" stroke="#9d7327" stroke-width="1.6" stroke-linecap="round"/>
-            <ellipse cx="12" cy="3.5" rx="7" ry="1.8" stroke="#c69a47" stroke-width="1.6"/>
-            <line x1="12" y1="13" x2="12" y2="25.5" stroke="#9d7327" stroke-width="1.6"/>
-            <ellipse cx="12" cy="18" rx="2.3" ry="1.2" fill="#e7c97f" stroke="#9d7327" stroke-width="1.2"/>
-            <ellipse cx="12" cy="26.5" rx="6.2" ry="1.9" stroke="#9d7327" stroke-width="1.6"/>
-          </svg>
-          <div>
-            <span class="g-label">Glassware</span>
-            Stemmed flared cordial / sherry glass — chilled, no ice
-          </div>
+          <span class="g-label">Glassware &amp; Garnish</span>
+          Stemmed flared cordial / sherry glass (chilled, no ice) &bull; Freshly grated nutmeg
         </div>
       </div>
 
-      <!-- Exact Glassware Hero SVG -->
-      <div class="hero-art" aria-label="Clyde Common's Eggnog served in a gold-rimmed stemmed flared cordial sherry glass">
-        <img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Clyde Common\'s Eggnog served in a chilled cordial glass with freshly grated nutmeg" />
+      <div class="hero-art">
+        <img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Clyde Common's Eggnog dusted with freshly grated nutmeg" />
       </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- Ingredients Checklist -->
-    <section class="card" aria-labelledby="ingredients-heading">
-      <div class="card-header">
-        <div>
-          <h2 id="ingredients-heading">Ingredients</h2>
-          <div class="check-progress" id="checkProgress">0 of 7 checked</div>
+  <!-- Slide 1: Ingredients -->
+  <section class="slide" data-label="Ingredients">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" type="button" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" type="button" data-scale="4" onclick="setScale(4)">4&times;</button>
         </div>
-        <div class="unit-toggle" role="group" aria-label="Measurement units">
-          <button type="button" class="unit-btn active" data-unit="oz">Ounces</button>
-          <button type="button" class="unit-btn" data-unit="g">Grams</button>
-          <button type="button" class="unit-btn" data-unit="vol">Volume</button>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" type="button" data-unit="ml" onclick="setUnit('ml')">ml</button>
         </div>
       </div>
+    </div>
 
-      <ul class="ing-list" id="ingList"></ul>
-      <p class="unit-footnote" id="unitFootnote">Showing original recipe measurements in ounces (Half Batch).</p>
-    </section>
+    <p class="yield-note" id="yield-note"></p>
 
-    <!-- Interactive Step-by-Step Walkthrough -->
-    <section class="card walkthrough-card" id="walkthroughCard" aria-labelledby="wt-heading">
-      <div class="wt-topbar">
-        <span class="wt-step-tag" id="stepTag">Step 1 of 6</span>
-        <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">&times;</button>
-      </div>
+    <ul class="checklist" id="ingredient-list"></ul>
+    
+  </section>
 
-      <div class="stage" id="stage" aria-live="polite"></div>
+    <section class="slide" data-label="Step 1 of 4">
+    <span class="step-badge">Step 1 of 4</span>
+    <h2>Beat Eggs & Dissolve Sugar</h2>
+    <p class="step-body">Beat 6 large eggs on low speed until smooth. Slowly add 9 oz (225 g) superfine or baker's sugar until dissolved.</p>
+    <p class="step-tip">Low speed breaks up the eggs without whipping in excess air.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="clyde-commons-eggnog-step-1.jpg" alt="Whisking eggs and sugar until smooth and dissolved" />
+    </div>
+  </section>
 
-      <div class="step-content">
-        <h3 class="step-title" id="stepTitle"></h3>
-        <p class="step-instruction" id="stepInstruction"></p>
-        <p class="step-tip" id="stepTip"></p>
-      </div>
+  <section class="slide" data-label="Step 2 of 4">
+    <span class="step-badge">Step 2 of 4</span>
+    <h2>Incorporate Spirits & Dairy</h2>
+    <p class="step-body">Slowly incorporate 7.5 oz Amontillado sherry, 6 oz añejo tequila, 18 oz whole milk, and 12 oz heavy cream.</p>
+    <p class="step-tip">Mix gently until silky and fully combined.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="clyde-commons-eggnog-step-2.jpg" alt="Pouring Amontillado sherry, añejo tequila, whole milk, and heavy cream into the egg base" />
+    </div>
+  </section>
 
-      <div class="wt-controls">
-        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">&#8592; Prev</button>
-        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
-        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">Next &#8594;</button>
-      </div>
+  <section class="slide" data-label="Step 3 of 4">
+    <span class="step-badge">Step 3 of 4</span>
+    <h2>Refrigerate Overnight & Pour</h2>
+    <p class="step-body">Refrigerate overnight so the flavors marry. Pour into small chilled cordial / sherry glasses with no ice.</p>
+    <p class="step-tip">Overnight chilling creates a velvety, cohesive texture.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="clyde-commons-eggnog-step-3.jpg" alt="Chilled bottled Clyde Common's Eggnog ready to rest overnight and pour" />
+    </div>
+  </section>
 
-      <div class="hint-row">Use arrow keys or swipe left / right to step through</div>
-    </section>
+  <section class="slide" data-label="Step 4 of 4">
+    <span class="step-badge">Step 4 of 4</span>
+    <h2>Dust With Fresh Nutmeg</h2>
+    <p class="step-body">Dust each chilled glass with freshly grated nutmeg right before serving.</p>
+    <p class="step-tip">Serve immediately in your chilled stemmed flared cordial / sherry glass.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Finished Clyde Common's Eggnog dusted with freshly grated nutmeg" />
+    </div>
+  </section>
 
-    <!-- Done Mixing Card -->
-    <section class="card done-card" id="doneCard" aria-live="polite">
-      <img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Clyde Common\'s Eggnog" />
-      <h3>Done mixing</h3>
-      <p>Your Half Batch of Clyde Common's Eggnog is ready to chill overnight and pour into chilled gold-rimmed stemmed flared cordial / sherry glasses with freshly grated nutmeg.</p>
-      <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
-    </section>
+  <!-- Final Slide: Done -->
+  <section class="slide" data-label="Done">
+    <div class="done-body">
+      <img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Finished Clyde Common's Eggnog" />
+      <h2>Ready to Serve</h2>
+      <p>Your Half Batch of Clyde Common's Eggnog is chilled overnight and served in chilled stemmed cordial / sherry glasses with freshly grated nutmeg.</p>
+    </div>
+  </section>
 
-    <footer class="footer">
-      Clyde Common's Eggnog · Half Batch · Recipe by @jeffmorgen (posted by pour_genius_mobile_bartending)
-    </footer>
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
   </div>
 
-<script>
-(function () {
-  // Exact ingredients with Ounces (default verbatim), Grams, and Volume conversions
-  const ingredients = [
-    {
-      oz: "6 large eggs",
-      g: "6 large eggs (~300 g shelled)",
-      vol: "6 large eggs (~1¼ cups)",
-      note: ""
-    },
-    {
-      oz: "9 oz superfine or baker's sugar (225 grams)",
-      g: "225 g superfine or baker's sugar",
-      vol: "~1 cup superfine or baker's sugar (9 oz / 225 g)",
-      note: "Exact weight from recipe: 225 grams"
-    },
-    {
-      oz: "6 oz añejo tequila (@drinkcazcanes Añejo)",
-      g: "~170 g añejo tequila (@drinkcazcanes Añejo)",
-      vol: "¾ cup añejo tequila (@drinkcazcanes Añejo)",
-      note: "177 ml"
-    },
-    {
-      oz: "7.5 oz Amontillado sherry",
-      g: "~220 g Amontillado sherry",
-      vol: "~1 cup minus 1 tbsp Amontillado sherry",
-      note: "222 ml"
-    },
-    {
-      oz: "18 oz whole milk",
-      g: "~530 g whole milk",
-      vol: "2¼ cups whole milk",
-      note: "532 ml"
-    },
-    {
-      oz: "12 oz heavy cream",
-      g: "~340 g heavy cream",
-      vol: "1½ cups heavy cream",
-      note: "355 ml"
-    },
-    {
-      oz: "Freshly grated nutmeg for garnish",
-      g: "Freshly grated nutmeg for garnish",
-      vol: "Freshly grated nutmeg for garnish",
-      note: "Grate directly over each chilled glass"
-    }
-  ];
+  <p class="footer-note">Cocktail Recipe Box &bull; Clyde Common's Eggnog</p>
+</div>
 
-  // Helper SVG fragment for the EXACT glassware from the reference photo:
-  // small stemmed flared cordial / sherry glass with wide footed base,
-  // decorative stepped baluster/knobbed stem, gracefully flared tulip bowl, delicate gold rim
-  function glassDefs(prefix) {
-    return `
-      <defs>
-        <linearGradient id="${prefix}Nog" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#cfb082"/>
-          <stop offset="30%" stop-color="#edd9b8"/>
-          <stop offset="72%" stop-color="#e3c89e"/>
-          <stop offset="100%" stop-color="#bfa070"/>
-        </linearGradient>
-        <linearGradient id="${prefix}Stem" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#8b7d6b" stop-opacity="0.5"/>
-          <stop offset="42%" stop-color="#ffffff" stop-opacity="0.95"/>
-          <stop offset="78%" stop-color="#d8cdb8" stop-opacity="0.62"/>
-          <stop offset="100%" stop-color="#6e5d4b" stop-opacity="0.55"/>
-        </linearGradient>
-        <linearGradient id="${prefix}Gold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#a67927"/>
-          <stop offset="35%" stop-color="#f7df94"/>
-          <stop offset="68%" stop-color="#d4a442"/>
-          <stop offset="100%" stop-color="#8d6218"/>
-        </linearGradient>
-        <radialGradient id="${prefix}Foot" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="65%" stop-color="#dcd2c2" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#8e7a62" stop-opacity="0.38"/>
-        </radialGradient>
-        <clipPath id="${prefix}BowlClip">
-          <path d="M140 60 C144 90, 151 121, 157 136 C162 146, 170 149, 180 149 C190 149, 198 146, 203 136 C209 121, 216 90, 220 60 Z"/>
-        </clipPath>
-      </defs>
-    `;
+<script>
+  const ITEMS = [{"count": 6, "countUnit": "large eggs", "label": "(~300 g shelled)"}, {"oz": 9, "ml": 225, "label": "superfine or baker's sugar (225 g exact weight)"}, {"oz": 6, "ml": 177, "label": "añejo tequila (@drinkcazcanes Añejo)"}, {"oz": 7.5, "ml": 222, "label": "Amontillado sherry"}, {"oz": 18, "ml": 532, "label": "whole milk"}, {"oz": 12, "ml": 355, "label": "heavy cream"}, {"fixed": "", "label": "Freshly grated nutmeg for garnish"}];
+  const BASE_YIELD = {"one": "Half Batch (~10–12 small pours)", "multi": "{n} Half Batches"};
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatNum(num) {
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.125) < 0.01) fracStr = "⅛";
+    else if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return String(Math.round(num * 100) / 100);
+    if (whole === 0 && fracStr) return fracStr;
+    return fracStr ? `${whole} ${fracStr}` : `${whole}`;
   }
 
-  // Exact verbatim instructions for Steps 1-6 with custom animated inline SVGs
-  const steps = [
-    {
-      title: "Beat Eggs Until Smooth",
-      instruction: "Beat eggs on low speed until smooth.",
-      tip: "Low speed breaks up the 6 large eggs without whipping in excess air.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-step-1.jpg" alt="Whisking eggs until smooth in a mixing bowl" />`
-    },
-    {
-      title: "Add Sugar Until Dissolved",
-      instruction: "Slowly add sugar until dissolved.",
-      tip: "Add all 9 oz (225 grams) of superfine or baker's sugar in a steady stream.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-step-1.jpg" alt="Whisking eggs and sugar until dissolved" />`
-    },
-    {
-      title: "Incorporate Spirits & Dairy",
-      instruction: "Slowly incorporate sherry, tequila, milk, and cream.",
-      tip: "Combine 7.5 oz Amontillado sherry, 6 oz @drinkcazcanes Añejo tequila, 18 oz whole milk, and 12 oz heavy cream.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-step-2.jpg" alt="Pouring Amontillado sherry, añejo tequila, whole milk, and heavy cream into the egg base" />`
-    },
-    {
-      title: "Refrigerate Overnight",
-      instruction: "Refrigerate overnight.",
-      tip: "Overnight chilling lets the sherry, añejo tequila, and cream marry into a silky texture.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-step-3.jpg" alt="Chilled bottled Clyde Common's Eggnog ready to rest overnight" />`
-    },
-    {
-      title: "Serve in Small Chilled Cups",
-      instruction: "Serve in small chilled cups.",
-      tip: "Pour into a chilled gold-rimmed stemmed flared cordial / sherry glass with no ice.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-step-3.jpg" alt="Pouring chilled eggnog from a glass bottle into a chilled glass" />`
-    },
-    {
-      title: "Dust With Fresh Nutmeg",
-      instruction: "Dust with fresh nutmeg before serving.",
-      tip: "Serve immediately in your chilled stemmed flared cordial / sherry glass.",
-      dark: false,
-      svg: `<img class="editorial-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Finished Clyde Common's Eggnog dusted with freshly grated nutmeg" />`
+  function formatAmount(item) {
+    if (item.fixed) return item.fixed;
+    if (item.dash !== undefined) {
+      const n = item.dash * scale;
+      return `${n} ${n === 1 ? "dash" : "dashes"}`;
     }
-  ];
-
-  // State
-  let currentUnit = "oz";
-  let currentStep = 0;
-  const checkedState = ingredients.map(() => false);
-
-  const ingListEl = document.getElementById("ingList");
-  const checkProgressEl = document.getElementById("checkProgress");
-  const unitFootnoteEl = document.getElementById("unitFootnote");
-  const unitBtns = document.querySelectorAll(".unit-btn");
-
-  const walkthroughCard = document.getElementById("walkthroughCard");
-  const doneCard = document.getElementById("doneCard");
-  const stepTagEl = document.getElementById("stepTag");
-  const stageEl = document.getElementById("stage");
-  const stepTitleEl = document.getElementById("stepTitle");
-  const stepInstructionEl = document.getElementById("stepInstruction");
-  const stepTipEl = document.getElementById("stepTip");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const dotsEl = document.getElementById("dots");
-  const closeBtn = document.getElementById("closeBtn");
-  const reopenBtn = document.getElementById("reopenBtn");
+    if (item.tsp !== undefined) {
+      return `${formatNum(item.tsp * scale)} tsp`;
+    }
+    if (item.count !== undefined) {
+      const n = item.count * scale;
+      return `${n} ${item.countUnit || ""}`.trim();
+    }
+    if (item.cup !== undefined) {
+      const n = item.cup * scale;
+      return `${formatNum(n)} ${n === 1 ? "cup" : "cups"}`;
+    }
+    if (item.oz !== undefined && item.ml !== undefined) {
+      if (unit === "ml") return `${Math.round(item.ml * scale * 2) / 2} ml`;
+      return `${formatNum(item.oz * scale)} oz`;
+    }
+    return "";
+  }
 
   function renderIngredients() {
-    ingListEl.innerHTML = "";
-    ingredients.forEach((item, idx) => {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
       const li = document.createElement("li");
-      li.className = "ing-item" + (checkedState[idx] ? " checked" : "");
-      li.setAttribute("role", "checkbox");
-      li.setAttribute("aria-checked", String(checkedState[idx]));
-      li.tabIndex = 0;
-
-      const text = item[currentUnit];
-      li.innerHTML = `
-        <input type="checkbox" ${checkedState[idx] ? "checked" : ""} aria-hidden="true" />
-        <span class="custom-check" aria-hidden="true"></span>
-        <span class="ing-text">
-          <span class="ing-amount">${text}</span>
-          ${item.note ? `<span class="ing-note">${item.note}</span>` : ""}
-        </span>
-      `;
-
-      const toggle = () => {
-        checkedState[idx] = !checkedState[idx];
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
         renderIngredients();
       };
-      li.addEventListener("click", toggle);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === " " || e.key === "Enter") {
-          e.preventDefault();
-          toggle();
-        }
-      });
-      ingListEl.appendChild(li);
+      const amt = formatAmount(item);
+      const qtyHtml = amt ? `<span class="qty">${amt}</span> ` : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
     });
-
-    const count = checkedState.filter(Boolean).length;
-    checkProgressEl.textContent = `${count} of ${ingredients.length} checked`;
-
-    if (currentUnit === "oz") {
-      unitFootnoteEl.textContent = "Showing original recipe measurements in ounces (Half Batch).";
-    } else if (currentUnit === "g") {
-      unitFootnoteEl.textContent = "Showing approximate gram equivalents (sugar exact at 225 g from original recipe).";
-    } else {
-      unitFootnoteEl.textContent = "Showing approximate US kitchen volume equivalents for Half Batch.";
-    }
+    const note = document.getElementById("yield-note");
+    const scaledLabel = scale === 1 ? BASE_YIELD.one : `${scale}× (${BASE_YIELD.multi.replace("{n}", String(scale))})`;
+    note.innerHTML = `<strong>${scaledLabel}:</strong> Tap any ingredient to check it off as you measure.`;
   }
 
-  unitBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentUnit = btn.dataset.unit;
-      unitBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderIngredients();
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
     });
-  });
+    renderIngredients();
+  }
 
-  function renderDots() {
-    dotsEl.innerHTML = "";
-    steps.forEach((_, idx) => {
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "dot-btn" + (idx === currentStep ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(idx === currentStep));
-      btn.setAttribute("aria-label", `Go to step ${idx + 1}`);
-      btn.addEventListener("click", () => {
-        currentStep = idx;
-        renderStep();
-      });
-      dotsEl.appendChild(btn);
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
     });
   }
 
-  function renderStep() {
-    const s = steps[currentStep];
-    stepTagEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
-    stageEl.classList.toggle("stage-dark", s.dark);
-    stageEl.innerHTML = s.svg;
-    stepTitleEl.textContent = s.title;
-    stepInstructionEl.textContent = s.instruction;
-    stepTipEl.textContent = s.tip;
-    prevBtn.disabled = currentStep === 0;
-    nextBtn.textContent = currentStep === steps.length - 1 ? "Finish ✓" : "Next \u2192";
-    renderDots();
-  }
-
-  function goPrev() {
-    if (currentStep > 0) {
-      currentStep -= 1;
-      renderStep();
-    }
-  }
-
-  function goNext() {
-    if (currentStep < steps.length - 1) {
-      currentStep += 1;
-      renderStep();
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
     } else {
-      closeWalkthrough();
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
     }
+    renderSlides();
   }
 
   function closeWalkthrough() {
-    walkthroughCard.classList.add("hidden");
-    doneCard.classList.add("visible");
-  }
-
-  function reopenWalkthrough() {
-    doneCard.classList.remove("visible");
-    walkthroughCard.classList.remove("hidden");
-    renderStep();
-  }
-
-  prevBtn.addEventListener("click", goPrev);
-  nextBtn.addEventListener("click", goNext);
-  closeBtn.addEventListener("click", closeWalkthrough);
-  reopenBtn.addEventListener("click", reopenWalkthrough);
-
-  // Keyboard arrow support
-  document.addEventListener("keydown", (e) => {
-    if (walkthroughCard.classList.contains("hidden")) return;
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goPrev();
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      goNext();
-    } else if (e.key === "Escape") {
-      closeWalkthrough();
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
     }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
   });
 
-  // Touch swipe support
-  let touchStartX = 0;
-  let touchEndX = 0;
-  walkthroughCard.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
   }, { passive: true });
-
-  walkthroughCard.addEventListener("touchend", (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const dx = touchEndX - touchStartX;
-    if (Math.abs(dx) > 48) {
-      if (dx < 0) goNext();
-      else goPrev();
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
     }
   }, { passive: true });
 
-  // Initial render
   renderIngredients();
-  renderStep();
-})();
+  renderSlides();
 </script>
 </body>
 </html>
