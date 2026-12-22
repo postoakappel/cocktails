@@ -8,7 +8,7 @@
     :root {
       --bg: #faf9f6; --surface: #ffffff; --text: #1f2328; --muted: #5c636a;
       --border: #e5e1d8; --accent: #2c5234; --accent-soft: #e6efe8; --chip-bg: #f1efe9;
-      --cat-bg: #eef2f6; --cat-text: #334155;
+      --cat-bg: #eef2f6; --cat-text: #334155; --fav: #c0392b; --fav-soft: #fdecea;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,10 +21,6 @@
     .controls {
       position: sticky; top: 0; z-index: 10; background: var(--bg);
       border-bottom: 1px solid var(--border); padding: 0.85rem 1rem;
-    }
-    .card-img {
-       width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-       border-radius: 6px; background: #faf9f6; display: block;
     }
     .controls-inner { max-width: 960px; margin: 0 auto; }
     #search {
@@ -39,19 +35,25 @@
       border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
     }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill-fav.active { background: var(--fav); border-color: var(--fav); color: #fff; }
     .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
     main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 0.65rem;
     }
+    .card-wrap { position: relative; display: flex; }
     .card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem;
+      width: 100%; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.45rem;
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 0.85rem 0.95rem; text-decoration: none; color: inherit;
     }
     .card:hover { border-color: var(--accent); }
-    .card-title { font-weight: 600; font-size: 0.98rem; }
+    .card-img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 6px; background: #faf9f6; display: block;
+    }
+    .card-title { font-weight: 600; font-size: 0.98rem; padding-right: 1.8rem; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .chip {
       font-size: 0.72rem; color: var(--muted); background: var(--chip-bg);
@@ -59,6 +61,17 @@
     }
     .chip-accent { color: var(--accent); background: var(--accent-soft); }
     .chip-cat { color: var(--cat-text); background: var(--cat-bg); }
+    .fav-btn {
+      position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2;
+      width: 2rem; height: 2rem; border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--muted); font-size: 1.05rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
+    }
+    .fav-btn:hover { color: var(--fav); border-color: var(--fav); }
+    .fav-btn.is-fav { color: var(--fav); background: var(--fav-soft); border-color: var(--fav); }
     .hidden { display: none !important; }
     #empty { display: none; color: var(--muted); padding: 2rem 0; text-align: center; }
   </style>
@@ -73,6 +86,7 @@
       <input id="search" type="search" placeholder="Search by cocktail, bar, spirit, or style" aria-label="Search">
       <div class="pills" role="group" aria-label="Filter by category">
       <button type="button" class="pill active" data-filter="all">All <span class="count">7</span></button>
+      <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
       <button type="button" class="pill" data-filter="shaken">Shaken <span class="count">4</span></button>
       <button type="button" class="pill" data-filter="sparkling">Sparkling <span class="count">1</span></button>
       <button type="button" class="pill" data-filter="tiki">Tiki <span class="count">1</span></button>
@@ -87,23 +101,57 @@
   </div>
   <main>
     <div class="grid">
-      <a class="card" href="arnauds-french-75-walkthrough.html" data-categories="shaken|sparkling" data-search="arnaud&#39;s french 75 shaken sparkling arnaud arnaud"><img class="card-img" src="arnauds-french-75-walkthrough.jpg" alt="Arnaud&#39;s French 75" loading="lazy"><span class="card-title">Arnaud&#39;s French 75</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sparkling</span></div></a>
-      <a class="card" href="arnauds-milk-punch-walkthrough.html" data-categories="shaken" data-search="arnaud&#39;s milk punch shaken arnaud brandy, bourbon, dark rum, milk punch, new orleans"><img class="card-img" src="arnauds-milk-punch-walkthrough.jpg" alt="Arnaud&#39;s Milk Punch" loading="lazy"><span class="card-title">Arnaud&#39;s Milk Punch</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip">brandy</span><span class="chip">bourbon</span><span class="chip">dark rum</span></div></a>
-      <a class="card" href="blts-zombie-walkthrough.html" data-categories="shaken|tiki" data-search="blt&#39;s zombie shaken tiki blt htx, dark rum, light rum, 151 rum, passion fruit"><img class="card-img" src="blts-zombie-walkthrough.jpg" alt="BLT&#39;s Zombie" loading="lazy"><span class="card-title">BLT&#39;s Zombie</span><div class="meta-row"><span class="chip chip-accent">BLT</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Tiki</span><span class="chip">HTX</span><span class="chip">dark rum</span><span class="chip">light rum</span></div></a>
-      <a class="card" href="clyde-commons-eggnog-walkthrough.html" data-categories="batched|nog" data-search="clyde common&#39;s eggnog batched nog clyde common jeff morgenthaler, batch, holiday, añejo tequila, amontillado sherry"><img class="card-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Clyde Common&#39;s Eggnog" loading="lazy"><span class="card-title">Clyde Common&#39;s Eggnog</span><div class="meta-row"><span class="chip chip-accent">Clyde Common</span><span class="chip chip-cat">Batched</span><span class="chip chip-cat">Nog</span><span class="chip">Jeff Morgenthaler</span><span class="chip">batch</span><span class="chip">holiday</span></div></a>
-      <a class="card" href="dead-rabbits-real-irish-punch-walkthrough.html" data-categories="batched|punch" data-search="dead rabbit’s real irish punch batched punch dead rabbit irish whiskey, calvados, stirred, nutmeg"><img class="card-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Dead Rabbit’s Real Irish Punch" loading="lazy"><span class="card-title">Dead Rabbit’s Real Irish Punch</span><div class="meta-row"><span class="chip chip-accent">Dead Rabbit</span><span class="chip chip-cat">Batched</span><span class="chip chip-cat">Punch</span><span class="chip">Irish Whiskey</span><span class="chip">Calvados</span><span class="chip">Stirred</span></div></a>
-      <a class="card" href="double-dragons-burnt-reynolds-walkthrough.html" data-categories="shaken|sour" data-search="double dragon’s burnt reynolds shaken sour double dragon bonded bourbon, lemon juice, smoked tea honey syrup, lapsang souchong, rocks glass"><img class="card-img" src="double-dragons-burnt-reynolds-walkthrough.jpg" alt="Double Dragon’s Burnt Reynolds" loading="lazy"><span class="card-title">Double Dragon’s Burnt Reynolds</span><div class="meta-row"><span class="chip chip-accent">Double Dragon</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sour</span><span class="chip">bonded bourbon</span><span class="chip">lemon juice</span><span class="chip">smoked tea honey syrup</span></div></a>
-      <a class="card" href="eems-jesus-and-tequila-walkthrough.html" data-categories="frozen|blended" data-search="eem&#39;s jesus &amp; tequila frozen blended eem batch, blanco tequila, mezcal, orange curaçao, greek yogurt"><img class="card-img" src="eems-jesus-and-tequila-walkthrough.jpg" alt="EEM&#39;s Jesus &amp; Tequila" loading="lazy"><span class="card-title">EEM&#39;s Jesus &amp; Tequila</span><div class="meta-row"><span class="chip chip-accent">EEM</span><span class="chip chip-cat">Frozen</span><span class="chip chip-cat">Blended</span><span class="chip">batch</span><span class="chip">blanco tequila</span><span class="chip">mezcal</span></div></a>
+      <div class="card-wrap" data-slug="arnauds-french-75-walkthrough" data-categories="shaken|sparkling" data-search="arnaud&#39;s french 75 shaken sparkling arnaud arnaud"><a class="card" href="arnauds-french-75-walkthrough.html"><img class="card-img" src="arnauds-french-75-walkthrough.jpg" alt="Arnaud&#39;s French 75" loading="lazy"><span class="card-title">Arnaud&#39;s French 75</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sparkling</span></div></a><button type="button" class="fav-btn" data-slug="arnauds-french-75-walkthrough" aria-label="Toggle favorite for Arnaud&#39;s French 75" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="arnauds-milk-punch-walkthrough" data-categories="shaken" data-search="arnaud&#39;s milk punch shaken arnaud brandy, bourbon, dark rum, milk punch, new orleans"><a class="card" href="arnauds-milk-punch-walkthrough.html"><img class="card-img" src="arnauds-milk-punch-walkthrough.jpg" alt="Arnaud&#39;s Milk Punch" loading="lazy"><span class="card-title">Arnaud&#39;s Milk Punch</span><div class="meta-row"><span class="chip chip-accent">Arnaud</span><span class="chip chip-cat">Shaken</span><span class="chip">brandy</span><span class="chip">bourbon</span><span class="chip">dark rum</span></div></a><button type="button" class="fav-btn" data-slug="arnauds-milk-punch-walkthrough" aria-label="Toggle favorite for Arnaud&#39;s Milk Punch" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="blts-zombie-walkthrough" data-categories="shaken|tiki" data-search="blt&#39;s zombie shaken tiki blt htx, dark rum, light rum, 151 rum, passion fruit"><a class="card" href="blts-zombie-walkthrough.html"><img class="card-img" src="blts-zombie-walkthrough.jpg" alt="BLT&#39;s Zombie" loading="lazy"><span class="card-title">BLT&#39;s Zombie</span><div class="meta-row"><span class="chip chip-accent">BLT</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Tiki</span><span class="chip">HTX</span><span class="chip">dark rum</span><span class="chip">light rum</span></div></a><button type="button" class="fav-btn" data-slug="blts-zombie-walkthrough" aria-label="Toggle favorite for BLT&#39;s Zombie" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="clyde-commons-eggnog-walkthrough" data-categories="batched|nog" data-search="clyde common&#39;s eggnog batched nog clyde common jeff morgenthaler, batch, holiday, añejo tequila, amontillado sherry"><a class="card" href="clyde-commons-eggnog-walkthrough.html"><img class="card-img" src="clyde-commons-eggnog-walkthrough.jpg" alt="Clyde Common&#39;s Eggnog" loading="lazy"><span class="card-title">Clyde Common&#39;s Eggnog</span><div class="meta-row"><span class="chip chip-accent">Clyde Common</span><span class="chip chip-cat">Batched</span><span class="chip chip-cat">Nog</span><span class="chip">Jeff Morgenthaler</span><span class="chip">batch</span><span class="chip">holiday</span></div></a><button type="button" class="fav-btn" data-slug="clyde-commons-eggnog-walkthrough" aria-label="Toggle favorite for Clyde Common&#39;s Eggnog" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="dead-rabbits-real-irish-punch-walkthrough" data-categories="batched|punch" data-search="dead rabbit’s real irish punch batched punch dead rabbit irish whiskey, calvados, stirred, nutmeg"><a class="card" href="dead-rabbits-real-irish-punch-walkthrough.html"><img class="card-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Dead Rabbit’s Real Irish Punch" loading="lazy"><span class="card-title">Dead Rabbit’s Real Irish Punch</span><div class="meta-row"><span class="chip chip-accent">Dead Rabbit</span><span class="chip chip-cat">Batched</span><span class="chip chip-cat">Punch</span><span class="chip">Irish Whiskey</span><span class="chip">Calvados</span><span class="chip">Stirred</span></div></a><button type="button" class="fav-btn" data-slug="dead-rabbits-real-irish-punch-walkthrough" aria-label="Toggle favorite for Dead Rabbit’s Real Irish Punch" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="double-dragons-burnt-reynolds-walkthrough" data-categories="shaken|sour" data-search="double dragon’s burnt reynolds shaken sour double dragon bonded bourbon, lemon juice, smoked tea honey syrup, lapsang souchong, rocks glass"><a class="card" href="double-dragons-burnt-reynolds-walkthrough.html"><img class="card-img" src="double-dragons-burnt-reynolds-walkthrough.jpg" alt="Double Dragon’s Burnt Reynolds" loading="lazy"><span class="card-title">Double Dragon’s Burnt Reynolds</span><div class="meta-row"><span class="chip chip-accent">Double Dragon</span><span class="chip chip-cat">Shaken</span><span class="chip chip-cat">Sour</span><span class="chip">bonded bourbon</span><span class="chip">lemon juice</span><span class="chip">smoked tea honey syrup</span></div></a><button type="button" class="fav-btn" data-slug="double-dragons-burnt-reynolds-walkthrough" aria-label="Toggle favorite for Double Dragon’s Burnt Reynolds" aria-pressed="false" title="Favorite">&#9825;</button></div>
+      <div class="card-wrap" data-slug="eems-jesus-and-tequila-walkthrough" data-categories="frozen|blended" data-search="eem&#39;s jesus &amp; tequila frozen blended eem batch, blanco tequila, mezcal, orange curaçao, greek yogurt"><a class="card" href="eems-jesus-and-tequila-walkthrough.html"><img class="card-img" src="eems-jesus-and-tequila-walkthrough.jpg" alt="EEM&#39;s Jesus &amp; Tequila" loading="lazy"><span class="card-title">EEM&#39;s Jesus &amp; Tequila</span><div class="meta-row"><span class="chip chip-accent">EEM</span><span class="chip chip-cat">Frozen</span><span class="chip chip-cat">Blended</span><span class="chip">batch</span><span class="chip">blanco tequila</span><span class="chip">mezcal</span></div></a><button type="button" class="fav-btn" data-slug="eems-jesus-and-tequila-walkthrough" aria-label="Toggle favorite for EEM&#39;s Jesus &amp; Tequila" aria-pressed="false" title="Favorite">&#9825;</button></div>
     </div>
     <p id="empty">No matching entries found.</p>
   </main>
   <script>
     (function() {
+      const FAVORITES_API_URL = "";
+      const STORAGE_KEY = "postoakappel_cocktails_favorites";
       const searchEl = document.getElementById('search');
       const pills = Array.from(document.querySelectorAll('.pill'));
-      const cards = Array.from(document.querySelectorAll('.card'));
+      const cards = Array.from(document.querySelectorAll('.card-wrap'));
+      const favButtons = Array.from(document.querySelectorAll('.fav-btn'));
+      const favCountEl = document.getElementById('fav-count');
       const emptyEl = document.getElementById('empty');
       let activeFilter = 'all';
+      let favorites = loadLocalFavorites();
+
+      function loadLocalFavorites() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(function(s) { return String(s).toLowerCase(); }) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function saveLocalFavorites() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+        } catch (_) {}
+      }
+
+      function renderFavoritesUI() {
+        let count = 0;
+        favButtons.forEach(function(btn) {
+          const isFav = favorites.has(btn.dataset.slug);
+          btn.classList.toggle('is-fav', isFav);
+          btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+          btn.innerHTML = isFav ? '&#9829;' : '&#9825;';
+          if (isFav) count++;
+        });
+        if (favCountEl) favCountEl.textContent = String(count);
+        applyFilters();
+      }
 
       function applyFilters() {
         const q = searchEl.value.trim().toLowerCase();
@@ -111,7 +159,9 @@
 
         cards.forEach(function(card) {
           const cats = (card.dataset.categories || '').split('|');
-          const matchesCat = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
+          const matchesCat =
+            activeFilter === 'all' ||
+            (activeFilter === '__favorites__' ? favorites.has(card.dataset.slug) : cats.indexOf(activeFilter) !== -1);
           const matchesQuery = !q || card.dataset.search.indexOf(q) !== -1;
           const show = matchesCat && matchesQuery;
           card.classList.toggle('hidden', !show);
@@ -121,6 +171,55 @@
         emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
       }
 
+      function syncFromServer() {
+        if (!FAVORITES_API_URL) return;
+        fetch(FAVORITES_API_URL, { method: 'GET' })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && Array.isArray(data.favorites)) {
+              favorites = new Set(data.favorites.map(function(s) { return String(s).toLowerCase(); }));
+              saveLocalFavorites();
+              renderFavoritesUI();
+            }
+          })
+          .catch(function() { /* Graceful fallback to local cache */ });
+      }
+
+      function toggleFavorite(slug) {
+        const willBeFav = !favorites.has(slug);
+        if (willBeFav) {
+          favorites.add(slug);
+        } else {
+          favorites.delete(slug);
+        }
+        saveLocalFavorites();
+        renderFavoritesUI();
+
+        if (!FAVORITES_API_URL) return;
+        fetch(FAVORITES_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'set', slug: slug, favorite: willBeFav })
+        })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && Array.isArray(data.favorites)) {
+              favorites = new Set(data.favorites.map(function(s) { return String(s).toLowerCase(); }));
+              saveLocalFavorites();
+              renderFavoritesUI();
+            }
+          })
+          .catch(function() { /* Keep optimistic local state if offline */ });
+      }
+
+      favButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.slug);
+        });
+      });
+
       searchEl.addEventListener('input', applyFilters);
       pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
@@ -129,6 +228,9 @@
           applyFilters();
         });
       });
+
+      renderFavoritesUI();
+      syncFromServer();
     })();
   </script>
 </body>
