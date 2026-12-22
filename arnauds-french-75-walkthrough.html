@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Arnaud's French 75</title>
 <meta name="category" content="Shaken, Sparkling" />
-<meta name="tags" content="Arnaud's French 75 Bar, cognac, champagne, New Orleans" />
+<meta name="tags" content="Cognac, Champagne, Lemon, New Orleans" />
 <style>
   :root {
-    --bg: #141c26;
-    --bg-soft: #1d2836;
+    --bg: #181316;
     --card: #F1EFE8;
-    --surface: #F1EFE8;
-    --card-warm: #F1EFE8;
-    --ink: #1e2226;
-    --ink-muted: #5d6166;
-    --gold: #c8a248;
-    --gold-deep: #997622;
-    --gold-soft: rgba(200, 162, 72, 0.14);
-    --lemon: #e8c733;
-    --frost: #6ca8c7;
-    --border: rgba(30, 34, 38, 0.11);
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --accent: #b88b1e;
+    --accent-deep: #82600d;
+    --accent-soft: rgba(184, 139, 30, 0.14);
+    --leaf: #2f5f4e;
+    --leaf-soft: rgba(47, 95, 78, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
     --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
     --radius: 22px;
   }
@@ -34,9 +32,9 @@
     margin: 0;
     padding: 0;
     background:
-      radial-gradient(circle at 18% 12%, rgba(200, 162, 72, 0.18), transparent 40%),
-      radial-gradient(circle at 84% 88%, rgba(108, 168, 199, 0.16), transparent 44%),
-      linear-gradient(155deg, #121922 0%, #1b2533 52%, #111820 100%);
+      radial-gradient(circle at 15% 14%, rgba(184, 139, 30, 0.25), transparent 44%),
+      radial-gradient(circle at 86% 82%, rgba(47, 95, 78, 0.2), transparent 44%),
+      linear-gradient(155deg, #16110e 0%, #241c17 52%, #11100e 100%);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
@@ -44,24 +42,91 @@
   }
 
   .page {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 20px 16px 48px;
+    padding: 18px 16px 40px;
   }
 
-  /* Header / Overview Card */
-  .hero {
-    background: #F1EFE8;
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: rgba(241, 239, 232, 0.88);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(241, 239, 232, 0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 239, 232, 0.28);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .close-btn:hover {
+    background: rgba(241, 239, 232, 0.22);
+  }
+
+  .slide {
+    display: none;
+    background: var(--card);
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(200, 162, 72, 0.35);
+    border: 1px solid var(--accent-soft);
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
     display: grid;
     grid-template-columns: 1fr 220px;
-    gap: 18px;
+    gap: 20px;
     align-items: center;
-    position: relative;
-    overflow: hidden;
   }
 
   .eyebrow {
@@ -72,7 +137,7 @@
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold-deep);
+    color: var(--accent-deep);
     margin-bottom: 8px;
   }
 
@@ -80,16 +145,30 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--gold);
+    background: var(--accent);
   }
 
   h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(29px, 5vw, 40px);
-    line-height: 1.08;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
     margin: 0 0 8px;
-    color: #161a1e;
+    color: #1c1511;
     letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    margin: 14px 0 6px;
+    color: #1c1511;
   }
 
   .attribution {
@@ -115,912 +194,585 @@
     font-weight: 600;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(30, 34, 38, 0.06);
+    background: rgba(36, 27, 22, 0.06);
     color: var(--ink);
-    border: 1px solid rgba(30, 34, 38, 0.08);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent-deep);
   }
 
   .glassware-banner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     padding: 10px 13px;
     border-radius: 13px;
-    background: rgba(108, 168, 199, 0.14);
-    border: 1px solid rgba(108, 168, 199, 0.38);
+    background: var(--leaf-soft);
+    border: 1px solid var(--leaf-soft);
     font-size: 13px;
-    color: #1c313d;
+    color: #24211a;
   }
 
   .glassware-banner .g-label {
     font-weight: 800;
-    color: #346f8e;
+    color: var(--leaf);
     text-transform: uppercase;
     font-size: 10.5px;
     letter-spacing: 0.08em;
     display: block;
     line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
   }
 
   .hero-art {
     width: 100%;
-    max-width: 220px;
-    height: auto;
     display: flex;
-    align-items: center;
     justify-content: center;
-    justify-self: center;
+    align-items: center;
   }
 
-  /* Section Cards */
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(200, 162, 72, 0.22);
-    margin-top: 18px;
+  .hero-art .editorial-img {
+    max-width: 220px;
   }
 
   .card-header {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 14px;
   }
 
-  .card h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    margin: 0;
-    color: #161a1e;
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
-  .check-progress {
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-weight: 600;
-    margin-top: 2px;
-  }
-
-  /* Unit Toggle */
-  .unit-toggle {
+  .toggle-group {
     display: inline-flex;
-    background: #ece3cf;
-    padding: 3px;
+    background: rgba(36, 27, 22, 0.07);
     border-radius: 999px;
-    border: 1px solid rgba(30, 34, 38, 0.08);
+    padding: 3px;
+    border: 1px solid var(--border);
   }
 
-  .unit-btn {
+  .toggle-btn {
     border: none;
     background: transparent;
     color: var(--ink-muted);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 6px 13px;
+    padding: 5px 11px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .unit-btn.active {
-    background: #1b2533;
-    color: #fcf7ea;
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
 
-  /* Ingredients Checklist */
-  .ing-list {
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .checklist {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: grid;
-    gap: 8px;
   }
 
-  .ing-item {
+  .checklist li {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    padding: 11px 13px;
-    border-radius: 13px;
-    background: #fffefa;
-    border: 1px solid var(--border);
+    gap: 11px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed var(--border);
     cursor: pointer;
-    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-    user-select: none;
+    border-radius: 8px;
   }
 
-  .ing-item:hover {
-    border-color: rgba(200, 162, 72, 0.52);
+  .checklist li:last-child {
+    border-bottom: none;
   }
 
-  .ing-item input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
   }
 
-  .custom-check {
+  .check-box {
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
-    min-width: 20px;
     border-radius: 6px;
-    border: 2px solid #aba294;
+    border: 2px solid var(--accent);
     margin-top: 2px;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     background: #fff;
-    transition: all 0.18s ease;
+    font-size: 12px;
+    font-weight: 800;
   }
 
-  .ing-item.checked {
-    background: #f5efe2;
-    border-color: rgba(30, 34, 38, 0.08);
-    opacity: 0.72;
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    color: #fff;
   }
 
-  .ing-item.checked .custom-check {
-    background: var(--gold-deep);
-    border-color: var(--gold-deep);
-  }
-
-  .ing-item.checked .custom-check::after {
-    content: "";
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2.2px 2.2px 0;
-    transform: rotate(45deg) translate(-1px, -1px);
+  .qty {
+    font-weight: 800;
+    color: var(--accent-deep);
   }
 
   .ing-text {
-    font-size: 14.5px;
+    font-size: 15px;
     color: var(--ink);
   }
 
-  .ing-item.checked .ing-text {
-    text-decoration: line-through;
-    color: var(--ink-muted);
-  }
-
-  .ing-amount {
-    font-weight: 700;
-    color: #161a1e;
-  }
-
-  .ing-note {
-    display: block;
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 1px;
-  }
-
-  .unit-footnote {
-    margin: 12px 0 0;
-    font-size: 11.5px;
-    color: var(--ink-muted);
-  }
-
-  /* Walkthrough Card */
-  .walkthrough-card {
-    position: relative;
-    padding: 20px 22px 22px;
-    touch-action: pan-y;
-    overflow: hidden;
-  }
-
-  .wt-topbar {
-    display: flex;
-    justify-content: space-between;
+  .step-badge {
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .wt-step-tag {
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--gold-deep);
-    background: var(--gold-soft);
-    padding: 5px 11px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
     border-radius: 999px;
+    margin-bottom: 8px;
   }
 
-  .close-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(30, 34, 38, 0.14);
-    background: #fffefa;
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.15s ease;
-  }
-
-  .close-btn:hover {
-    background: #ede5d4;
-    transform: scale(1.05);
-  }
-
-  .stage {
-    background: #F1EFE8;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    width: 100%;
-    min-height: 240px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-
-  .stage.stage-dark {
-    background: #F1EFE8;
-    border-color: var(--border);
-  }
-
-  .stage svg {
-    width: 100%;
-    height: 100%;
-    max-width: 360px;
-    max-height: 258px;
-    display: block;
-  }
-
-  .step-content {
-    text-align: center;
-    padding: 0 8px;
-    min-height: 82px;
-  }
-
-  .step-title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    margin: 0 0 6px;
-    color: #161a1e;
-  }
-
-  .step-instruction {
-    font-size: 15px;
-    color: #2f343a;
-    margin: 0 auto;
-    max-width: 530px;
+  .step-body {
+    margin: 8px 0 12px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
   }
 
   .step-tip {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    margin: 6px auto 0;
-    max-width: 500px;
-    font-style: italic;
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border-left: 3px solid var(--leaf);
   }
 
-  /* Controls */
-  .wt-controls {
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 10px auto 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sub-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .sub-box ul {
+    margin: 6px 0 8px;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .sub-box p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .done-body {
+    text-align: center;
+  }
+
+  .done-body .editorial-img {
+    max-width: 280px;
+    margin: 0 auto 14px;
+  }
+
+  .done-body p {
+    margin: 8px auto 0;
+    max-width: 500px;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  .nav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .nav-btn {
+    border: 1px solid rgba(241, 239, 232, 0.24);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    height: 42px;
-    padding: 0 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(30, 34, 38, 0.14);
-    background: #fffefa;
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: all 0.18s ease;
   }
 
-  .nav-btn:hover:not(:disabled) {
-    background: #1b2533;
-    color: #fcf7ea;
-    border-color: #1b2533;
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
 
   .nav-btn:disabled {
     opacity: 0.35;
-    cursor: not-allowed;
+    cursor: default;
   }
 
-  .nav-btn.primary {
-    background: #1b2533;
-    color: #fcf7ea;
-    border-color: #1b2533;
-  }
-
-  .nav-btn.primary:hover:not(:disabled) {
-    background: var(--gold-deep);
-    border-color: var(--gold-deep);
-  }
-
-  .dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .dot-btn {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border-radius: 999px;
-    border: none;
-    background: rgba(30, 34, 38, 0.22);
-    cursor: pointer;
-    transition: all 0.22s ease;
-  }
-
-  .dot-btn.active {
-    width: 26px;
-    background: var(--gold-deep);
-  }
-
-  .hint-row {
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--ink-muted);
-    margin-top: 10px;
-  }
-
-  /* Done Mixing Card */
-  .done-card {
-    display: none;
-    text-align: center;
-    padding: 28px 22px;
-  }
-
-  .done-card.visible {
-    display: block;
-  }
-
-  .done-card h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 25px;
-    margin: 6px 0 8px;
-    color: #161a1e;
-  }
-
-  .done-card p {
-    font-size: 14.5px;
-    color: var(--ink-muted);
-    max-width: 440px;
-    margin: 0 auto 18px;
-  }
-
-  .reopen-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    border-radius: 999px;
-    background: #1b2533;
-    color: #fcf7ea;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 12px 22px;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.15s ease;
-  }
-
-  .reopen-btn:hover {
-    background: var(--gold-deep);
-    transform: translateY(-1px);
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .footer {
-    text-align: center;
-    color: rgba(252, 247, 234, 0.65);
+  .swipe-hint {
     font-size: 12px;
-    margin-top: 22px;
+    color: rgba(241, 239, 232, 0.62);
+    text-align: center;
   }
 
-  /* SVG Animations */
-  @keyframes bubbleRise {
-    0% { transform: translateY(0); opacity: 0; }
-    20% { opacity: 0.92; }
-    85% { opacity: 0.85; }
-    100% { transform: translateY(-76px); opacity: 0; }
-  }
-  .bub {
-    animation: bubbleRise 2.2s ease-in infinite;
-  }
-  .bub.b2 { animation-delay: 0.4s; animation-duration: 2.5s; }
-  .bub.b3 { animation-delay: 0.85s; animation-duration: 2.0s; }
-  .bub.b4 { animation-delay: 1.25s; animation-duration: 2.6s; }
-  .bub.b5 { animation-delay: 1.65s; animation-duration: 2.1s; }
-  .bub.b6 { animation-delay: 0.2s; animation-duration: 2.8s; }
-
-  @keyframes quickShake {
-    0% { transform: translate(-5px, 4px) rotate(-12deg); }
-    25% { transform: translate(5px, -5px) rotate(-6deg); }
-    50% { transform: translate(-4px, -4px) rotate(-13deg); }
-    75% { transform: translate(5px, 4px) rotate(-7deg); }
-    100% { transform: translate(-5px, 4px) rotate(-12deg); }
-  }
-  .anim-quick-shake {
-    transform-origin: 180px 124px;
-    animation: quickShake 0.42s ease-in-out infinite;
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.55);
+    margin-top: 18px;
   }
 
-  @keyframes frostPulse {
-    0%, 100% { opacity: 0.3; transform: scale(0.92); }
-    50% { opacity: 0.95; transform: scale(1.1); }
-  }
-  .frost-spark {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: frostPulse 1.9s ease-in-out infinite;
-  }
-  .frost-spark.s2 { animation-delay: 0.65s; }
-  .frost-spark.s3 { animation-delay: 1.3s; }
-
-  @keyframes fillBase {
-    0% { transform: translateY(34px); }
-    55% { transform: translateY(0px); }
-    88% { transform: translateY(0px); }
-    100% { transform: translateY(34px); }
-  }
-  .anim-base-fill {
-    animation: fillBase 3.4s ease-in-out infinite;
-  }
-
-  @keyframes fillChampagne {
-    0% { transform: translateY(58px); }
-    58% { transform: translateY(0px); }
-    90% { transform: translateY(0px); }
-    100% { transform: translateY(58px); }
-  }
-  .anim-champ-fill {
-    animation: fillChampagne 3.8s ease-in-out infinite;
-  }
-
-  @keyframes pourToggle {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    56% { opacity: 1; }
-    66% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  .anim-pour {
-    animation: pourToggle 3.4s ease-in-out infinite;
-  }
-  .anim-pour-long {
-    animation: pourToggle 3.8s ease-in-out infinite;
-  }
-
-  @keyframes twistDrop {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(6px) rotate(6deg); }
-  }
-  .anim-twist {
-    transform-origin: 184px 70px;
-    animation: twistDrop 2.6s ease-in-out infinite;
-  }
-
-  @media (max-width: 560px) {
-    .hero {
+  @media (max-width: 600px) {
+    .hero-grid {
       grid-template-columns: 1fr;
-      text-align: center;
-      padding: 22px 18px 18px;
-    }
-    .meta-pills {
-      justify-content: center;
-    }
-    .glassware-banner {
-      justify-content: center;
-      text-align: left;
     }
     .hero-art {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
       order: -1;
+      max-width: 280px;
       margin: 0 auto;
     }
-    .card {
-      padding: 18px 16px;
-    }
-    .stage {
-      height: auto;
-      min-height: 200px;
-    }
-    .nav-btn {
-      padding: 0 12px;
-      font-size: 13px;
+    .hero-art .editorial-img {
+      max-width: 280px;
     }
   }
 </style>
 </head>
 <body>
-  <div class="page">
-    <!-- Hero / Overview Card -->
-    <header class="hero">
+<div class="page" id="deck">
+
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
+
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Shaken / Sparkling · Classic</div>
+        <div class="eyebrow"><span class="dot"></span> Shaken &middot; Sparkling</div>
         <h1>Arnaud's French 75</h1>
-        <p class="attribution">Source: <strong>Arnaud's French 75 Bar</strong></p>
+        <p class="attribution">Source: <strong>Arnaud's French 75 Bar</strong> (New Orleans)</p>
 
         <div class="meta-pills">
           <span class="pill">Cognac (Courvoisier VS)</span>
+          <span class="pill accent">Makes 1 Drink</span>
           <span class="pill">Mumm's Cordon Rouge</span>
-          <span class="pill">Lemon twist</span>
         </div>
 
         <div class="glassware-banner">
-          <svg width="20" height="32" viewBox="0 0 20 34" fill="none" aria-hidden="true">
-            <path d="M7.2 3 C5.2 9, 5.2 14, 10 17.5 C14.8 14, 14.8 9, 12.8 3 Z" stroke="#346f8e" stroke-width="1.4" fill="rgba(243,225,152,0.55)"/>
-            <line x1="10" y1="17.5" x2="10" y2="30" stroke="#346f8e" stroke-width="1.4"/>
-            <ellipse cx="10" cy="30.5" rx="5.5" ry="1.6" stroke="#346f8e" stroke-width="1.4"/>
-          </svg>
-          <div>
-            <span class="g-label">Glassware</span>
-            Frosted champagne tulip glass — no ice
-          </div>
+          <span class="g-label">Glassware &amp; Garnish</span>
+          Frosted champagne tulip glass (no ice) &bull; Garnish with a lemon twist
         </div>
       </div>
 
-      <!-- Exact Frosted Champagne Tulip Glass Hero SVG -->
-      <div class="hero-art" aria-label="Arnaud's French 75 in a frosted champagne tulip glass with lemon twist">
-        <img src="arnauds-french-75-walkthrough.jpg" alt="Arnaud's French 75 in a frosted champagne tulip glass with lemon twist" style="display: block; margin: 0 auto; width: 100%; max-width: 240px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
+      <div class="hero-art">
+        <img class="editorial-img" src="arnauds-french-75-walkthrough.jpg" alt="Arnaud's French 75 in a frosted champagne tulip glass with lemon twist" />
       </div>
-    </header>
+    </div>
+  </section>
 
-    <!-- Ingredients Checklist -->
-    <section class="card" aria-labelledby="ingredients-heading">
-      <div class="card-header">
-        <div>
-          <h2 id="ingredients-heading">Ingredients</h2>
-          <div class="check-progress" id="checkProgress">0 of 5 checked</div>
+  <!-- Slide 1: Ingredients -->
+  <section class="slide" data-label="Ingredients">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" type="button" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" type="button" data-scale="4" onclick="setScale(4)">4&times;</button>
         </div>
-        <div class="unit-toggle" role="group" aria-label="Measurement units">
-          <button type="button" class="unit-btn active" data-unit="oz">Ounces</button>
-          <button type="button" class="unit-btn" data-unit="vol">Volume</button>
-          <button type="button" class="unit-btn" data-unit="g">Grams</button>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" type="button" data-unit="ml" onclick="setUnit('ml')">ml</button>
         </div>
       </div>
+    </div>
 
-      <div style="display:flex;align-items:center;justify-content:center;width:100%;">
-        <img src="arnauds-french-75-step-1.jpg" alt="Fresh lemons, citrus press, jigger, and simple syrup" style="display: block; margin: 0 auto 14px; width: 100%; max-width: 360px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      </div>
-      <ul class="ing-list" id="ingList"></ul>
-      <p class="unit-footnote" id="unitFootnote">Showing original recipe measurements in ounces and teaspoons.</p>
-    </section>
+    <p class="yield-note" id="yield-note"></p>
 
-    <!-- Interactive Step-by-Step Walkthrough -->
-    <section class="card walkthrough-card" id="walkthroughCard" aria-labelledby="stepTag">
-      <div class="wt-topbar">
-        <span class="wt-step-tag" id="stepTag">Step 1 of 4</span>
-        <button type="button" class="close-btn" id="closeBtn" aria-label="Close walkthrough" title="Close walkthrough">&times;</button>
-      </div>
+    <ul class="checklist" id="ingredient-list"></ul>
+    
+  </section>
 
-      <div class="stage" id="stage" aria-live="polite"></div>
+    <section class="slide" data-label="Step 1 of 4">
+    <span class="step-badge">Step 1 of 4</span>
+    <h2>Quick Chill Shake</h2>
+    <p class="step-body">Place the cognac, lemon juice, and simple syrup in a shaker filled with ice and shake ONLY long enough to chill.</p>
+    <p class="step-tip">Avoid over-diluting — keep it bright and crisp before adding Champagne.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="arnauds-french-75-step-1.jpg" alt="Fresh lemons, citrus press, jigger, and simple syrup" />
+    </div>
+  </section>
 
-      <div class="step-content">
-        <h3 class="step-title" id="stepTitle"></h3>
-        <p class="step-instruction" id="stepInstruction"></p>
-        <p class="step-tip" id="stepTip"></p>
-      </div>
+  <section class="slide" data-label="Step 2 of 4">
+    <span class="step-badge">Step 2 of 4</span>
+    <h2>Strain Into Frosted Tulip</h2>
+    <p class="step-body">Strain the chilled Courvoisier VS cognac, lemon juice, and simple syrup base neatly into a frosted champagne tulip glass (no ice).</p>
+    <p class="step-tip">Keep the tulip well chilled so the Champagne stays lively.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="arnauds-french-75-step-2.jpg" alt="Shaking cognac, lemon juice, and simple syrup in a Boston shaker" />
+    </div>
+  </section>
 
-      <div class="wt-controls">
-        <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous step">&#8592; Prev</button>
-        <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
-        <button type="button" class="nav-btn primary" id="nextBtn" aria-label="Next step">Next &#8594;</button>
-      </div>
+  <section class="slide" data-label="Step 3 of 4">
+    <span class="step-badge">Step 3 of 4</span>
+    <h2>Top With Champagne</h2>
+    <p class="step-body">Slowly top with 2.75 oz chilled Mumm's Cordon Rouge Champagne to preserve fine bubbles.</p>
+    <p class="step-tip">Pour gently down the side of the tulip glass.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="arnauds-french-75-step-3.jpg" alt="Straining chilled cognac base and topping with Champagne in a frosted tulip glass" />
+    </div>
+  </section>
 
-      <div class="hint-row">Use arrow keys or swipe left / right to step through</div>
-    </section>
+  <section class="slide" data-label="Step 4 of 4">
+    <span class="step-badge">Step 4 of 4</span>
+    <h2>Add a Lemon Twist</h2>
+    <p class="step-body">Finish with a fresh lemon twist and serve right away in the frosted champagne tulip glass.</p>
+    <p class="step-tip">No ice in the glass — best enjoyed crisp and cold.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="arnauds-french-75-walkthrough.jpg" alt="Garnished Arnaud's French 75 with a lemon twist" />
+    </div>
+  </section>
 
-    <!-- Done Mixing Card -->
-    <section class="card done-card" id="doneCard" aria-live="polite">
-      <img src="arnauds-french-75-walkthrough.jpg" alt="Arnaud's French 75" style="display: block; margin: 0 auto 12px; width: 100%; max-width: 260px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      <h3>Done mixing</h3>
+  <!-- Final Slide: Done -->
+  <section class="slide" data-label="Done">
+    <div class="done-body">
+      <img class="editorial-img" src="arnauds-french-75-walkthrough.jpg" alt="Finished Arnaud's French 75" />
+      <h2>Ready to Serve</h2>
       <p>Your Arnaud's French 75 is chilled, sparkling with Mumm's Cordon Rouge, and garnished with a lemon twist in a frosted champagne tulip glass.</p>
-      <button type="button" class="reopen-btn" id="reopenBtn">Reopen walkthrough</button>
-    </section>
+    </div>
+  </section>
 
-    <footer class="footer">
-      Arnaud's French 75 · Frosted champagne tulip glass (no ice) · Source: Arnaud's French 75 Bar
-    </footer>
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
   </div>
 
-<script>
-(function () {
-  const ingredients = [
-    {
-      oz: "Cognac (Courvoisier VS) - 1.50 oz",
-      vol: "Cognac (Courvoisier VS) - 44 ml (3 tbsp)",
-      g: "Cognac (Courvoisier VS) - ~42 g",
-      note: ""
-    },
-    {
-      oz: "Lemon Juice, freshly squeezed - One tsp .17 oz",
-      vol: "Lemon Juice, freshly squeezed - 5 ml (1 tsp)",
-      g: "Lemon Juice, freshly squeezed - ~5 g",
-      note: ""
-    },
-    {
-      oz: "Simple Syrup - 1/4 tsp .04 oz",
-      vol: "Simple Syrup - 1.2 ml (¼ tsp)",
-      g: "Simple Syrup - ~1.5 g",
-      note: ""
-    },
-    {
-      oz: "Lemon Twist - One each",
-      vol: "Lemon Twist - One each",
-      g: "Lemon Twist - One each",
-      note: "Garnish inside frosted tulip glass"
-    },
-    {
-      oz: "Champagne (Mumm's Cordon Rouge) - 2.75 oz",
-      vol: "Champagne (Mumm's Cordon Rouge) - 81 ml (~5½ tbsp)",
-      g: "Champagne (Mumm's Cordon Rouge) - ~81 g",
-      note: "Top after straining chilled cognac base"
-    }
-  ];
+  <p class="footer-note">Cocktail Recipe Box &bull; Arnaud's French 75</p>
+</div>
 
-  function tulipDefs(prefix) {
-    return `
-      <defs>
-        <linearGradient id="${prefix}Champ" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#e3c76b"/>
-          <stop offset="35%" stop-color="#fbf0bd"/>
-          <stop offset="72%" stop-color="#f2df8e"/>
-          <stop offset="100%" stop-color="#d2b150"/>
-        </linearGradient>
-        <linearGradient id="${prefix}Cognac" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#c48b35"/>
-          <stop offset="40%" stop-color="#e8b85c"/>
-          <stop offset="100%" stop-color="#b57a28"/>
-        </linearGradient>
-        <linearGradient id="${prefix}Frost" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#b7d2e0" stop-opacity="0.45"/>
-          <stop offset="30%" stop-color="#ffffff" stop-opacity="0.65"/>
-          <stop offset="75%" stop-color="#d9eaf2" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#96b5c7" stop-opacity="0.45"/>
-        </linearGradient>
-        <clipPath id="${prefix}TulipClip">
-          <path d="M160 54 C150 88, 151 132, 168 151 C172 155.5, 176 157, 180 157 C184 157, 188 155.5, 192 151 C209 132, 210 88, 200 54 Z"/>
-        </clipPath>
-      </defs>
-    `;
+<script>
+  const ITEMS = [{"oz": 1.5, "ml": 44, "label": "Cognac (Courvoisier VS)"}, {"oz": 0.17, "ml": 5, "label": "freshly squeezed lemon juice (1 tsp)"}, {"oz": 0.04, "ml": 1.2, "label": "simple syrup (¼ tsp)"}, {"oz": 2.75, "ml": 81, "label": "Champagne (Mumm's Cordon Rouge) — top after straining"}, {"fixed": "", "label": "Lemon twist (one each, garnish inside frosted tulip glass)"}];
+  const BASE_YIELD = {"one": "Makes 1 Drink", "multi": "{n} Drinks"};
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatNum(num) {
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.125) < 0.01) fracStr = "⅛";
+    else if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return String(Math.round(num * 100) / 100);
+    if (whole === 0 && fracStr) return fracStr;
+    return fracStr ? `${whole} ${fracStr}` : `${whole}`;
   }
 
-  const steps = [
-    {
-      title: "Quick Chill Shake",
-      instruction: "Place the cognac, lemon juice and Simple Syrup in a shaker filled with ice and shake ONLY long enough to chill.",
-      tip: "Avoid over-diluting — keep it bright and crisp before adding Champagne.",
-      dark: false,
-      svg: `
-        <img src="arnauds-french-75-step-2.jpg" alt="Shaking cognac, lemon juice, and simple syrup in a Boston shaker" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      `
-    },
-    {
-      title: "Strain Into Frosted Tulip",
-      instruction: "Pour into a frosted champagne tulip glass...",
-      tip: "Strain the chilled Courvoisier VS cognac, lemon juice, and simple syrup base neatly (no ice).",
-      dark: false,
-      svg: `
-        <img src="arnauds-french-75-step-3.jpg" alt="Straining chilled cognac base into a frosted champagne tulip glass" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      `
-    },
-    {
-      title: "Top With Champagne",
-      instruction: "...top with champagne...",
-      tip: "Slowly pour 2.75 oz chilled Mumm's Cordon Rouge Champagne to preserve fine bubbles.",
-      dark: false,
-      svg: `
-        <img src="arnauds-french-75-step-3.jpg" alt="Topping the chilled cocktail with Champagne in a flute" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      `
-    },
-    {
-      title: "Add a Lemon Twist",
-      instruction: "...and add a lemon twist.",
-      tip: "Serve right away in the frosted champagne tulip glass.",
-      dark: true,
-      svg: `
-        <img src="arnauds-french-75-walkthrough.jpg" alt="Garnished Arnaud's French 75 with a lemon twist" style="display: block; margin: 0 auto; width: 100%; max-width: 480px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: transparent; border: none; mix-blend-mode: multiply;" />
-      `
+  function formatAmount(item) {
+    if (item.fixed) return item.fixed;
+    if (item.dash !== undefined) {
+      const n = item.dash * scale;
+      return `${n} ${n === 1 ? "dash" : "dashes"}`;
     }
-  ];
-
-  let currentUnit = "oz";
-  let currentStep = 0;
-  const checkedState = ingredients.map(() => false);
-
-  const ingListEl = document.getElementById("ingList");
-  const checkProgressEl = document.getElementById("checkProgress");
-  const unitFootnoteEl = document.getElementById("unitFootnote");
-  const unitBtns = document.querySelectorAll(".unit-btn");
-
-  const walkthroughCard = document.getElementById("walkthroughCard");
-  const doneCard = document.getElementById("doneCard");
-  const stepTagEl = document.getElementById("stepTag");
-  const stageEl = document.getElementById("stage");
-  const stepTitleEl = document.getElementById("stepTitle");
-  const stepInstructionEl = document.getElementById("stepInstruction");
-  const stepTipEl = document.getElementById("stepTip");
-  const prevBtn = document.getElementById("prevBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const dotsEl = document.getElementById("dots");
-  const closeBtn = document.getElementById("closeBtn");
-  const reopenBtn = document.getElementById("reopenBtn");
+    if (item.tsp !== undefined) {
+      return `${formatNum(item.tsp * scale)} tsp`;
+    }
+    if (item.count !== undefined) {
+      const n = item.count * scale;
+      return `${n} ${item.countUnit || ""}`.trim();
+    }
+    if (item.cup !== undefined) {
+      const n = item.cup * scale;
+      return `${formatNum(n)} ${n === 1 ? "cup" : "cups"}`;
+    }
+    if (item.oz !== undefined && item.ml !== undefined) {
+      if (unit === "ml") return `${Math.round(item.ml * scale * 2) / 2} ml`;
+      return `${formatNum(item.oz * scale)} oz`;
+    }
+    return "";
+  }
 
   function renderIngredients() {
-    ingListEl.innerHTML = "";
-    ingredients.forEach((item, idx) => {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
       const li = document.createElement("li");
-      li.className = "ing-item" + (checkedState[idx] ? " checked" : "");
-      li.setAttribute("role", "checkbox");
-      li.setAttribute("aria-checked", String(checkedState[idx]));
-      li.tabIndex = 0;
-
-      li.innerHTML = `
-        <input type="checkbox" ${checkedState[idx] ? "checked" : ""} aria-hidden="true" />
-        <span class="custom-check" aria-hidden="true"></span>
-        <span class="ing-text">
-          <span class="ing-amount">${item[currentUnit]}</span>
-          ${item.note ? `<span class="ing-note">${item.note}</span>` : ""}
-        </span>
-      `;
-
-      const toggle = () => {
-        checkedState[idx] = !checkedState[idx];
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
         renderIngredients();
       };
-      li.addEventListener("click", toggle);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === " " || e.key === "Enter") {
-          e.preventDefault();
-          toggle();
-        }
-      });
-      ingListEl.appendChild(li);
+      const amt = formatAmount(item);
+      const qtyHtml = amt ? `<span class="qty">${amt}</span> ` : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
     });
-
-    const count = checkedState.filter(Boolean).length;
-    checkProgressEl.textContent = `${count} of ${ingredients.length} checked`;
-
-    if (currentUnit === "oz") {
-      unitFootnoteEl.textContent = "Showing original recipe measurements in ounces and teaspoons.";
-    } else if (currentUnit === "vol") {
-      unitFootnoteEl.textContent = "Showing metric/kitchen volume equivalents (ml, tbsp, tsp).";
-    } else {
-      unitFootnoteEl.textContent = "Showing approximate gram equivalents using typical densities.";
-    }
+    const note = document.getElementById("yield-note");
+    const scaledLabel = scale === 1 ? BASE_YIELD.one : `${scale}× (${BASE_YIELD.multi.replace("{n}", String(scale))})`;
+    note.innerHTML = `<strong>${scaledLabel}:</strong> Tap any ingredient to check it off as you measure.`;
   }
 
-  unitBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentUnit = btn.dataset.unit;
-      unitBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderIngredients();
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
     });
-  });
+    renderIngredients();
+  }
 
-  function renderDots() {
-    dotsEl.innerHTML = "";
-    steps.forEach((_, idx) => {
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "dot-btn" + (idx === currentStep ? " active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(idx === currentStep));
-      btn.setAttribute("aria-label", `Go to step ${idx + 1}`);
-      btn.addEventListener("click", () => {
-        currentStep = idx;
-        renderStep();
-      });
-      dotsEl.appendChild(btn);
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
     });
   }
 
-  function renderStep() {
-    const s = steps[currentStep];
-    stepTagEl.textContent = `Step ${currentStep + 1} of ${steps.length}`;
-    stageEl.classList.toggle("stage-dark", s.dark);
-    stageEl.innerHTML = s.svg;
-    stepTitleEl.textContent = s.title;
-    stepInstructionEl.textContent = s.instruction;
-    stepTipEl.textContent = s.tip;
-    prevBtn.disabled = currentStep === 0;
-    nextBtn.textContent = currentStep === steps.length - 1 ? "Finish ✓" : "Next \u2192";
-    renderDots();
-  }
-
-  function goPrev() {
-    if (currentStep > 0) {
-      currentStep -= 1;
-      renderStep();
-    }
-  }
-
-  function goNext() {
-    if (currentStep < steps.length - 1) {
-      currentStep += 1;
-      renderStep();
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
     } else {
-      closeWalkthrough();
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
     }
+    renderSlides();
   }
 
   function closeWalkthrough() {
-    walkthroughCard.classList.add("hidden");
-    doneCard.classList.add("visible");
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
+    }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
   }
-
-  function reopenWalkthrough() {
-    doneCard.classList.remove("visible");
-    walkthroughCard.classList.remove("hidden");
-    renderStep();
-  }
-
-  prevBtn.addEventListener("click", goPrev);
-  nextBtn.addEventListener("click", goNext);
-  closeBtn.addEventListener("click", closeWalkthrough);
-  reopenBtn.addEventListener("click", reopenWalkthrough);
 
   document.addEventListener("keydown", (e) => {
-    if (walkthroughCard.classList.contains("hidden")) return;
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goPrev();
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      goNext();
-    } else if (e.key === "Escape") {
-      closeWalkthrough();
-    }
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
   });
 
-  let touchStartX = 0;
-  let touchEndX = 0;
-  walkthroughCard.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
   }, { passive: true });
-
-  walkthroughCard.addEventListener("touchend", (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const dx = touchEndX - touchStartX;
-    if (Math.abs(dx) > 48) {
-      if (dx < 0) goNext();
-      else goPrev();
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
     }
   }, { passive: true });
 
   renderIngredients();
-  renderStep();
-})();
+  renderSlides();
 </script>
 </body>
 </html>
