@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Whaley’s #1</title>
+<meta name="category" content="Built, Sparkling">
+<meta name="tags" content="Rum, Elderflower, Grapefruit, Crémant Rosé, Lemon">
+<style>
+  :root {
+    --bg: #181316;
+    --card: #F1EFE8;
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --rose: #b04b5d;
+    --rose-deep: #822c3c;
+    --rose-soft: rgba(176, 75, 93, 0.12);
+    --citrus: #b8841a;
+    --citrus-soft: rgba(184, 132, 26, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 16% 12%, rgba(176, 75, 93, 0.28), transparent 44%),
+      radial-gradient(circle at 86% 84%, rgba(184, 132, 26, 0.2), transparent 44%),
+      linear-gradient(155deg, #161013 0%, #24191c 52%, #120f10 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 52px;
+  }
+
+  .hero {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(176, 75, 93, 0.28);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--rose-soft);
+    border-color: rgba(176, 75, 93, 0.25);
+    color: var(--rose-deep);
+  }
+
+  .glassware-banner {
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: var(--citrus-soft);
+    border: 1px solid rgba(184, 132, 26, 0.32);
+    font-size: 13px;
+    color: #3b2a10;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: #8a610d;
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(176, 75, 93, 0.2);
+    margin-top: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--rose);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(176, 75, 93, 0.3);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--rose);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--rose);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--rose);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--rose-deep);
+  }
+
+  .ing-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .step-card {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step-card:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--rose-deep);
+    color: var(--card);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-title {
+    font-weight: 800;
+    font-size: 15.5px;
+    margin: 0 0 4px;
+    color: #1c1511;
+  }
+
+  .step-body {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 8px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .done-card {
+    text-align: center;
+  }
+
+  .done-card .editorial-img {
+    max-width: 260px;
+    margin: 0 auto 12px;
+  }
+
+  .done-card p {
+    margin: 6px auto 0;
+    max-width: 520px;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.6);
+    margin-top: 22px;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+    .step-card {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .step-num {
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Built &middot; Sparkling</div>
+      <h1>Whaley’s #1</h1>
+      <p class="attribution">From <strong>Whaley’s</strong> (Washington, D.C.)</p>
+
+      <div class="meta-pills">
+        <span class="pill">Rum</span>
+        <span class="pill accent">Makes 1 Drink</span>
+        <span class="pill">Tool: Barspoon</span>
+      </div>
+
+      <div class="glassware-banner">
+        <span class="g-label">Glassware &amp; Garnish</span>
+        Wine glass over ice &bull; Garnish with a lemon wheel
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <img class="editorial-img" src="whaleys-1-walkthrough.jpg" alt="Whaley’s #1 sparkling rosé rum cocktail in a wine glass with ice and a lemon wheel garnish" />
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" data-scale="4" onclick="setScale(4)">4&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" data-unit="ml" onclick="setUnit('ml')">ml</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="yield-note" id="yield-note"><strong>Makes 1 Drink:</strong> Tap any ingredient to check it off as you measure.</p>
+
+    <ul class="checklist" id="ingredient-list"></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Step-by-Step Walkthrough</h2>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <p class="step-title">Add Base Ingredients</p>
+        <p class="step-body">Add the rum, elderflower liqueur, fresh grapefruit juice, and simple syrup (1:1) to a wine glass.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="whaleys-1-step-1.jpg" alt="Adding rum, elderflower liqueur, fresh grapefruit juice, and simple syrup to a wine glass" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <p class="step-title">Stir &amp; Add Ice</p>
+        <p class="step-body">Stir gently with a barspoon to combine, then fill the wine glass with ice.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="whaleys-1-step-2.jpg" alt="Stirring the cocktail gently with a barspoon and adding ice to the wine glass" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <p class="step-title">Top With Crémant Rosé</p>
+        <p class="step-body">Top with chilled Crémant Rosé (sparkling rosé) to preserve its lively effervescence.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="whaleys-1-step-3.jpg" alt="Topping the wine glass with chilled Crémant Rosé sparkling wine" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div>
+        <p class="step-title">Garnish With Lemon Wheel</p>
+        <p class="step-body">Finish by placing a fresh lemon wheel on the rim of the glass and serve immediately.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="whaleys-1-step-4.jpg" alt="Garnishing the sparkling Whaley’s #1 cocktail with a fresh lemon wheel using tongs" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card done-card">
+    <img class="editorial-img" src="whaleys-1-walkthrough.jpg" alt="Finished Whaley’s #1 cocktail" />
+    <h2>Ready to Serve</h2>
+    <p>Crisp rum, floral elderflower, bright fresh grapefruit, and bubbly Crémant Rosé finished with a fresh lemon wheel.</p>
+  </section>
+
+  <p class="footer-note">Cocktail Recipe Box &bull; Whaley’s #1</p>
+</div>
+
+<script>
+  const ITEMS = [
+    { oz: 1, ml: 30, label: "rum (Whaley’s uses Caña Brava)" },
+    { oz: 1, ml: 30, label: "elderflower liqueur" },
+    { oz: 1, ml: 30, label: "fresh grapefruit juice" },
+    { oz: 0.5, ml: 15, label: "simple syrup (1:1)" },
+    { oz: 4, ml: 120, label: "Crémant Rosé (sparkling rosé)" },
+    { oz: null, ml: null, label: "Garnish: lemon wheel" }
+  ];
+
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatAmount(val) {
+    const num = val * scale;
+    if (unit === "ml") return `${Math.round(num * 2) / 2} ml`;
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return `${Math.round(num * 100) / 100} oz`;
+    if (whole === 0) return `${fracStr} oz`;
+    return fracStr ? `${whole} ${fracStr} oz` : `${whole} oz`;
+  }
+
+  function render() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        render();
+      };
+      const qtyHtml = item.oz !== null
+        ? `<span class="qty">${formatAmount(unit === "oz" ? item.oz : item.ml)}</span> `
+        : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    note.innerHTML = `<strong>Makes ${scale} ${scale === 1 ? "Drink" : "Drinks"}:</strong> Tap any ingredient to check it off as you measure.`;
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
+    render();
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>
