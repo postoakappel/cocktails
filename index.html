@@ -115,6 +115,7 @@
     (function() {
       const FAVORITES_API_URL = "https://script.google.com/macros/s/AKfycbwjFgpfNiN-R21mPAbP1QWOCgbgSuhkxBdk3A3xatQMCzZl7l-OnEKozyd97d6pNER7/exec";
       const STORAGE_KEY = "postoakappel_cocktails_favorites";
+      const PASSCODE_KEY = STORAGE_KEY + '_passcode';
       const searchEl = document.getElementById('search');
       const pills = Array.from(document.querySelectorAll('.pill'));
       const cards = Array.from(document.querySelectorAll('.card-wrap'));
@@ -185,8 +186,25 @@
           .catch(function() { /* Graceful fallback to local cache */ });
       }
 
+    function getPasscode() {
+        try {
+          let code = localStorage.getItem(PASSCODE_KEY) || '';
+          if (!code) {
+            code = (prompt('Enter passphrase to update favorites:') || '').trim();
+            if (code) localStorage.setItem(PASSCODE_KEY, code);
+          }
+          return code;
+        } catch (_) {
+          return (prompt('Enter passphrase to update favorites:') || '').trim();
+        }
+      }
+
       function toggleFavorite(slug) {
-        const willBeFav = !favorites.has(slug);
+        const passcode = FAVORITES_API_URL ? getPasscode() : '';
+        if (FAVORITES_API_URL && !passcode) return;
+
+        const wasFav = favorites.has(slug);
+        const willBeFav = !wasFav;
         if (willBeFav) {
           favorites.add(slug);
         } else {
@@ -199,10 +217,18 @@
         fetch(FAVORITES_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'set', slug: slug, favorite: willBeFav })
+          body: JSON.stringify({ action: 'set', slug: slug, favorite: willBeFav, passcode: passcode })
         })
           .then(function(res) { return res.json(); })
           .then(function(data) {
+            if (data && data.unauthorized) {
+              try { localStorage.removeItem(PASSCODE_KEY); } catch (_) {}
+              if (wasFav) { favorites.add(slug); } else { favorites.delete(slug); }
+              saveLocalFavorites();
+              renderFavoritesUI();
+              alert('Incorrect passphrase. Change was not saved.');
+              return;
+            }
             if (data && Array.isArray(data.favorites)) {
               favorites = new Set(data.favorites.map(function(s) { return String(s).toLowerCase(); }));
               saveLocalFavorites();
