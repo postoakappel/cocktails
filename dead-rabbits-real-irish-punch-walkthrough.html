@@ -4,22 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Dead Rabbit’s Real Irish Punch</title>
-<meta name="category" content="Batched, Punch">
-<meta name="tags" content="Irish Whiskey, Calvados, Stirred, Nutmeg">
+<meta name="category" content="Batched, Punch" />
+<meta name="tags" content="Irish Whiskey, Calvados, Stirred, Nutmeg" />
 <style>
   :root {
-    --bg: #17120e;
+    --bg: #181316;
     --card: #F1EFE8;
-    --card-warm: #f2e8da;
+    --surface: #e8e3d8;
     --ink: #241b16;
     --ink-muted: #665447;
-    --amber: #c46a22;
-    --amber-deep: #8f430f;
-    --amber-soft: rgba(196, 106, 34, 0.13);
-    --green: #3d6447;
-    --green-soft: rgba(61, 100, 71, 0.11);
-    --border: rgba(36, 27, 22, 0.11);
-    --shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+    --accent: #3a6b4c;
+    --accent-deep: #234731;
+    --accent-soft: rgba(58, 107, 76, 0.14);
+    --leaf: #9c6b3b;
+    --leaf-soft: rgba(156, 107, 59, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
     --radius: 22px;
   }
 
@@ -32,9 +32,9 @@
     margin: 0;
     padding: 0;
     background:
-      radial-gradient(circle at 16% 12%, rgba(196, 106, 34, 0.22), transparent 42%),
-      radial-gradient(circle at 84% 86%, rgba(61, 100, 71, 0.22), transparent 45%),
-      linear-gradient(155deg, #16110e 0%, #241b16 52%, #13100d 100%);
+      radial-gradient(circle at 15% 14%, rgba(58, 107, 76, 0.25), transparent 44%),
+      radial-gradient(circle at 86% 82%, rgba(156, 107, 59, 0.2), transparent 44%),
+      linear-gradient(155deg, #16110e 0%, #241c17 52%, #11100e 100%);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
@@ -42,23 +42,91 @@
   }
 
   .page {
-    max-width: 760px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 20px 16px 52px;
+    padding: 18px 16px 40px;
   }
 
-  .hero {
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: rgba(241, 239, 232, 0.88);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(241, 239, 232, 0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 239, 232, 0.28);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .close-btn:hover {
+    background: rgba(241, 239, 232, 0.22);
+  }
+
+  .slide {
+    display: none;
     background: var(--card);
     border-radius: var(--radius);
     padding: 26px 24px 22px;
     box-shadow: var(--shadow);
-    border: 1px solid rgba(196, 106, 34, 0.35);
+    border: 1px solid var(--accent-soft);
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
     display: grid;
     grid-template-columns: 1fr 220px;
     gap: 20px;
     align-items: center;
-    position: relative;
-    overflow: hidden;
   }
 
   .eyebrow {
@@ -69,7 +137,7 @@
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--amber-deep);
+    color: var(--accent-deep);
     margin-bottom: 8px;
   }
 
@@ -77,7 +145,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--amber);
+    background: var(--accent);
   }
 
   h1 {
@@ -87,6 +155,20 @@
     margin: 0 0 8px;
     color: #1c1511;
     letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    margin: 14px 0 6px;
+    color: #1c1511;
   }
 
   .attribution {
@@ -118,57 +200,54 @@
   }
 
   .pill.accent {
-    background: var(--green-soft);
-    border-color: rgba(61, 100, 71, 0.25);
-    color: #294630;
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent-deep);
   }
 
   .glassware-banner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     padding: 10px 13px;
     border-radius: 13px;
-    background: var(--amber-soft);
-    border: 1px solid rgba(196, 106, 34, 0.34);
+    background: var(--leaf-soft);
+    border: 1px solid var(--leaf-soft);
     font-size: 13px;
-    color: #3b2414;
+    color: #24211a;
   }
 
   .glassware-banner .g-label {
     font-weight: 800;
-    color: var(--amber-deep);
+    color: var(--leaf);
     text-transform: uppercase;
     font-size: 10.5px;
     letter-spacing: 0.08em;
     display: block;
     line-height: 1.15;
+    margin-bottom: 2px;
   }
 
   .editorial-img {
     background: transparent;
-    border-radius: 10px;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto;
     border: none;
     mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
   }
 
   .hero-art {
     width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(196, 106, 34, 0.22);
-    margin-top: 18px;
+  .hero-art .editorial-img {
+    max-width: 220px;
   }
 
   .card-header {
@@ -176,15 +255,15 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 14px;
   }
 
-  h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    margin: 0;
-    color: #1c1511;
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
   .toggle-group {
@@ -199,18 +278,17 @@
     border: none;
     background: transparent;
     color: var(--ink-muted);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 6px 13px;
+    padding: 5px 11px;
     border-radius: 999px;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
 
   .toggle-btn.active {
-    background: var(--amber);
+    background: var(--accent);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(196, 106, 34, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
 
   .yield-note {
@@ -218,9 +296,9 @@
     color: var(--ink-muted);
     margin: 0 0 12px;
     padding: 8px 12px;
-    background: var(--card-warm);
+    background: var(--surface);
     border-radius: 10px;
-    border-left: 3px solid var(--amber);
+    border-left: 3px solid var(--accent);
   }
 
   .checklist {
@@ -233,10 +311,9 @@
     display: flex;
     align-items: flex-start;
     gap: 11px;
-    padding: 10px 6px;
+    padding: 9px 6px;
     border-bottom: 1px dashed var(--border);
     cursor: pointer;
-    transition: background 0.15s ease;
     border-radius: 8px;
   }
 
@@ -244,13 +321,9 @@
     border-bottom: none;
   }
 
-  .checklist li:hover {
-    background: rgba(196, 106, 34, 0.05);
-  }
-
   .checklist li.checked .ing-text {
     text-decoration: line-through;
-    color: #9b8c81;
+    color: #8f8278;
   }
 
   .check-box {
@@ -258,23 +331,24 @@
     width: 20px;
     height: 20px;
     border-radius: 6px;
-    border: 2px solid var(--amber);
+    border: 2px solid var(--accent);
     margin-top: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: #fff;
-    transition: all 0.15s ease;
+    font-size: 12px;
+    font-weight: 800;
   }
 
   .checklist li.checked .check-box {
-    background: var(--amber);
+    background: var(--accent);
     color: #fff;
   }
 
   .qty {
     font-weight: 800;
-    color: var(--amber-deep);
+    color: var(--accent-deep);
   }
 
   .ing-text {
@@ -282,351 +356,423 @@
     color: var(--ink);
   }
 
-  .step-card {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .step-card:last-child {
-    border-bottom: none;
-    padding-bottom: 4px;
-  }
-
-  .step-num {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--card);
-    font-weight: 800;
-    font-size: 14px;
-    display: flex;
+  .step-badge {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    margin-top: 2px;
-  }
-
-  .step-title {
+    gap: 6px;
+    font-size: 11px;
     font-weight: 800;
-    font-size: 15.5px;
-    margin: 0 0 4px;
-    color: #1c1511;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
   }
 
   .step-body {
-    margin: 0 0 12px;
-    font-size: 14.5px;
+    margin: 8px 0 12px;
+    font-size: 15.5px;
     color: var(--ink-muted);
+  }
+
+  .step-tip {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+    border-left: 3px solid var(--leaf);
   }
 
   .step-media {
     max-width: 440px;
     width: 100%;
-    margin: 10px auto 0;
+    margin: 10px auto 4px;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
   }
 
-  .tools-note {
-    margin-top: 12px;
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    background: rgba(36, 27, 22, 0.045);
-    padding: 9px 12px;
-    border-radius: 10px;
-  }
-
-  details.subrecipe {
-    background: var(--card-warm);
-    border: 1px solid rgba(196, 106, 34, 0.28);
+  .sub-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
     border-radius: 14px;
-    margin-top: 12px;
-    overflow: hidden;
+    border: 1px solid var(--border);
   }
 
-  details.subrecipe summary {
-    padding: 13px 16px;
-    font-weight: 800;
+  .sub-box ul {
+    margin: 6px 0 8px;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .sub-box p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .done-body {
+    text-align: center;
+  }
+
+  .done-body .editorial-img {
+    max-width: 280px;
+    margin: 0 auto 14px;
+  }
+
+  .done-body p {
+    margin: 8px auto 0;
+    max-width: 500px;
+    color: var(--ink-muted);
     font-size: 15px;
-    color: #2b1d14;
-    cursor: pointer;
-    list-style: none;
+  }
+
+  .nav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
   }
 
-  details.subrecipe summary::-webkit-details-marker {
-    display: none;
-  }
-
-  details.subrecipe summary .badge {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: var(--green-soft);
-    color: #294630;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-
-  details.subrecipe .sub-body {
-    padding: 0 16px 15px;
+  .nav-btn {
+    border: 1px solid rgba(241, 239, 232, 0.24);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
     font-size: 14px;
-    color: var(--ink);
-  }
-
-  details.subrecipe ul {
-    margin: 0 0 10px;
-    padding-left: 18px;
-  }
-
-  details.subrecipe p {
-    margin: 0;
-    color: var(--ink-muted);
-  }
-
-  .subrecipe-media {
-    max-width: 440px;
-    width: 100%;
-    margin: 4px auto 14px;
-    display: flex;
-    justify-content: center;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
     align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .swipe-hint {
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.62);
     text-align: center;
   }
 
   .footer-note {
     text-align: center;
     font-size: 12px;
-    color: rgba(252, 247, 239, 0.58);
-    margin-top: 22px;
+    color: rgba(241, 239, 232, 0.55);
+    margin-top: 18px;
   }
 
   @media (max-width: 600px) {
-    .hero {
+    .hero-grid {
       grid-template-columns: 1fr;
-      text-align: left;
     }
     .hero-art {
       order: -1;
-      max-width: 300px;
+      max-width: 280px;
       margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
     }
   }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" id="deck">
 
-  <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Batched &middot; Punch</div>
-      <h1>Dead Rabbit’s Real Irish Punch</h1>
-      <p class="attribution">By <strong>Jillian Vose / The Dead Rabbit</strong></p>
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
 
-      <div class="meta-pills">
-        <span class="pill">Irish Whiskey &amp; Calvados</span>
-        <span class="pill accent">10 Servings (~33 oz)</span>
-        <span class="pill">Stirred in Bowl</span>
-      </div>
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Batched &middot; Punch</div>
+        <h1>Dead Rabbit’s Real Irish Punch</h1>
+        <p class="attribution">By <strong>Jillian Vose</strong> / <strong>The Dead Rabbit</strong></p>
 
-      <div class="glassware-banner">
-        <div>
+        <div class="meta-pills">
+          <span class="pill">Irish Whiskey &amp; Calvados</span>
+          <span class="pill accent">10 Servings (~33 oz)</span>
+          <span class="pill">Stirred in Bowl</span>
+        </div>
+
+        <div class="glassware-banner">
           <span class="g-label">Glassware &amp; Garnish</span>
           Punch bowl over a large block of ice &bull; Ladle into rocks, mug, or punch glass &bull; Freshly grated nutmeg
         </div>
       </div>
-    </div>
 
-    <div class="hero-art">
-      <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Dead Rabbit’s Real Irish Punch in a cut-glass punch bowl with a large ice block, ladle, and freshly grated nutmeg" />
+      <div class="hero-art">
+        <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Dead Rabbit’s Real Irish Punch served with freshly grated nutmeg" />
+      </div>
     </div>
   </section>
 
-  <section class="card">
+  <!-- Slide 1: Ingredients -->
+  <section class="slide" data-label="Ingredients">
     <div class="card-header">
       <h2>Ingredients</h2>
-      <div class="toggle-group" role="group" aria-label="Serving scale">
-        <button class="toggle-btn active" id="btn-batch" onclick="setScale('batch')">Batch (10)</button>
-        <button class="toggle-btn" id="btn-single" onclick="setScale('single')">Single (1)</button>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" type="button" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" type="button" data-scale="4" onclick="setScale(4)">4&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" type="button" data-unit="ml" onclick="setUnit('ml')">ml</button>
+        </div>
       </div>
     </div>
 
-    <p class="yield-note" id="yield-note">
-      <strong>Full Punch Bowl Batch (10 servings):</strong> ~33 oz total liquid before dilution over a large block of ice. Tap ingredients to check them off as you pour.
-    </p>
+    <p class="yield-note" id="yield-note"></p>
 
     <ul class="checklist" id="ingredient-list"></ul>
+    <div class="sub-box"><h3>House Syrup Sub-Recipes</h3><ul><li><strong>Cinnamon Syrup (Makes 1 Liter &middot; 12 hr steep):</strong> 1 oz. crushed cassia cinnamon bark, 3 cups water, 3 cups fine sugar. Boil stirring frequently, remove from heat, steep 12 hours at room temp, fine-strain, bottle, and chill.</li><li><strong>Genmaicha Tea Syrup (Makes 1 Liter &middot; 30 min steep):</strong> 1 oz. Genmaicha tea, 3 cups water, 3 cups fine sugar. Boil stirring frequently, remove from heat, steep 30 mins at room temp, fine-strain, bottle, and chill.</li></ul><p><em>Note on Tools:</em> The original recipe card lists “Shaker, Strainer,” while the method specifies building and stirring in a large punch bowl over a block of ice. For a single-serve version, divide quantities by 10.</p></div>
   </section>
 
-  <section class="card">
-    <div class="card-header">
-      <h2>Step-by-Step Walkthrough</h2>
-    </div>
-
-    <div class="step-card">
-      <div class="step-num">1</div>
-      <div>
-        <p class="step-title">Prep the House Syrups</p>
-        <p class="step-body">Make the Cinnamon Syrup (12-hour room-temp steep) and Genmaicha Tea Syrup (30-minute steep) ahead of time, strain through a fine mesh strainer, and chill before building the punch.</p>
-        <div class="step-media">
-          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-1.jpg" alt="Preparing Cinnamon and Genmaicha tea syrups with a saucepan, fine mesh strainer, tea leaves, and cinnamon bark" />
-        </div>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-num">2</div>
-      <div>
-        <p class="step-title">Build &amp; Stir Over the Ice Block</p>
-        <p class="step-body" id="step-2-body">Fill a large punch bowl with a solid block of ice. Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—and stir gently until chilled and well combined.</p>
-        <div class="step-media">
-          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-2.jpg" alt="Pouring punch ingredients over a large block of ice in a cut-glass punch bowl" />
-        </div>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-num">3</div>
-      <div>
-        <p class="step-title">Ladle &amp; Serve</p>
-        <p class="step-body">Use a ladle to pour single servings into individual glasses (rocks glass, mug, or punch cup), ready for freshly grated nutmeg.</p>
-        <div class="step-media">
-          <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-3.jpg" alt="Ladling punch from the bowl into a punch cup beside whole nutmeg and a microplane grater" />
-        </div>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-num">4</div>
-      <div>
-        <p class="step-title">Final Garnish</p>
-        <p class="step-body">Finish each glass with a dusting of freshly grated nutmeg right before serving.</p>
-        <div class="step-media">
-          <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Finished Dead Rabbit’s Real Irish Punch garnished with freshly grated nutmeg" />
-        </div>
-      </div>
-    </div>
-
-    <div class="tools-note">
-      <strong>Note on Tools:</strong> The original Dead Rabbit recipe card lists <em>&ldquo;Shaker, Strainer&rdquo;</em> under Tools, while the preparation instructions specify building and stirring in a large punch bowl over a block of ice. For a single-serve version, shaking with ice and straining also works well.
+    <section class="slide" data-label="Step 1 of 4">
+    <span class="step-badge">Step 1 of 4</span>
+    <h2>Prep the House Syrups</h2>
+    <p class="step-body">Make the Cinnamon Syrup (12-hour room-temp steep) and Genmaicha Tea Syrup (30-minute steep) ahead of time, strain through a fine mesh strainer, and chill before building the punch.</p>
+    <p class="step-tip">Both syrups keep refrigerated in sealed, labeled bottles.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-1.jpg" alt="Preparing house cinnamon syrup and Genmaicha green tea syrup" />
     </div>
   </section>
 
-  <section class="card">
-    <div class="card-header">
-      <h2>House Syrup Sub-Recipes</h2>
+  <section class="slide" data-label="Step 2 of 4">
+    <span class="step-badge">Step 2 of 4</span>
+    <h2>Build & Stir Over the Ice Block</h2>
+    <p class="step-body">Fill a large punch bowl with a solid block of ice. Add all 7 batch ingredients — Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters — and stir gently until chilled and well combined.</p>
+    <p class="step-tip">A large block of ice chills steadily with slow dilution.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-2.jpg" alt="Building and stirring Irish Punch in a punch bowl over a large block of ice" />
     </div>
-
-    <div class="subrecipe-media">
-      <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-1.jpg" alt="Bottled Cinnamon and Genmaicha tea syrups with saucepan and strainer" />
-    </div>
-
-    <details class="subrecipe" open>
-      <summary>
-        <span>1. Cinnamon Syrup</span>
-        <span class="badge">Makes 1 Liter &middot; 12 hr steep</span>
-      </summary>
-      <div class="sub-body">
-        <ul>
-          <li><strong>1 oz.</strong> crushed cassia cinnamon bark</li>
-          <li><strong>3 cups</strong> water</li>
-          <li><strong>3 cups</strong> fine sugar</li>
-        </ul>
-        <p>Combine all ingredients in a pot. Bring to a boil, stirring frequently. Remove from heat and store in a clean container at room temperature for 12 hours. Strain through a fine mesh strainer, bottle, label, and store in refrigerator.</p>
-      </div>
-    </details>
-
-    <details class="subrecipe" open>
-      <summary>
-        <span>2. Genmaicha Tea Syrup</span>
-        <span class="badge">Makes 1 Liter &middot; 30 min steep</span>
-      </summary>
-      <div class="sub-body">
-        <ul>
-          <li><strong>1 oz.</strong> Genmaicha tea</li>
-          <li><strong>3 cups</strong> water</li>
-          <li><strong>3 cups</strong> fine sugar</li>
-        </ul>
-        <p>Combine all ingredients in a pot. Bring to a boil, stirring frequently. Remove from heat and store in a clean container at room temperature for 30 mins. Strain through a fine mesh strainer, bottle, label, and store in refrigerator.</p>
-      </div>
-    </details>
   </section>
+
+  <section class="slide" data-label="Step 3 of 4">
+    <span class="step-badge">Step 3 of 4</span>
+    <h2>Ladle & Serve</h2>
+    <p class="step-body">Use a ladle to pour single servings into individual glasses (rocks glass, mug, or punch cup), ready for freshly grated nutmeg.</p>
+    <p class="step-tip">Serve over fresh ice or straight from the chilled punch bowl.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-step-3.jpg" alt="Ladling Real Irish Punch into individual serving glasses" />
+    </div>
+  </section>
+
+  <section class="slide" data-label="Step 4 of 4">
+    <span class="step-badge">Step 4 of 4</span>
+    <h2>Final Garnish</h2>
+    <p class="step-body">Finish each glass with a dusting of freshly grated nutmeg right before serving.</p>
+    <p class="step-tip">Grate nutmeg directly over each pour for peak aroma.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Finished Dead Rabbit’s Real Irish Punch with freshly grated nutmeg" />
+    </div>
+  </section>
+
+  <!-- Final Slide: Done -->
+  <section class="slide" data-label="Done">
+    <div class="done-body">
+      <img class="editorial-img" src="dead-rabbits-real-irish-punch-walkthrough.jpg" alt="Finished Dead Rabbit’s Real Irish Punch" />
+      <h2>Ready to Serve</h2>
+      <p>Your Dead Rabbit’s Real Irish Punch bowl is chilled over a block of ice and ready to ladle and finish with freshly grated nutmeg.</p>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
+  </div>
 
   <p class="footer-note">Cocktail Recipe Box &bull; Dead Rabbit’s Real Irish Punch</p>
 </div>
 
 <script>
-  const INGREDIENTS = {
-    batch: [
-      { qty: "10½ oz.", text: "Irish whiskey (Vose uses Bushmills Red Bush)" },
-      { qty: "5 oz.", text: "Calvados" },
-      { qty: "2½ oz.", text: "fresh pineapple juice" },
-      { qty: "7½ oz.", text: "fresh lemon juice" },
-      { qty: "2½ oz.", text: "cinnamon syrup (see sub-recipe below)" },
-      { qty: "5 oz.", text: "Genmaicha green tea syrup (see sub-recipe below)" },
-      { qty: "20 dashes", text: "peach bitters (Vose uses Bittered Sling)" }
-    ],
-    single: [
-      { qty: "1.05 oz.", text: "Irish whiskey (about 1 oz.; Vose uses Bushmills Red Bush)" },
-      { qty: "½ oz.", text: "Calvados" },
-      { qty: "¼ oz.", text: "fresh pineapple juice" },
-      { qty: "¾ oz.", text: "fresh lemon juice" },
-      { qty: "¼ oz.", text: "cinnamon syrup (see sub-recipe below)" },
-      { qty: "½ oz.", text: "Genmaicha green tea syrup (see sub-recipe below)" },
-      { qty: "2 dashes", text: "peach bitters (Vose uses Bittered Sling)" }
-    ]
-  };
+  const ITEMS = [{"oz": 10.5, "ml": 310, "label": "Irish whiskey (Vose uses Bushmills Red Bush)"}, {"oz": 5, "ml": 148, "label": "Calvados"}, {"oz": 2.5, "ml": 74, "label": "fresh pineapple juice"}, {"oz": 7.5, "ml": 222, "label": "fresh lemon juice"}, {"oz": 2.5, "ml": 74, "label": "cinnamon syrup (sub-recipe below)"}, {"oz": 5, "ml": 148, "label": "Genmaicha green tea syrup (sub-recipe below)"}, {"dash": 20, "label": "peach bitters (Vose uses Bittered Sling)"}, {"fixed": "", "label": "Freshly grated nutmeg (to finish each glass)"}];
+  const BASE_YIELD = {"one": "Full Punch Bowl Batch (10 servings, ~33 oz before dilution)", "multi": "{n} Full Batches"};
 
-  let currentScale = "batch";
-  const checkedIndices = new Set();
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
 
-  function renderIngredients() {
-    const list = document.getElementById("ingredient-list");
-    list.innerHTML = "";
-    INGREDIENTS[currentScale].forEach((item, idx) => {
-      const li = document.createElement("li");
-      if (checkedIndices.has(idx)) li.classList.add("checked");
-      li.onclick = () => {
-        if (checkedIndices.has(idx)) checkedIndices.delete(idx);
-        else checkedIndices.add(idx);
-        renderIngredients();
-      };
-      li.innerHTML = `
-        <span class="check-box">${checkedIndices.has(idx) ? "✓" : ""}</span>
-        <span class="ing-text"><span class="qty">${item.qty}</span> ${item.text}</span>
-      `;
-      list.appendChild(li);
-    });
+  function formatNum(num) {
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.125) < 0.01) fracStr = "⅛";
+    else if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return String(Math.round(num * 100) / 100);
+    if (whole === 0 && fracStr) return fracStr;
+    return fracStr ? `${whole} ${fracStr}` : `${whole}`;
   }
 
-  function setScale(mode) {
-    currentScale = mode;
-    document.getElementById("btn-batch").classList.toggle("active", mode === "batch");
-    document.getElementById("btn-single").classList.toggle("active", mode === "single");
-
-    const note = document.getElementById("yield-note");
-    const step2 = document.getElementById("step-2-body");
-
-    if (mode === "batch") {
-      note.innerHTML = "<strong>Full Punch Bowl Batch (10 servings):</strong> ~33 oz total liquid before dilution over a large block of ice. Tap ingredients to check them off as you pour.";
-      step2.textContent = "Fill a large punch bowl with a solid block of ice. Add all 7 batch ingredients—Irish whiskey, Calvados, fresh pineapple juice, fresh lemon juice, cinnamon syrup, Genmaicha green tea syrup, and peach bitters—and stir gently until chilled and well combined.";
-    } else {
-      note.innerHTML = "<strong>Single-Serve Scaling (1 serving):</strong> ~3.3 oz total liquid before dilution (1/10 of the full batch). Tap ingredients to check them off as you build.";
-      step2.textContent = "Combine all 7 single-serve ingredients in a shaker with ice and shake briefly to chill (or stir in a mixing glass with ice), then strain into a rocks glass, mug, or punch cup.";
+  function formatAmount(item) {
+    if (item.fixed) return item.fixed;
+    if (item.dash !== undefined) {
+      const n = item.dash * scale;
+      return `${n} ${n === 1 ? "dash" : "dashes"}`;
     }
+    if (item.tsp !== undefined) {
+      return `${formatNum(item.tsp * scale)} tsp`;
+    }
+    if (item.count !== undefined) {
+      const n = item.count * scale;
+      return `${n} ${item.countUnit || ""}`.trim();
+    }
+    if (item.cup !== undefined) {
+      const n = item.cup * scale;
+      return `${formatNum(n)} ${n === 1 ? "cup" : "cups"}`;
+    }
+    if (item.oz !== undefined && item.ml !== undefined) {
+      if (unit === "ml") return `${Math.round(item.ml * scale * 2) / 2} ml`;
+      return `${formatNum(item.oz * scale)} oz`;
+    }
+    return "";
+  }
 
+  function renderIngredients() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        renderIngredients();
+      };
+      const amt = formatAmount(item);
+      const qtyHtml = amt ? `<span class="qty">${amt}</span> ` : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    const scaledLabel = scale === 1 ? BASE_YIELD.one : `${scale}× (${BASE_YIELD.multi.replace("{n}", String(scale))})`;
+    note.innerHTML = `<strong>${scaledLabel}:</strong> Tap any ingredient to check it off as you measure.`;
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
     renderIngredients();
   }
 
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
+    });
+  }
+
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
+    } else {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+    }
+    renderSlides();
+  }
+
+  function closeWalkthrough() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
+    }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
+  });
+
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
+  }, { passive: true });
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
+    }
+  }, { passive: true });
+
   renderIngredients();
+  renderSlides();
 </script>
 </body>
 </html>
