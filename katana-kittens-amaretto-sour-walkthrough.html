@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Katana Kitten’s Amaretto Sour</title>
+<meta name="category" content="Shaken, Sour">
+<meta name="tags" content="Rye Whiskey, Amaretto, Salted Plum Shrub, Egg White, Lemon, Yukari">
+<style>
+  :root {
+    --bg: #181316;
+    --card: #F1EFE8;
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --plum: #6d2642;
+    --plum-deep: #4e172e;
+    --plum-soft: rgba(109, 38, 66, 0.11);
+    --amber: #b36b24;
+    --amber-soft: rgba(179, 107, 36, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 16% 12%, rgba(109, 38, 66, 0.28), transparent 44%),
+      radial-gradient(circle at 86% 84%, rgba(179, 107, 36, 0.2), transparent 44%),
+      linear-gradient(155deg, #151013 0%, #241a1d 52%, #120f10 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 52px;
+  }
+
+  .hero {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(109, 38, 66, 0.28);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--plum-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--plum);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--plum-soft);
+    border-color: rgba(109, 38, 66, 0.25);
+    color: var(--plum-deep);
+  }
+
+  .glassware-banner {
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(179, 107, 36, 0.32);
+    font-size: 13px;
+    color: #3b2414;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: #8c4f13;
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(109, 38, 66, 0.2);
+    margin-top: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--plum);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(109, 38, 66, 0.3);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--plum);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--plum);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--plum);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--plum-deep);
+  }
+
+  .ing-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .step-card {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step-card:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--plum-deep);
+    color: var(--card);
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-title {
+    font-weight: 800;
+    font-size: 15.5px;
+    margin: 0 0 4px;
+    color: #1c1511;
+  }
+
+  .step-body {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 8px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .done-card {
+    text-align: center;
+  }
+
+  .done-card .editorial-img {
+    max-width: 260px;
+    margin: 0 auto 12px;
+  }
+
+  .done-card p {
+    margin: 6px auto 0;
+    max-width: 520px;
+    color: var(--ink-muted);
+    font-size: 14.5px;
+  }
+
+  .sub-list {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    font-size: 14.5px;
+  }
+
+  .sub-list li {
+    margin-bottom: 4px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.6);
+    margin-top: 22px;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+    .step-card {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .step-num {
+      margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Shaken &middot; Sour</div>
+      <h1>Katana Kitten’s Amaretto Sour</h1>
+      <p class="attribution">From <strong><em>The Japanese Art of the Cocktail</em></strong> by Masahiro Urushido and Michael Anstendig (Photo: Noah Fecks)</p>
+
+      <div class="meta-pills">
+        <span class="pill">Rye Whiskey</span>
+        <span class="pill accent">Makes 1 Drink</span>
+        <span class="pill">Dry Shake &amp; Wet Shake</span>
+      </div>
+
+      <div class="glassware-banner">
+        <span class="g-label">Glassware &amp; Garnish</span>
+        Double Old-Fashioned glass over a large ice cube &bull; Express lemon twist and discard &bull; Yukari sprinkle (salted and dried red shiso)
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <img class="editorial-img" src="katana-kittens-amaretto-sour-walkthrough.jpg" alt="Katana Kitten’s Amaretto Sour in a cut double Old-Fashioned glass topped with silky egg white foam and yukari sprinkle" />
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" data-scale="4" onclick="setScale(4)">4&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" data-unit="ml" onclick="setUnit('ml')">ml</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="yield-note" id="yield-note"><strong>Makes 1 Drink:</strong> Tap any ingredient to check it off as you measure.</p>
+
+    <ul class="checklist" id="ingredient-list"></ul>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Step-by-Step Walkthrough</h2>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <p class="step-title">Combine Ingredients &amp; Dry Shake</p>
+        <p class="step-body">Combine rye, amaretto, Salted Plum Shrub, lemon juice, and egg white in a cocktail shaker and dry shake without ice to emulsify the egg white.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-step-1.jpg" alt="Combining rye whiskey, amaretto, Salted Plum Shrub, lemon juice, and egg white in a cocktail shaker" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <p class="step-title">Add Ice &amp; Shake Until Chilled</p>
+        <p class="step-body">Add ice to the shaker tin, seal tightly, and shake vigorously until well chilled and frosted.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-step-2.jpg" alt="Chilled frosted cocktail shaker surrounded by ice cubes" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <p class="step-title">Strain Over a Large Ice Cube</p>
+        <p class="step-body">Strain into a double Old-Fashioned glass over a large clear ice cube, preserving the dense foam cap.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-step-3.jpg" alt="Straining Amaretto Sour through a Hawthorne strainer into a double Old-Fashioned glass over a large ice cube" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div>
+        <p class="step-title">Lemon Twist &amp; Yukari Sprinkle</p>
+        <p class="step-body">Express a lemon twist over the drink and discard, then garnish with a sprinkle of yukari (salted and dried red shiso).</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-step-4.jpg" alt="Expressing lemon peel over the foam and garnishing with a sprinkle of yukari red shiso" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card done-card">
+    <img class="editorial-img" src="katana-kittens-amaretto-sour-walkthrough.jpg" alt="Finished Katana Kitten’s Amaretto Sour" />
+    <h2>Ready to Serve</h2>
+    <p>Silky egg white foam over bold Wild Turkey 101 Rye, nutty Lazzaroni Amaretto, tart-savory Salted Plum Shrub, and aromatic red shiso yukari.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Sub-Recipe: Salted Plum Shrub</h2>
+    </div>
+
+    <p class="yield-note"><strong>Makes ~1 Pint:</strong> Stores sealed in the refrigerator for up to 1 month.</p>
+
+    <ul class="sub-list">
+      <li><strong>5 pieces</strong> soft umeboshi (pickled Japanese plum)</li>
+      <li><strong>1&frac14; cups</strong> water</li>
+      <li><strong>1 cup</strong> sugar</li>
+      <li><strong>&frac12; cup</strong> clover honey</li>
+      <li><strong>&frac14; cup</strong> Champagne vinegar</li>
+    </ul>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <p class="step-title">Simmer &amp; Whisk Umeboshi</p>
+        <p class="step-body">In a small saucepan, combine the umeboshi and water and heat gently to a simmer, stirring occasionally with a whisk to break down the umeboshi. Turn off the heat, then add the sugar, honey, and vinegar, and stir to dissolve the sugar. Cover and let cool.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-shrub-1.jpg" alt="Simmering and whisking umeboshi plums in a small saucepan with honey, sugar, and vinegar" />
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <p class="step-title">Strain Through Cheesecloth Into 1-Pint Jar</p>
+        <p class="step-body">Strain through cheesecloth into an airtight 1-pint glass container, twisting the cheesecloth to extract all the liquid. Seal the container and store in the refrigerator for up to 1 month.</p>
+        <div class="step-media">
+          <img class="editorial-img" src="katana-kittens-amaretto-sour-shrub-2.jpg" alt="Straining Salted Plum Shrub through cheesecloth into an airtight 1-pint glass jar" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-note">Cocktail Recipe Box &bull; Katana Kitten’s Amaretto Sour</p>
+</div>
+
+<script>
+  const ITEMS = [
+    { oz: 1.5, ml: 45, label: "Wild Turkey 101 Rye" },
+    { oz: 0.75, ml: 22.5, label: "Lazzaroni Amaretto" },
+    { oz: 0.75, ml: 22.5, label: "Salted Plum Shrub (sub-recipe below)" },
+    { oz: 0.75, ml: 22.5, label: "lemon juice" },
+    { oz: 0.75, ml: 22.5, label: "egg white" },
+    { oz: null, ml: null, label: "Garnish: lemon twist (expressed and discarded), yukari sprinkle (salted and dried red shiso)" }
+  ];
+
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatAmount(val) {
+    const num = val * scale;
+    if (unit === "ml") return `${Math.round(num * 2) / 2} ml`;
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return `${Math.round(num * 100) / 100} oz`;
+    if (whole === 0) return `${fracStr} oz`;
+    return fracStr ? `${whole} ${fracStr} oz` : `${whole} oz`;
+  }
+
+  function render() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        render();
+      };
+      const qtyHtml = item.oz !== null
+        ? `<span class="qty">${formatAmount(unit === "oz" ? item.oz : item.ml)}</span> `
+        : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    note.innerHTML = `<strong>Makes ${scale} ${scale === 1 ? "Drink" : "Drinks"}:</strong> Tap any ingredient to check it off as you measure.`;
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
+    render();
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>
