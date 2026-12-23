@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plantation Pineapple Daiquiri</title>
+<meta name="category" content="Shaken, Sour" />
+<meta name="tags" content="Rum, Pineapple Rum, Lime, Turbinado Syrup, Daiquiri" />
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #F1EFE8;
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --accent: #b86e18;
+    --accent-deep: #854b0c;
+    --accent-soft: rgba(184, 110, 24, 0.12);
+    --leaf: #2e6b4f;
+    --leaf-soft: rgba(46, 107, 79, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 12px 32px rgba(36, 27, 22, 0.10);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(36, 27, 22, 0.20);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: #e59b3c;
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn:hover {
+    background: rgba(36, 27, 22, 0.12);
+  }
+
+  .slide {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(184, 110, 24, 0.25);
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: rgba(184, 110, 24, 0.28);
+    color: var(--accent-deep);
+  }
+
+  .glassware-banner {
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: var(--leaf-soft);
+    border: 1px solid rgba(46, 107, 79, 0.28);
+    font-size: 13px;
+    color: #193b2b;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: var(--leaf);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(184, 110, 24, 0.3);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--accent-deep);
+  }
+
+  .ing-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .spec-note {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .spec-note strong {
+    color: var(--ink);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    margin: 8px 0 14px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 10px auto 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .done-body {
+    text-align: center;
+  }
+
+  .done-body .editorial-img {
+    max-width: 280px;
+    margin: 0 auto 14px;
+  }
+
+  .done-body p {
+    margin: 8px auto 0;
+    max-width: 500px;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .nav-btn {
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .swipe-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="deck">
+
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
+
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Shaken &middot; Sour</div>
+        <h1>Plantation Pineapple Daiquiri</h1>
+
+        <div class="meta-pills">
+          <span class="pill">Pineapple Rum</span>
+          <span class="pill accent">Makes 1 Drink</span>
+          <span class="pill">Served Up</span>
+        </div>
+
+        <div class="glassware-banner">
+          <span class="g-label">Barware &amp; Ice</span>
+          Chilled coupe glass (or cocktail glass) &bull; Serving ice: none (served up)
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="editorial-img" src="plantation-pineapple-daiquiri-walkthrough.jpg" alt="Plantation Pineapple Daiquiri served up in a chilled coupe glass with golden-amber hue and no ice" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 1: Ingredients -->
+  <section class="slide" data-label="Ingredients">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" type="button" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" type="button" data-scale="4" onclick="setScale(4)">4&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" type="button" data-unit="ml" onclick="setUnit('ml')">ml</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="yield-note" id="yield-note"><strong>Makes 1 Drink:</strong> Tap any ingredient to check it off as you measure.</p>
+
+    <ul class="checklist" id="ingredient-list"></ul>
+
+    <div class="spec-note">
+      <strong>Sub-Recipe &mdash; Rich Turbinado Syrup (2:1):</strong> Combine 2 parts turbinado sugar to 1 part water in a saucepan over medium heat, stirring until dissolved. Cool and store refrigerated.
+    </div>
+  </section>
+
+  <!-- Slide 2: Step 1 -->
+  <section class="slide" data-label="Step 1 of 3">
+    <span class="step-badge">Step 1 of 3</span>
+    <h2>Squeeze &amp; Strain Lime Juice</h2>
+    <p class="step-body">Fresh-squeeze and strain the lime juice to remove any pulp.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="plantation-pineapple-daiquiri-walkthrough-step-1.jpg" alt="Freshly squeezing lime halves and straining the lime juice through a fine mesh strainer to remove pulp" />
+    </div>
+  </section>
+
+  <!-- Slide 3: Step 2 -->
+  <section class="slide" data-label="Step 2 of 3">
+    <span class="step-badge">Step 2 of 3</span>
+    <h2>Combine, Add Ice &amp; Shake</h2>
+    <p class="step-body">Combine the rum, strained lime juice, and rich turbinado syrup in a cocktail shaker. Add ice and shake vigorously until cold.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="plantation-pineapple-daiquiri-walkthrough-step-2.jpg" alt="Combining pineapple rum, strained lime juice, and rich turbinado syrup in a cocktail shaker with ice and shaking vigorously until cold" />
+    </div>
+  </section>
+
+  <!-- Slide 4: Step 3 -->
+  <section class="slide" data-label="Step 3 of 3">
+    <span class="step-badge">Step 3 of 3</span>
+    <h2>Strain Into Chilled Glass</h2>
+    <p class="step-body">Pour into a chilled glass in a way that removes the ice (using a strainer or a slotted spoon).</p>
+    <div class="step-media">
+      <img class="editorial-img" src="plantation-pineapple-daiquiri-walkthrough-step-3.jpg" alt="Straining the chilled Plantation Pineapple Daiquiri into a coupe glass to remove all ice" />
+    </div>
+  </section>
+
+  <!-- Slide 5: Done -->
+  <section class="slide" data-label="Done">
+    <div class="done-body">
+      <img class="editorial-img" src="plantation-pineapple-daiquiri-walkthrough.jpg" alt="Finished Plantation Pineapple Daiquiri" />
+      <h2>Ready to Serve</h2>
+      <p>Bright, crisp, silky lime balanced with pineapple rum and rich 2:1 turbinado sweetness&mdash;served ice-cold and up.</p>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
+  </div>
+
+  <p class="footer-note">Cocktail Recipe Box &bull; Plantation Pineapple Daiquiri</p>
+</div>
+
+<script>
+  const ITEMS = [
+    { oz: 2, ml: 60, label: "Plantation Pineapple rum" },
+    { oz: 1, ml: 30, label: "fresh squeezed and strained lime juice (no pulp)" },
+    { oz: 0.75, ml: 22, label: "rich turbinado syrup (2 parts sugar : 1 part water)" },
+    { oz: null, ml: null, label: "Ice (for shaking)" }
+  ];
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatAmount(item) {
+    if (item.count !== undefined) return `${item.count * scale}`;
+    if (unit === "ml") return `${Math.round(item.ml * scale)} ml`;
+    const num = item.oz * scale;
+    const whole = Math.floor(num);
+    const frac = num - whole;
+    let fracStr = "";
+    if (Math.abs(frac - 0.25) < 0.01) fracStr = "¼";
+    else if (Math.abs(frac - 0.5) < 0.01) fracStr = "½";
+    else if (Math.abs(frac - 0.75) < 0.01) fracStr = "¾";
+    else if (frac > 0.01) return `${Math.round(num * 100) / 100} oz`;
+    if (whole === 0) return `${fracStr} oz`;
+    return fracStr ? `${whole} ${fracStr} oz` : `${whole} oz`;
+  }
+
+  function renderIngredients() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        renderIngredients();
+      };
+      const hasQty = item.oz !== null || item.count !== undefined;
+      const qtyHtml = hasQty ? `<span class="qty">${formatAmount(item)}</span> ` : "";
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text">${qtyHtml}${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    note.innerHTML = `<strong>Makes ${scale} ${scale === 1 ? "Drink" : "Drinks"}:</strong> Tap any ingredient to check it off as you measure.`;
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
+    renderIngredients();
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
+    });
+  }
+
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
+    } else {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+    }
+    renderSlides();
+  }
+
+  function closeWalkthrough() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
+    }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
+  });
+
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
+  }, { passive: true });
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
+    }
+  }, { passive: true });
+
+  renderIngredients();
+  renderSlides();
+</script>
+</body>
+</html>
