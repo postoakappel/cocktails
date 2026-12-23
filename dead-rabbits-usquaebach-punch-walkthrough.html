@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dead Rabbit’s Usquaebach Punch</title>
+<meta name="category" content="Batched, Punch" />
+<meta name="tags" content="Irish Whiskey, Black Tea, Apricot, Saffron, Caraway, Star Anise, Coriander, Clove, Cinnamon, Nutmeg, Honey, Lemon, Punch, New York City, New York" />
+<style>
+  :root {
+    --bg: #181316;
+    --card: #F1EFE8;
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --accent: #b86e18;
+    --accent-deep: #854b0c;
+    --accent-soft: rgba(184, 110, 24, 0.12);
+    --leaf: #2e6b4f;
+    --leaf-soft: rgba(46, 107, 79, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(circle at 15% 14%, rgba(184, 110, 24, 0.28), transparent 44%),
+      radial-gradient(circle at 86% 82%, rgba(46, 107, 79, 0.22), transparent 44%),
+      linear-gradient(155deg, #16110e 0%, #241c17 52%, #11100e 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: rgba(241, 239, 232, 0.88);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(241, 239, 232, 0.28);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: #e59b3c;
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 239, 232, 0.28);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn:hover {
+    background: rgba(241, 239, 232, 0.22);
+  }
+
+  .slide {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(184, 110, 24, 0.25);
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4.6vw, 34px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: rgba(184, 110, 24, 0.28);
+    color: var(--accent-deep);
+  }
+
+  .glassware-banner {
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: var(--leaf-soft);
+    border: 1px solid rgba(46, 107, 79, 0.28);
+    font-size: 13px;
+    color: #193b2b;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: var(--leaf);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(184, 110, 24, 0.3);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 8px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--accent-deep);
+  }
+
+  .ing-text {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .spec-note {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .spec-note strong {
+    color: var(--ink);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .step-badge.riff {
+    color: var(--leaf);
+    background: var(--leaf-soft);
+  }
+
+  .step-body {
+    margin: 8px 0 14px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 10px auto 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .riff-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+
+  .riff-list li {
+    padding: 8px 10px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .riff-list li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .nav-btn {
+    border: 1px solid rgba(241, 239, 232, 0.24);
+    background: rgba(241, 239, 232, 0.12);
+    color: #F1EFE8;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .swipe-hint {
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.62);
+    text-align: center;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(241, 239, 232, 0.55);
+    margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="deck">
+
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
+
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Batched &middot; Punch</div>
+        <h1>Dead Rabbit’s Usquaebach Punch</h1>
+        <p class="attribution">From <strong>The Dead Rabbit</strong> (New York City, NY) &middot; Fall 2023 commercial bar batch</p>
+
+        <div class="meta-pills">
+          <span class="pill">Irish Whiskey</span>
+          <span class="pill accent">~14+ L Batch (~100+ Serves)</span>
+          <span class="pill">Includes Single-Serve Riff</span>
+        </div>
+
+        <div class="glassware-banner">
+          <span class="g-label">Glassware &amp; Garnish</span>
+          Short fluted Old Fashioned glass &bull; Large clear ice cube &bull; Freshly grated nutmeg
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="editorial-img" src="dead-rabbits-usquaebach-punch-walkthrough.jpg" alt="Dead Rabbit’s Usquaebach Punch in a short vertically ribbed crystal Old Fashioned glass over a large clear ice cube dusted with freshly grated nutmeg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 1: Commercial Batch Ingredients -->
+  <section class="slide" data-label="Batch Ingredients">
+    <div class="card-header">
+      <h2>Batch Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale batch">
+          <button class="toggle-btn" type="button" data-scale="0.1" onclick="setScale(0.1)">&frac110;&times;</button>
+          <button class="toggle-btn" type="button" data-scale="0.25" onclick="setScale(0.25)">&frac14;&times;</button>
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="metric" onclick="setUnit('metric')">g / ml</button>
+          <button class="toggle-btn" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="yield-note" id="yield-note"><strong>Full Commercial Batch (~14+ L / ~100+ servings):</strong> Tap any ingredient to check it off. Use &frac110;&times; for a home party (~1.4 L / ~10–12 pours).</p>
+
+    <ul class="checklist" id="ingredient-list"></ul>
+
+    <div class="spec-note">
+      <strong>Menu View:</strong> Tullamore D.E.W. Irish Whiskey, Black Tea, Apricot, Baking Spices, Honey, Lemon.
+    </div>
+
+    <div class="spec-note">
+      <strong>Prep / Sub-Recipe &mdash; Lemon Oleo Saccharum:</strong> Combine 1&frac12; cups granulated sugar (about 300 g / 10.6 oz) and the peels of 4 lemons (avoiding the bitter white pith) in a resealable container. Let sit overnight to create an oleo saccharum.
+    </div>
+  </section>
+
+  <!-- Slide 2: Step 1 -->
+  <section class="slide" data-label="Step 1 of 4">
+    <span class="step-badge">Step 1 of 4</span>
+    <h2>Combine Aromatics &amp; Sweeteners</h2>
+    <p class="step-body">Combine saffron, caraway seeds, apricot black tea, star anise pods, coriander seeds, cloves, Vietnamese cassia, nutmeg, honey, cane sugar, and lemon oleo saccharum in a large vessel. Optionally let infuse overnight so the sugar begins dissolving.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-usquaebach-punch-walkthrough-step-1.jpg" alt="Combining baking spices, saffron, apricot black tea, honey, cane sugar, and lemon oleo saccharum in a large vessel" />
+    </div>
+  </section>
+
+  <!-- Slide 3: Step 2 -->
+  <section class="slide" data-label="Step 2 of 4">
+    <span class="step-badge">Step 2 of 4</span>
+    <h2>Add Water &amp; Steep Gently</h2>
+    <p class="step-body">Add the water and warm gently over low heat, stirring until sugar and honey fully dissolve and aromatics steep for about 30 minutes. Avoid boiling so tea stays smooth and spices never turn bitter.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-usquaebach-punch-walkthrough-step-2.jpg" alt="Warming spiced tea punch base gently on low heat until dissolved and steeped" />
+    </div>
+  </section>
+
+  <!-- Slide 4: Step 3 -->
+  <section class="slide" data-label="Step 3 of 4">
+    <span class="step-badge">Step 3 of 4</span>
+    <h2>Strain Thoroughly &amp; Cool</h2>
+    <p class="step-body">Strain thoroughly through a fine mesh sieve or cheesecloth to remove all tea leaves and whole spices. Let the infused punch base cool completely to room temperature.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-usquaebach-punch-walkthrough-step-3.jpg" alt="Straining spiced golden tea punch base through fine mesh sieve and cheesecloth" />
+    </div>
+  </section>
+
+  <!-- Slide 5: Step 4 -->
+  <section class="slide" data-label="Step 4 of 4">
+    <span class="step-badge">Step 4 of 4</span>
+    <h2>Fortify, Chill &amp; Serve</h2>
+    <p class="step-body">Stir in fresh lemon juice, Giffard Apricot Liqueur, and Tullamore D.E.W. Original Irish Whiskey. Chill thoroughly in the refrigerator. Serve in a short fluted Old Fashioned glass over a large clear ice cube with freshly grated nutmeg.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="dead-rabbits-usquaebach-punch-walkthrough-step-4.jpg" alt="Pouring golden-yellow Usquaebach Punch over a large clear ice cube in a vertically ribbed Old Fashioned glass garnished with grated nutmeg" />
+    </div>
+  </section>
+
+  <!-- Slide 6: Single-Serving Riff -->
+  <section class="slide" data-label="Single-Serve Riff">
+    <span class="step-badge riff">Single-Serving Variation</span>
+    <h2>Usquaebach Punch Riff</h2>
+    <p class="step-body">No time to steep a 14-liter commercial batch? Build a single bright, spiced Irish whiskey punch using these spec proportions:</p>
+
+    <ul class="riff-list">
+      <li><span class="qty">2 oz (60 ml)</span> Bushmills Black Bush Irish Whiskey</li>
+      <li><span class="qty">&frac34; oz (22.5 ml)</span> English Breakfast Black Tea (brewed &amp; chilled)</li>
+      <li><span class="qty">&frac34; oz (22.5 ml)</span> Blended Family No. 4 Peach Liqueur</li>
+      <li><span class="qty">1 oz (30 ml)</span> fresh lemon juice</li>
+      <li><span class="qty">&frac34; oz (22.5 ml)</span> cinnamon &amp; allspice infused honey syrup</li>
+    </ul>
+
+    <div class="spec-note">
+      <strong>Method:</strong> Shake or combine all chilled ingredients with ice, then strain into a rocks glass over a large clear ice cube. Optional garnish: freshly grated nutmeg.
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
+  </div>
+
+  <p class="footer-note">Cocktail Recipe Box &bull; Dead Rabbit’s Usquaebach Punch</p>
+</div>
+
+<script>
+  const ITEMS = [
+    { val: 0.2, unit: "g", oz: 0.01, label: "saffron" },
+    { val: 25, unit: "g", oz: 0.88, label: "caraway seeds" },
+    { val: 30, unit: "g", oz: 1.06, label: "apricot black tea" },
+    { val: 40, unit: "g", oz: 1.41, label: "star anise pods" },
+    { val: 40, unit: "g", oz: 1.41, label: "coriander seeds" },
+    { val: 75, unit: "g", oz: 2.65, label: "cloves" },
+    { val: 120, unit: "g", oz: 4.23, label: "Vietnamese cassia" },
+    { val: 120, unit: "g", oz: 4.23, label: "nutmeg" },
+    { val: 500, unit: "g", oz: 17.64, label: "honey" },
+    { val: 550, unit: "g", oz: 19.4, label: "cane sugar" },
+    { val: 1000, unit: "g", oz: 35.27, label: "lemon oleo saccharum" },
+    { val: 2000, unit: "ml", oz: 67.63, label: "fresh lemon juice" },
+    { val: 750, unit: "ml", oz: 25.36, label: "Giffard Apricot Liqueur" },
+    { val: 5250, unit: "ml", oz: 177.52, label: "Tullamore D.E.W. Original Irish Whiskey" },
+    { val: 6000, unit: "ml", oz: 202.88, label: "water" }
+  ];
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "metric";
+  const checked = new Set();
+
+  function formatAmount(item) {
+    if (unit === "oz") {
+      const num = item.oz * scale;
+      if (num < 0.1) return `${Math.round(num * 1000) / 1000} oz`;
+      return `${Math.round(num * 10) / 10} oz`;
+    }
+    const num = item.val * scale;
+    const rounded = num < 1 ? Math.round(num * 100) / 100 : (num < 10 ? Math.round(num * 10) / 10 : Math.round(num));
+    return `${rounded} ${item.unit}`;
+  }
+
+  function renderIngredients() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        renderIngredients();
+      };
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text"><span class="qty">${formatAmount(item)}</span> ${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    if (scale === 1) {
+      note.innerHTML = `<strong>Full Commercial Batch (~14+ L / ~100+ servings):</strong> Tap any ingredient to check it off. Use &frac110;&times; for a home party (~1.4 L / ~10–12 pours).`;
+    } else if (scale === 0.25) {
+      note.innerHTML = `<strong>Quarter Batch (~3.5 L / ~25–30 servings):</strong> Tap any ingredient to check it off.`;
+    } else {
+      note.innerHTML = `<strong>One-Tenth Home Batch (~1.4 L / ~10–12 servings):</strong> Tap any ingredient to check it off.`;
+    }
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
+    renderIngredients();
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
+    });
+  }
+
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
+    } else {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+    }
+    renderSlides();
+  }
+
+  function closeWalkthrough() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
+    }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
+  });
+
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
+  }, { passive: true });
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
+    }
+  }, { passive: true });
+
+  renderIngredients();
+  renderSlides();
+</script>
+</body>
+</html>
