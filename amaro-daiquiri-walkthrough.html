@@ -8,7 +8,7 @@
 <meta name="tags" content="Amaro, Rum, Jamaican Rum, Overproof Rum, Lime, Cane Syrup, Absinthe, Daiquiri" />
 <style>
   :root {
-    --bg: #181316;
+    --bg: #faf9f6;
     --card: #F1EFE8;
     --surface: #e8e3d8;
     --ink: #241b16;
@@ -19,7 +19,7 @@
     --leaf: #4e3b31;
     --leaf-soft: rgba(78, 59, 49, 0.12);
     --border: rgba(36, 27, 22, 0.12);
-    --shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    --shadow: 0 12px 32px rgba(36, 27, 22, 0.10);
     --radius: 22px;
   }
 
@@ -31,10 +31,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    background:
-      radial-gradient(circle at 15% 14%, rgba(156, 90, 32, 0.28), transparent 44%),
-      radial-gradient(circle at 86% 82%, rgba(78, 59, 49, 0.22), transparent 44%),
-      linear-gradient(155deg, #16110e 0%, #241c17 52%, #11100e 100%);
+    background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
@@ -53,7 +50,7 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 12px;
-    color: rgba(241, 239, 232, 0.88);
+    color: var(--ink);
     font-size: 13px;
     font-weight: 700;
   }
@@ -76,7 +73,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(241, 239, 232, 0.28);
+    background: rgba(36, 27, 22, 0.20);
     border: none;
     padding: 0;
     cursor: pointer;
@@ -92,9 +89,9 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(241, 239, 232, 0.28);
-    background: rgba(241, 239, 232, 0.12);
-    color: #F1EFE8;
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
     font-size: 18px;
     font-weight: 700;
     line-height: 1;
@@ -106,7 +103,7 @@
   }
 
   .close-btn:hover {
-    background: rgba(241, 239, 232, 0.22);
+    background: rgba(36, 27, 22, 0.12);
   }
 
   .slide {
@@ -415,9 +412,9 @@
   }
 
   .nav-btn {
-    border: 1px solid rgba(241, 239, 232, 0.24);
-    background: rgba(241, 239, 232, 0.12);
-    color: #F1EFE8;
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 700;
     padding: 10px 18px;
@@ -441,14 +438,14 @@
 
   .swipe-hint {
     font-size: 12px;
-    color: rgba(241, 239, 232, 0.62);
+    color: var(--ink-muted);
     text-align: center;
   }
 
   .footer-note {
     text-align: center;
     font-size: 12px;
-    color: rgba(241, 239, 232, 0.55);
+    color: var(--ink-muted);
     margin-top: 18px;
   }
 
