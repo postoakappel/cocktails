@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Death &amp; Co.’s Don’t Forget the Struggle, Don’t Forget the Streets</title>
+<meta name="category" content="Stirred, Spirit-Forward" />
+<meta name="tags" content="Mezcal, Amontillado Sherry, Sherry, Amaro, Amaro Nardini, Classic" />
+<meta name="location" content="New York City, NY" />
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #F1EFE8;
+    --surface: #e8e3d8;
+    --ink: #241b16;
+    --ink-muted: #665447;
+    --accent: #b86e18;
+    --accent-deep: #854b0c;
+    --accent-soft: rgba(184, 110, 24, 0.12);
+    --leaf: #2e6b4f;
+    --leaf-soft: rgba(46, 107, 79, 0.12);
+    --border: rgba(36, 27, 22, 0.12);
+    --shadow: 0 12px 32px rgba(36, 27, 22, 0.10);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .p-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(36, 27, 22, 0.20);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .p-dot.active {
+    background: #e59b3c;
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn:hover {
+    background: rgba(36, 27, 22, 0.12);
+  }
+
+  .slide {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(184, 110, 24, 0.25);
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(23px, 4.2vw, 31px);
+    line-height: 1.12;
+    margin: 0 0 8px;
+    color: #1c1511;
+    letter-spacing: -0.015em;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0;
+    color: #1c1511;
+  }
+
+  .attribution {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .attribution strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    border: 1px solid rgba(36, 27, 22, 0.08);
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: rgba(184, 110, 24, 0.28);
+    color: var(--accent-deep);
+  }
+
+  .glassware-banner {
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: var(--leaf-soft);
+    border: 1px solid rgba(46, 107, 79, 0.28);
+    font-size: 13px;
+    color: #193b2b;
+  }
+
+  .glassware-banner .g-label {
+    font-weight: 800;
+    color: var(--leaf);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+
+  .editorial-img {
+    background: transparent;
+    border: none;
+    mix-blend-mode: multiply;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .hero-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-art .editorial-img {
+    max-width: 220px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(36, 27, 22, 0.07);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(184, 110, 24, 0.3);
+  }
+
+  .yield-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .checklist li:last-child {
+    border-bottom: none;
+  }
+
+  .checklist li.checked .ing-text {
+    text-decoration: line-through;
+    color: #8f8278;
+  }
+
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--accent);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .checklist li.checked .check-box {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .qty {
+    font-weight: 800;
+    color: var(--accent-deep);
+  }
+
+  .ing-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    margin: 8px 0 14px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+  }
+
+  .step-media {
+    max-width: 440px;
+    width: 100%;
+    margin: 10px auto 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .done-body {
+    text-align: center;
+  }
+
+  .done-body .editorial-img {
+    max-width: 280px;
+    margin: 0 auto 14px;
+  }
+
+  .done-body p {
+    margin: 8px auto 0;
+    max-width: 500px;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .nav-btn {
+    border: 1px solid rgba(36, 27, 22, 0.18);
+    background: rgba(36, 27, 22, 0.06);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .swipe-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      order: -1;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-art .editorial-img {
+      max-width: 280px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="deck">
+
+  <div class="top-bar">
+    <div class="progress-wrap">
+      <span id="step-label">Overview</span>
+      <div class="progress-dots" id="progress-dots" aria-label="Slide progress"></div>
+    </div>
+    <button class="close-btn" type="button" aria-label="Close walkthrough" title="Close walkthrough" onclick="closeWalkthrough()">&times;</button>
+  </div>
+
+  <!-- Slide 0: Hero & Overview -->
+  <section class="slide active" data-label="Overview">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Stirred &middot; Spirit-Forward</div>
+        <h1>Death &amp; Co.’s Don’t Forget the Struggle, Don’t Forget the Streets</h1>
+        <p class="attribution">By <strong>Al Sotack</strong> &middot; <strong>Death &amp; Co.</strong> (New York City, NY)</p>
+
+        <div class="meta-pills">
+          <span class="pill">Mezcal &middot; Sherry &middot; Amaro</span>
+          <span class="pill accent">Makes 1 Drink</span>
+          <span class="pill">Equal Parts</span>
+        </div>
+
+        <div class="glassware-banner">
+          <span class="g-label">Glassware &amp; Garnish</span>
+          Rocks glass &bull; Large ice cube &bull; No garnish
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="editorial-img" src="death-and-cos-dont-forget-the-struggle-dont-forget-the-streets-walkthrough.jpg" alt="Death &amp; Co.’s Don’t Forget the Struggle, Don’t Forget the Streets served in a rocks glass over a large clear ice cube with no garnish" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 1: Ingredients -->
+  <section class="slide" data-label="Ingredients">
+    <div class="card-header">
+      <h2>Ingredients</h2>
+      <div class="controls">
+        <div class="toggle-group" role="group" aria-label="Scale servings">
+          <button class="toggle-btn active" type="button" data-scale="1" onclick="setScale(1)">1&times;</button>
+          <button class="toggle-btn" type="button" data-scale="2" onclick="setScale(2)">2&times;</button>
+          <button class="toggle-btn" type="button" data-scale="4" onclick="setScale(4)">4&times;</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Units">
+          <button class="toggle-btn active" type="button" data-unit="oz" onclick="setUnit('oz')">oz</button>
+          <button class="toggle-btn" type="button" data-unit="ml" onclick="setUnit('ml')">ml</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="yield-note" id="yield-note"><strong>Makes 1 Drink:</strong> Equal-parts cocktail. Tap any ingredient to check it off as you measure.</p>
+
+    <ul class="checklist" id="ingredient-list"></ul>
+  </section>
+
+  <!-- Slide 2: Step 1 -->
+  <section class="slide" data-label="Step 1 of 2">
+    <span class="step-badge">Step 1 of 2</span>
+    <h2>Combine &amp; Stir Over Ice</h2>
+    <p class="step-body">Add the mezcal, amontillado sherry, and Amaro Nardini to a mixing glass with ice and stir until well chilled.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="death-and-cos-dont-forget-the-struggle-dont-forget-the-streets-walkthrough-step-1.jpg" alt="Mixing glass filled with ice, mezcal, amontillado sherry, and Amaro Nardini stirred with a barspoon" />
+    </div>
+  </section>
+
+  <!-- Slide 3: Step 2 -->
+  <section class="slide" data-label="Step 2 of 2">
+    <span class="step-badge">Step 2 of 2</span>
+    <h2>Strain Into Rocks Glass</h2>
+    <p class="step-body">Strain into a rocks glass over a large ice cube. No garnish.</p>
+    <div class="step-media">
+      <img class="editorial-img" src="death-and-cos-dont-forget-the-struggle-dont-forget-the-streets-walkthrough-step-2.jpg" alt="Straining the chilled dark amber cocktail into a rocks glass over a large ice cube" />
+    </div>
+  </section>
+
+  <!-- Slide 4: Done -->
+  <section class="slide" data-label="Done">
+    <div class="done-body">
+      <img class="editorial-img" src="death-and-cos-dont-forget-the-struggle-dont-forget-the-streets-walkthrough.jpg" alt="Finished Death &amp; Co.’s Don’t Forget the Struggle, Don’t Forget the Streets" />
+      <h2>Ready to Serve</h2>
+      <p>Equal parts smoky Del Maguey Chichicapa mezcal, nutty Lustau amontillado sherry, and bittersweet Amaro Nardini—stirred cold and poured over a single large cube with no garnish.</p>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <button class="nav-btn" type="button" id="prev-btn" onclick="moveSlide(-1)">&larr; Prev</button>
+    <span class="swipe-hint">Swipe or use &larr; / &rarr; keys</span>
+    <button class="nav-btn primary" type="button" id="next-btn" onclick="moveSlide(1)">Next &rarr;</button>
+  </div>
+
+  <p class="footer-note">Cocktail Recipe Box &bull; Death &amp; Co.’s Don’t Forget the Struggle, Don’t Forget the Streets</p>
+</div>
+
+<script>
+  const ITEMS = [
+    { oz: 1, ml: 30, label: "mezcal (Del Maguey Chichicapa)" },
+    { oz: 1, ml: 30, label: "Lustau Amontillado Sherry" },
+    { oz: 1, ml: 30, label: "Amaro Nardini" }
+  ];
+
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let current = 0;
+  let scale = 1;
+  let unit = "oz";
+  const checked = new Set();
+
+  function formatAmount(item) {
+    if (unit === "ml") return `${Math.round(item.ml * scale)} ml`;
+    const num = item.oz * scale;
+    return `${Math.round(num * 100) / 100} oz`;
+  }
+
+  function renderIngredients() {
+    const ul = document.getElementById("ingredient-list");
+    ul.innerHTML = "";
+    ITEMS.forEach((item, idx) => {
+      const li = document.createElement("li");
+      if (checked.has(idx)) li.classList.add("checked");
+      li.onclick = () => {
+        if (checked.has(idx)) checked.delete(idx);
+        else checked.add(idx);
+        renderIngredients();
+      };
+      li.innerHTML = `
+        <span class="check-box">${checked.has(idx) ? "✓" : ""}</span>
+        <span class="ing-text"><span class="qty">${formatAmount(item)}</span> ${item.label}</span>
+      `;
+      ul.appendChild(li);
+    });
+    const note = document.getElementById("yield-note");
+    note.innerHTML = `<strong>Makes ${scale} ${scale === 1 ? "Drink" : "Drinks"}:</strong> Equal-parts cocktail. Tap any ingredient to check it off as you measure.`;
+  }
+
+  function setScale(s) {
+    scale = s;
+    document.querySelectorAll("[data-scale]").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.scale) === s);
+    });
+    renderIngredients();
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.querySelectorAll("[data-unit]").forEach(b => {
+      b.classList.toggle("active", b.dataset.unit === u);
+    });
+    renderIngredients();
+  }
+
+  function renderSlides() {
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    document.getElementById("step-label").textContent = slides[current].dataset.label;
+    document.getElementById("prev-btn").disabled = current === 0;
+    const nextBtn = document.getElementById("next-btn");
+    if (current === slides.length - 1) {
+      nextBtn.textContent = "Restart";
+    } else {
+      nextBtn.innerHTML = "Next &rarr;";
+    }
+    const dots = document.getElementById("progress-dots");
+    dots.innerHTML = "";
+    slides.forEach((_, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p-dot" + (i === current ? " active" : "");
+      btn.setAttribute("aria-label", `Go to ${slides[i].dataset.label}`);
+      btn.onclick = () => {
+        current = i;
+        renderSlides();
+      };
+      dots.appendChild(btn);
+    });
+  }
+
+  function moveSlide(delta) {
+    if (delta === 1 && current === slides.length - 1) {
+      current = 0;
+    } else {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+    }
+    renderSlides();
+  }
+
+  function closeWalkthrough() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "close-walkthrough" }, "*");
+    }
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") moveSlide(1);
+    else if (e.key === "ArrowLeft") moveSlide(-1);
+    else if (e.key === "Escape") closeWalkthrough();
+  });
+
+  let touchStartX = null;
+  let touchStartY = null;
+  const deck = document.getElementById("deck");
+  deck.addEventListener("touchstart", (e) => {
+    if (e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
+  }, { passive: true });
+  deck.addEventListener("touchend", (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) moveSlide(1);
+      else moveSlide(-1);
+    }
+  }, { passive: true });
+
+  renderIngredients();
+  renderSlides();
+</script>
+</body>
+</html>
