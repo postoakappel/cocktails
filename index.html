@@ -34,24 +34,61 @@
     .sync-status.ok { color: var(--accent); }
     .sync-status.err { color: var(--fav); }
     .controls {
-      position: sticky; top: 0; z-index: 10; background: var(--bg);
+      position: sticky; top: 0; z-index: 20; background: var(--bg);
       border-bottom: 1px solid var(--border); padding: 0.85rem 1rem;
     }
-    .controls-inner { max-width: 960px; margin: 0 auto; }
+    .controls-inner { max-width: 960px; margin: 0 auto; position: relative; }
     #search {
       width: 100%; padding: 0.65rem 0.9rem; font-size: 1rem;
       border: 1px solid var(--border); border-radius: 10px;
       background: var(--surface); color: var(--text);
     }
     #search:focus { outline: 2px solid var(--accent); border-color: transparent; }
-    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+    .pills {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 0.45rem; margin-top: 0.7rem;
+    }
     .pill {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.85rem; cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
+    .pill:hover { border-color: var(--accent); }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill-fav.active { background: var(--fav); border-color: var(--fav); color: #fff; }
+    .pill-menu-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 500;
+    }
+    .pill-menu-btn.has-active {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+    .pill-menu-btn .caret { font-size: 0.7rem; transition: transform 0.15s ease; }
+    .pill-menu-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+    .pill-clear {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.82rem; padding: 0.3rem 0.5rem; cursor: pointer; text-decoration: underline;
+    }
+    .pill-clear:hover { color: var(--text); }
+    .active-chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .active-chip {
+      border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .active-chip .x { opacity: 0.85; font-size: 0.85rem; line-height: 1; }
+    .filter-menu {
+      margin-top: 0.6rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      display: flex; flex-direction: column; gap: 0.85rem;
+      max-height: 60vh; overflow-y: auto;
+    }
+    .filter-group-title {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .filter-group-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .menu-pill { font-size: 0.82rem; padding: 0.28rem 0.7rem; }
     .count { opacity: 0.75; font-size: 0.78rem; margin-left: 0.2rem; }
     main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
     .grid {
@@ -108,36 +145,19 @@
   <div class="controls">
     <div class="controls-inner">
       <input id="search" type="search" placeholder="Search by cocktail, bar, spirit, or style" aria-label="Search">
-      <div class="pills" role="group" aria-label="Filter by category">
-      <button type="button" class="pill active" data-filter="all">All <span class="count">23</span></button>
-      <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
-      <button type="button" class="pill" data-filter="shaken">Shaken <span class="count">12</span></button>
-      <button type="button" class="pill" data-filter="sparkling">Sparkling <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="tiki">Tiki <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="sour">Sour <span class="count">7</span></button>
-      <button type="button" class="pill" data-filter="batched">Batched <span class="count">5</span></button>
-      <button type="button" class="pill" data-filter="nog">Nog <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="frozen">Frozen <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="blended">Blended <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="whiskey">Whiskey <span class="count">11</span></button>
-      <button type="button" class="pill" data-filter="bourbon">Bourbon <span class="count">5</span></button>
-      <button type="button" class="pill" data-filter="rye">Rye <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="irish whiskey">Irish Whiskey <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="scotch">Scotch <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="rum">Rum <span class="count">8</span></button>
-      <button type="button" class="pill" data-filter="gin">Gin <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="tequila">Tequila <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="mezcal">Mezcal <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="brandy">Brandy <span class="count">6</span></button>
-      <button type="button" class="pill" data-filter="cognac">Cognac <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="daiquiri">Daiquiri <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="old fashioned">Old Fashioned <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="classic">Classic <span class="count">2</span></button>
-      <button type="button" class="pill" data-filter="built">Built <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="hot">Hot <span class="count">1</span></button>
-      <button type="button" class="pill" data-filter="punch">Punch <span class="count">3</span></button>
-      <button type="button" class="pill" data-filter="spirit-forward">Spirit-Forward <span class="count">4</span></button>
-      <button type="button" class="pill" data-filter="stirred">Stirred <span class="count">3</span></button>
+      <div class="pills" role="group" aria-label="Filter controls">
+        <button type="button" class="pill active" data-filter="all">All <span class="count">23</span></button>
+        <button type="button" class="pill pill-fav" data-filter="__favorites__">&#9829; Favorites <span class="count" id="fav-count">0</span></button>
+        <button type="button" id="filter-menu-btn" class="pill pill-menu-btn" aria-expanded="false" aria-controls="filter-menu">
+          Filters <span id="filter-menu-count" class="count hidden"></span> <span class="caret">&#9662;</span>
+        </button>
+        <div id="active-chips" class="active-chips"></div>
+        <button type="button" id="clear-filters-btn" class="pill-clear hidden">Clear</button>
+      </div>
+      <div id="filter-menu" class="filter-menu hidden" role="region" aria-label="All filters by category">
+        <div class="filter-group"><div class="filter-group-title">Liquor</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="whiskey" data-label="Whiskey">Whiskey <span class="count">11</span></button><button type="button" class="pill menu-pill" data-filter="bourbon" data-label="Bourbon">Bourbon <span class="count">5</span></button><button type="button" class="pill menu-pill" data-filter="rye" data-label="Rye">Rye <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="irish whiskey" data-label="Irish Whiskey">Irish Whiskey <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="scotch" data-label="Scotch">Scotch <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="rum" data-label="Rum">Rum <span class="count">8</span></button><button type="button" class="pill menu-pill" data-filter="gin" data-label="Gin">Gin <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="tequila" data-label="Tequila">Tequila <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="mezcal" data-label="Mezcal">Mezcal <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="brandy" data-label="Brandy">Brandy <span class="count">6</span></button><button type="button" class="pill menu-pill" data-filter="cognac" data-label="Cognac">Cognac <span class="count">2</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Method</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="shaken" data-label="Shaken">Shaken <span class="count">12</span></button><button type="button" class="pill menu-pill" data-filter="stirred" data-label="Stirred">Stirred <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="built" data-label="Built">Built <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="batched" data-label="Batched">Batched <span class="count">5</span></button><button type="button" class="pill menu-pill" data-filter="blended" data-label="Blended">Blended <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="frozen" data-label="Frozen">Frozen <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="hot" data-label="Hot">Hot <span class="count">1</span></button></div></div>
+          <div class="filter-group"><div class="filter-group-title">Style</div><div class="filter-group-pills"><button type="button" class="pill menu-pill" data-filter="sparkling" data-label="Sparkling">Sparkling <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="tiki" data-label="Tiki">Tiki <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="sour" data-label="Sour">Sour <span class="count">7</span></button><button type="button" class="pill menu-pill" data-filter="spirit-forward" data-label="Spirit-Forward">Spirit-Forward <span class="count">4</span></button><button type="button" class="pill menu-pill" data-filter="punch" data-label="Punch">Punch <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="nog" data-label="Nog">Nog <span class="count">1</span></button><button type="button" class="pill menu-pill" data-filter="daiquiri" data-label="Daiquiri">Daiquiri <span class="count">3</span></button><button type="button" class="pill menu-pill" data-filter="old fashioned" data-label="Old Fashioned">Old Fashioned <span class="count">2</span></button><button type="button" class="pill menu-pill" data-filter="classic" data-label="Classic">Classic <span class="count">2</span></button></div></div>
       </div>
     </div>
   </div>
@@ -175,13 +195,48 @@
       const STORAGE_KEY = "postoakappel_cocktails_favorites";
       const PASSCODE_KEY = STORAGE_KEY + '_passcode';
       const searchEl = document.getElementById('search');
-      const pills = Array.from(document.querySelectorAll('.pill'));
+      const pills = Array.from(document.querySelectorAll('.pill[data-filter]'));
+      const menuBtn = document.getElementById('filter-menu-btn');
+      const menuEl = document.getElementById('filter-menu');
+      const menuCountEl = document.getElementById('filter-menu-count');
+      const activeChipsEl = document.getElementById('active-chips');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const controlsInner = document.querySelector('.controls-inner');
       const cards = Array.from(document.querySelectorAll('.card-wrap'));
       const favButtons = Array.from(document.querySelectorAll('.fav-btn'));
       const favCountEl = document.getElementById('fav-count');
       const emptyEl = document.getElementById('empty');
       const activeFilters = new Set();
+      const labelMap = {};
+      pills.forEach(function(p) {
+        if (p.dataset.filter && p.dataset.label) {
+          labelMap[p.dataset.filter] = p.dataset.label;
+        }
+      });
       let favorites = loadLocalFavorites();
+
+      function setMenuOpen(open) {
+        if (!menuEl || !menuBtn) return;
+        menuEl.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (menuBtn && menuEl) {
+        menuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          setMenuOpen(menuEl.classList.contains('hidden'));
+        });
+        document.addEventListener('click', function(e) {
+          if (!menuEl.classList.contains('hidden') && controlsInner && !controlsInner.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && !menuEl.classList.contains('hidden')) {
+            setMenuOpen(false);
+          }
+        });
+      }
 
       function loadLocalFavorites() {
         try {
@@ -262,6 +317,37 @@
         applyFilters();
       }
 
+      function renderActiveChips() {
+        if (!activeChipsEl) return;
+        activeChipsEl.innerHTML = '';
+        let menuSelectedCount = 0;
+
+        activeFilters.forEach(function(f) {
+          if (f === '__favorites__') return;
+          menuSelectedCount++;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'active-chip';
+          chip.innerHTML = (labelMap[f] || f) + ' <span class="x" aria-hidden="true">&times;</span>';
+          chip.setAttribute('aria-label', 'Remove filter ' + (labelMap[f] || f));
+          chip.addEventListener('click', function() {
+            activeFilters.delete(f);
+            syncPillStates();
+            applyFilters();
+          });
+          activeChipsEl.appendChild(chip);
+        });
+
+        if (menuBtn && menuCountEl) {
+          menuBtn.classList.toggle('has-active', menuSelectedCount > 0);
+          menuCountEl.classList.toggle('hidden', menuSelectedCount === 0);
+          menuCountEl.textContent = menuSelectedCount > 0 ? '(' + menuSelectedCount + ')' : '';
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', activeFilters.size === 0);
+        }
+      }
+
       function syncPillStates() {
         pills.forEach(function(p) {
           const f = p.dataset.filter;
@@ -271,6 +357,7 @@
             p.classList.toggle('active', activeFilters.has(f));
           }
         });
+        renderActiveChips();
       }
 
       function applyFilters() {
@@ -388,6 +475,14 @@
           applyFilters();
         });
       });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+          activeFilters.clear();
+          syncPillStates();
+          applyFilters();
+        });
+      }
 
       renderFavoritesUI();
       syncFromServer();
